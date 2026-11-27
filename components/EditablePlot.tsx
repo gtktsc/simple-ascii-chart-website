@@ -10,14 +10,21 @@ const DynamicComponentWithNoSSR = dynamic(
 
 type EditablePlotProps = {
   input: Coordinates;
+  limited?: boolean;
   options: Settings;
   version: string;
 };
 
-export default function EditablePlot({ input, options, version }: EditablePlotProps) {
+export default function EditablePlot({
+  input,
+  limited,
+  options,
+  version,
+}: EditablePlotProps) {
   return (
     <DynamicComponentWithNoSSR
       input={input}
+      limited={limited}
       options={options}
       version={version}
     />

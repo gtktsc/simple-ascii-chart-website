@@ -11,7 +11,7 @@ Thanks for your interest in improving this project.
 yarn install
 ```
 
-3. Generate docs and start development:
+3. Generate the docs and start the development server:
 
 ```bash
 yarn docs:generate
@@ -20,7 +20,7 @@ yarn dev
 
 ## Before opening a pull request
 
-Please run:
+Make sure these checks pass:
 
 ```bash
 yarn docs:check
@@ -30,11 +30,14 @@ yarn test
 yarn build
 ```
 
+CI runs the same commands on every push and pull request. If `yarn docs:check`
+fails, run `yarn docs:generate` and commit the updated files in `app/generated/`.
+
 ## Pull request guidelines
 
 - Keep changes focused and small
 - Add or update tests when behavior changes
-- Update documentation when needed
+- Update the documentation when a change affects it
 - Use clear commit messages
 
-By contributing, you agree to follow the Code of Conduct.
+By contributing, you agree to follow the [code of conduct](CODE_OF_CONDUCT.md).

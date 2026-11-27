@@ -41,7 +41,7 @@
   border: 1px solid var(--pixxl-color-border);
   border-radius: var(--pixxl-radius-sm);
   color: var(--pixxl-color-text);
-  font: var(--pixxl-font-mono);
+  font-family: var(--pixxl-font-mono);
   font-size: 12px;
   margin: 0;
   overflow: auto;
@@ -70,18 +70,6 @@
 
 .playground-output-section .pixxl-section-header {
   flex-wrap: wrap;
-}
-
-@media (min-width: 768px) {
-  .site-footer-content {
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-  }
-
-  .site-footer-content .site-footer-meta {
-    justify-content: flex-start;
-  }
 }
 
 @media (min-width: 768px) {

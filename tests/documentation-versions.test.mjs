@@ -6,6 +6,7 @@ import {
   findDocumentationVersion,
   getLibraryVersionFromPathname,
   isDocumentationSurface,
+  isHistoricalDocumentationVersion,
   routeForLibraryVersion,
 } from "../lib/documentationVersions.mjs";
 import {
@@ -39,6 +40,23 @@ test("version registry keeps latest and historical documentation explicit", () =
   assert.equal(isDocumentationSurface("5.4.0", "plot"), true);
   assert.equal(isDocumentationSurface("5.4.0", "render-chart"), false);
   assert.equal(isDocumentationSurface("invalid", "plot"), false);
+});
+
+test("registry kind marks exactly one latest version and the historical snapshots", () => {
+  assert.deepEqual(
+    DOCUMENTATION_VERSIONS.map(({ id, kind }) => [id, kind]),
+    [
+      ["6.0.0", "latest"],
+      ["5.4.0", "historical"],
+    ],
+  );
+  assert.equal(
+    DOCUMENTATION_VERSIONS.find(({ kind }) => kind === "latest")?.id,
+    LATEST_DOCUMENTATION_VERSION,
+  );
+  assert.equal(isHistoricalDocumentationVersion("5.4.0"), true);
+  assert.equal(isHistoricalDocumentationVersion("6.0.0"), false);
+  assert.equal(isHistoricalDocumentationVersion("invalid"), false);
 });
 
 test("generated documentation snapshots exist for every registered version", () => {

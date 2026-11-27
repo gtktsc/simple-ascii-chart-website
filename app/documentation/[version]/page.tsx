@@ -15,6 +15,7 @@ import { API_DOCS_BY_VERSION } from "../../generated/api-docs";
 import {
   DOCUMENTATION_VERSIONS,
   findDocumentationVersion,
+  isHistoricalDocumentationVersion,
 } from "../../../lib/documentationVersions.mjs";
 import {
   documentationSurfaceRoute,
@@ -56,6 +57,7 @@ export default async function DocumentationVersion({ params }: PageProps) {
     messages.documentation.versions[
       version as keyof typeof messages.documentation.versions
     ];
+  const isHistorical = isHistoricalDocumentationVersion(version);
 
   return (
     <PublicPage
@@ -70,7 +72,7 @@ export default async function DocumentationVersion({ params }: PageProps) {
           <Prose>
             <p>{messages.documentation.intro}</p>
             <p>
-              {version === "5.4.0"
+              {isHistorical
                 ? messages.documentation.historicalGeneratedNotice
                 : messages.documentation.generatedNotice}
             </p>
@@ -83,7 +85,7 @@ export default async function DocumentationVersion({ params }: PageProps) {
               const baseCopy =
                 surfaceMessages[surface.id as keyof typeof surfaceMessages];
               const copy =
-                version === "5.4.0" && surface.id === "reference"
+                isHistorical && surface.id === "reference"
                   ? messages.documentation.historicalSurfaces.reference
                   : baseCopy;
 

@@ -10,6 +10,7 @@ import {
   Text,
 } from "@pixxl-tools/components";
 import CodeSnippet from "./CodeSnippet";
+import "./monacoSetup";
 import {
   EDITOR_HEIGHT,
   EDITOR_LANGUAGE,
@@ -17,23 +18,26 @@ import {
   EDITOR_THEME,
 } from "./editablePlotConstants";
 import { CODE_SNIPPET_HEIGHTS } from "../lib/siteConstants";
+import { getChartLimitMessageValues } from "../lib/chartLimits.mjs";
 import { formatMessage } from "../lib/messages.mjs";
 import messages from "../messages/en.json";
 import { useEditablePlot } from "./useEditablePlot";
 
 type EditablePlotProps = {
   input: Coordinates;
+  limited?: boolean;
   options: Settings;
   version: string;
 };
 
 export default function EditablePlot({
   input,
+  limited: initiallyLimited,
   options,
   version,
 }: EditablePlotProps) {
-  const { mountInputEditor, mountOptionsEditor, result, runCode } =
-    useEditablePlot({ input, options, version });
+  const { limited, mountInputEditor, mountOptionsEditor, result, runCode } =
+    useEditablePlot({ initiallyLimited, input, options, version });
 
   return (
     <Stack gap="lg">
@@ -96,16 +100,26 @@ export default function EditablePlot({
         className="playground-output-section"
         title={messages.common.output}
       >
-        {result ? (
-          <CodeSnippet
-            language="bash"
-            maxHeight={CODE_SNIPPET_HEIGHTS.playgroundOutput}
-          >
-            {result}
-          </CodeSnippet>
-        ) : (
-          <Text tone="muted">{messages.editablePlot.emptyOutput}</Text>
-        )}
+        <Stack gap="sm">
+          {limited ? (
+            <Text role="status" tone="muted">
+              {formatMessage(
+                messages.editablePlot.limitNotice,
+                getChartLimitMessageValues(),
+              )}
+            </Text>
+          ) : null}
+          {result ? (
+            <CodeSnippet
+              language="bash"
+              maxHeight={CODE_SNIPPET_HEIGHTS.playgroundOutput}
+            >
+              {result}
+            </CodeSnippet>
+          ) : (
+            <Text tone="muted">{messages.editablePlot.emptyOutput}</Text>
+          )}
+        </Stack>
       </Section>
     </Stack>
   );

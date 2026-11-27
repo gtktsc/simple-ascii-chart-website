@@ -12,7 +12,7 @@ import messages from "../../messages/en.json";
 import { usePlaygroundState } from "./usePlaygroundState";
 
 export default function PlaygroundClient({ version }: { version: string }) {
-  const { input, options } = usePlaygroundState();
+  const { input, limited, options } = usePlaygroundState();
 
   return (
     <PublicPage
@@ -26,7 +26,12 @@ export default function PlaygroundClient({ version }: { version: string }) {
           </Prose>
         </PageSection>
         <PageSection>
-          <EditablePlot input={input} options={options} version={version} />
+          <EditablePlot
+            input={input}
+            limited={limited}
+            options={options}
+            version={version}
+          />
         </PageSection>
       </Stack>
     </PublicPage>

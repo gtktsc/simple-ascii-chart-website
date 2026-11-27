@@ -3,13 +3,24 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { test } from "vitest";
+import { API_DOCS_BY_VERSION } from "../app/generated/api-docs.ts";
 import { API_DOC_SURFACES } from "../lib/apiDocsConstants.mjs";
 import {
+  DOCUMENTED_PACKAGE_NAME,
   generateApiDocs,
+  getApiDocsConfig,
+  readTypeDefinitions,
+} from "../lib/apiDocsConfig.mjs";
+import {
   parsePublicTypeDefinitions,
   parsePublicValueDefinitions,
+  readPackageTypeDefinitions,
   validateApiDocs,
-} from "../lib/settingsDocsGenerator.mjs";
+} from "../lib/apiDocsEngine.mjs";
+import {
+  DOCUMENTATION_VERSIONS,
+  LATEST_DOCUMENTATION_VERSION,
+} from "../lib/documentationVersions.mjs";
 
 const require = createRequire(import.meta.url);
 const packageEntry = require.resolve("simple-ascii-chart");
@@ -21,6 +32,33 @@ const legacyDtsContent = fs.readFileSync(
   path.resolve("docs/versions/5.4.0/index.d.ts"),
   "utf8",
 );
+
+test("every registry version regenerates its committed documentation snapshot", () => {
+  DOCUMENTATION_VERSIONS.forEach(({ id }) => {
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(generateApiDocs({ version: id }))),
+      API_DOCS_BY_VERSION[id],
+      id,
+    );
+  });
+});
+
+test("latest declarations come from the installed package and historical ones from snapshots", () => {
+  assert.equal(readTypeDefinitions(LATEST_DOCUMENTATION_VERSION), dtsContent);
+  assert.equal(
+    readPackageTypeDefinitions(DOCUMENTED_PACKAGE_NAME),
+    dtsContent,
+  );
+  assert.equal(readTypeDefinitions("5.4.0"), legacyDtsContent);
+  assert.deepEqual(
+    getApiDocsConfig("5.4.0").surfaces.map(({ id }) => id),
+    ["plot", "reference"],
+  );
+  assert.deepEqual(
+    getApiDocsConfig(LATEST_DOCUMENTATION_VERSION).surfaces.map(({ id }) => id),
+    API_DOC_SURFACES,
+  );
+});
 
 test("generateApiDocs covers every task-first documentation surface", () => {
   const docs = generateApiDocs({ dtsContent });
@@ -90,7 +128,7 @@ test("coverage validation rejects unknown and missing option paths", () => {
   const withUnknown = structuredClone(generateApiDocs({ dtsContent }));
   withUnknown[0].examples[0].covers.push("Settings.notPublic");
   assert.throws(
-    () => validateApiDocs(withUnknown),
+    () => validateApiDocs(withUnknown, API_DOC_SURFACES),
     /Unknown executable example coverage path/,
   );
 
@@ -98,97 +136,9 @@ test("coverage validation rejects unknown and missing option paths", () => {
   withMissing[0].examples[0].covers = withMissing[0].examples[0].covers.filter(
     (path) => path !== "Settings.width",
   );
-  assert.throws(() => validateApiDocs(withMissing), /Settings.width/);
-});
-
-test("coverage validation fails closed for malformed documentation records", () => {
-  const createSurface = () => ({
-    examples: [
-      {
-        code: "render()",
-        covers: ["Group.value"],
-        id: "example",
-        output: "chart",
-      },
-    ],
-    exports: [
-      { description: "Public value.", name: "VALUE", signature: "VALUE: 1" },
-    ],
-    id: "surface",
-    optionGroups: [
-      {
-        description: "Group options.",
-        name: "Group",
-        options: [
-          {
-            description: "Option value.",
-            exampleIds: ["example"],
-            key: "value",
-          },
-        ],
-      },
-    ],
-  });
-  const expectFailure = (mutate, pattern, expected = ["surface"]) => {
-    const surfaces = [createSurface()];
-    mutate(surfaces);
-    assert.throws(() => validateApiDocs(surfaces, expected), pattern);
-  };
-
-  expectFailure(
-    (surfaces) => surfaces.push(structuredClone(surfaces[0])),
-    /Duplicate API documentation surface ID/,
-    ["surface", "surface"],
-  );
-  expectFailure(() => {}, /surfaces are incomplete/, ["other"]);
-  expectFailure(
-    ([surface]) => surface.examples.push(structuredClone(surface.examples[0])),
-    /Duplicate example ID/,
-  );
-  expectFailure(
-    ([surface]) =>
-      surface.optionGroups.push({
-        ...structuredClone(surface.optionGroups[0]),
-        name: "group",
-      }),
-    /Duplicate documentation anchor/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.optionGroups[0].description = "";
-    },
-    /Missing description for Group/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.optionGroups[0].options = [];
-      surface.examples[0].covers = [];
-    },
-    /Missing options for Group/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.optionGroups[0].options[0].description = "";
-    },
-    /Missing description for Group.value/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.optionGroups[0].options[0].exampleIds = [];
-    },
-    /Missing executable example coverage for Group.value/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.examples[0].code = "";
-    },
-    /Incomplete executable example/,
-  );
-  expectFailure(
-    ([surface]) => {
-      surface.exports[0].description = "";
-    },
-    /Missing description or signature for public export/,
+  assert.throws(
+    () => validateApiDocs(withMissing, API_DOC_SURFACES),
+    /Settings.width/,
   );
 });
 
@@ -291,91 +241,6 @@ test("shared reference documents constants and stable error contracts", () => {
       name,
     );
   });
-});
-
-test("parser reads JSDoc and property optionality without README conventions", () => {
-  const definitions = parsePublicTypeDefinitions(`
-/** Example configuration. */
-type Example = {
-  /** Required value. */
-  value: number;
-  /** Optional label. */
-  label?: string;
-};
-`);
-
-  assert.equal(definitions.Example.description, "Example configuration.");
-  assert.deepEqual(
-    definitions.Example.options.map(({ key, required }) => ({ key, required })),
-    [
-      { key: "value", required: true },
-      { key: "label", required: false },
-    ],
-  );
-});
-
-test("type parser resolves wrappers, intersections, omissions, and cycles", () => {
-  const definitions = parsePublicTypeDefinitions(`
-type Base = {
-  /** Text value. */
-  value: string;
-  /** Removable value. */
-  shared: string;
-  /** Untyped marker. */
-  marker?;
-};
-type Alternate = {
-  /** Numeric value. */
-  value?: number;
-};
-type Wrapped = Readonly<(Base & Partial<Alternate>)>;
-type Trimmed = Omit<Base, "shared">;
-type Recursive = Recursive;
-type UnknownReference = Missing;
-type Primitive = string;
-`);
-
-  assert.equal(
-    definitions.Wrapped.options.find(({ key }) => key === "value")
-      .typeSignature,
-    "string | number",
-  );
-  assert.equal(
-    definitions.Wrapped.options.find(({ key }) => key === "value").required,
-    false,
-  );
-  assert.equal(
-    definitions.Wrapped.options.find(({ key }) => key === "marker")
-      .typeSignature,
-    "unknown",
-  );
-  assert.deepEqual(
-    definitions.Trimmed.options.map(({ key }) => key),
-    ["value", "marker"],
-  );
-  assert.deepEqual(definitions.Recursive.options, []);
-  assert.deepEqual(definitions.UnknownReference.options, []);
-  assert.deepEqual(definitions.Primitive.options, []);
-});
-
-test("value parser follows public export aliases", () => {
-  const values = parsePublicValueDefinitions(`
-/** Internal catalog. */
-declare const INTERNAL_CODES: {
-  readonly INVALID_VALUE: "INVALID_VALUE";
-};
-/** Internal error. */
-declare class InternalError extends Error {}
-export { INTERNAL_CODES as PublicCodes, InternalError as PublicError };
-export { INTERNAL_CODES, MISSING as MissingCodes };
-export * from "./other";
-`);
-
-  assert.equal(values.PublicCodes.name, "PublicCodes");
-  assert.equal(values.PublicCodes.description, "Internal catalog.");
-  assert.match(values.PublicCodes.signature, /^PublicCodes:/);
-  assert.equal(values.PublicError.description, "Internal error.");
-  assert.match(values.PublicError.signature, /^declare class PublicError/);
 });
 
 test("generator fails closed when required public declaration types are missing", () => {

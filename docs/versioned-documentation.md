@@ -1,74 +1,115 @@
 # Versioned documentation
 
-## Objective
+Every released `simple-ascii-chart` version keeps its own documentation,
+examples, and playground. The latest release is the default. A version picker
+switches between releases, and a page never mixes the API or output of two
+versions.
 
-Keep released `simple-ascii-chart` documentation available while making the current release easy to find. Documentation and examples use canonical versioned URLs. A visible version picker switches versions without silently mixing APIs or outputs.
+## Routes
 
-## Commands
+Canonical routes:
 
-- Generate current documentation: `yarn docs:generate`
-- Verify generated snapshots: `yarn docs:check`
-- Test: `yarn test`
-- Type-check: `yarn typecheck`
-- Lint: `yarn lint`
-- Build: `yarn build`
+- `/documentation/{version}`
+- `/documentation/{version}/{surface}`
+- `/examples/{version}`
+- `/playground/{version}`
 
-## Project structure
+`/documentation`, `/examples`, and `/playground` redirect to the latest
+version. Older unversioned surface URLs, such as `/documentation/plot`,
+redirect permanently to the `6.0.0` page; these redirects live in
+`next.config.js`. URLs are shareable and version-specific.
 
-- `lib/documentationVersions.mjs`: latest-version constant, supported-version registry, validation, and route mapping.
-- `app/generated/api-docs.ts`: generated immutable documentation snapshots keyed by version.
+## Files
+
+- `lib/documentationVersions.mjs`: latest-version constant, the version
+  registry (with each version's `kind`), validation, and route mapping.
+- `lib/apiDocsEngine.mjs`: library-agnostic generator engine (declaration
+  parsing, validation, generated-module output).
+- `lib/apiDocsConfig.mjs`: `simple-ascii-chart` surfaces, examples, option
+  coverage, and per-version declaration sources.
+- `app/generated/api-docs.ts`: generated, immutable documentation snapshots
+  keyed by version.
 - `app/documentation/[version]`: version overview.
-- `app/documentation/[version]/[surface]`: version-specific API surface.
-- `app/examples/[version]`: version-specific examples and outputs.
-- `app/playground/[version]`: version-specific interactive playground.
-- `package.json`: exact current dependency plus version-specific npm aliases for historical playground runtimes.
-- `components/LibraryVersionPicker.tsx`: accessible global version switcher.
-- `components/libraryVersionStore.ts`: persistent whole-site version preference.
-- `components/NavControls.tsx`: shared top-right version and theme controls.
+- `app/documentation/[version]/[surface]`: one API surface of a version.
+- `app/examples/[version]`: examples and output for a version.
+- `app/playground/[version]`: playground for a version.
+- `package.json`: the exact current dependency, plus an npm alias for each
+  historical playground runtime.
+- `components/LibraryVersionPicker.tsx`: accessible, site-wide version picker.
+- `components/libraryVersionStore.ts`: version preference saved for the whole
+  site.
+- `components/NavControls.tsx`: version picker and theme control in the top
+  right corner.
 
-## Interface
+## Registry
 
 ```ts
 type DocumentationVersion = {
   id: string;
+  kind: "latest" | "historical";
   surfaces: readonly string[];
 };
 ```
 
-Canonical routes are `/documentation/{version}`, `/documentation/{version}/{surface}`, `/examples/{version}`, and `/playground/{version}`. Unversioned routes redirect to the latest version.
+A `latest` version is generated from the installed package. A `historical`
+version is read from the immutable snapshot in `docs/versions/{id}` and uses
+the historical copy in `messages/en.json` where its pages differ. Version
+`5.4.0` shows only its own public surface and output.
 
-The picker appears beside the theme control on every page. Documentation, example, and playground routes switch immediately. Playground query parameters survive version switches. Other pages retain their route while version-aware links follow the persisted selection.
+The registry currently holds `6.0.0` (`latest`) and `5.4.0` (`historical`).
+The picker, canonical routes, sitemap, static parameters, and navigation links
+all derive from it.
+
+## Version picker
+
+The picker sits beside the theme control on every page.
+
+- On documentation, example, and playground pages it opens the same page in the
+  chosen version right away. A documentation page that the chosen version does
+  not have falls back to that version's overview.
+- Playground query parameters are kept when the version changes.
+- Other pages keep their route; their version-aware links follow the saved
+  choice.
+
+## Rules
+
+- Released snapshots are immutable, and version labels are exact.
+- Examples for the current version run against the installed package.
+- Old documentation and old playgrounds never run against a newer library
+  runtime.
+- Each playground version resolves to an exact dependency. Runtime aliases
+  never use version ranges.
+- Removing a documented version or changing a canonical version URL breaks
+  shared links. Do either only on purpose.
 
 ## Adding a version
 
-1. Update `LATEST_DOCUMENTATION_VERSION` and add the release to `DOCUMENTATION_VERSIONS`.
-2. Add its description under `documentation.versions` in `messages/en.json`.
-3. Add or generate its declaration and example snapshots.
-4. Add the exact release as a dependency alias and register its package import in `lib/editablePlot.mjs`.
-5. Run `yarn docs:generate` and every verification command above.
+1. Update `LATEST_DOCUMENTATION_VERSION`, add the new release to
+   `DOCUMENTATION_VERSIONS`, and mark the previous release `kind: "historical"`.
+2. Add a description of the new release under `documentation.versions` in
+   `messages/en.json`.
+3. Add or generate the declaration and example snapshots of the previous
+   release in `docs/versions/{id}`, and update the surfaces in
+   `lib/apiDocsConfig.mjs`.
+4. Add the previous release as an exact npm alias in `package.json` and
+   register its package import in `lib/editablePlot.mjs`.
+5. Run `yarn docs:generate` and every check below.
 
-The picker, canonical routes, sitemap, static parameters, and navigation links all derive from the registry.
+## Checks
 
-## Testing strategy
+```bash
+yarn docs:generate   # generate current documentation
+yarn docs:check      # verify generated snapshots
+yarn test
+yarn typecheck
+yarn lint
+yarn build
+```
 
-- Unit tests enforce registry ordering, route generation, version/surface validation, runtime selection, and snapshot completeness.
-- Component tests verify the picker and version-specific pages.
-- Build verification proves every supported version route is statically generated.
-- Browser checks cover switching, anchors, focus, console output, and responsive layout.
-
-## Boundaries
-
-- Always keep released snapshots immutable and version labels exact.
-- Always execute current-version examples against the installed current artifact.
-- Ask before removing a documented version or changing canonical version URLs.
-- Never make old documentation execute against a newer library runtime.
-- Never make an old playground execute against a newer library runtime.
-- Every selectable playground version must resolve to an exact matching dependency; never use a version range for runtime aliases.
-
-## Success criteria
-
-- Users can switch between `6.0.0` and `5.4.0` from the global navigation.
-- URLs are shareable and version-specific.
-- `5.4.0` shows only its historical public surface and output.
-- Existing unversioned links resolve to the latest documentation.
-- Sitemap, metadata, tests, and generated-data checks cover every version.
+- Unit tests cover registry order, route generation, version and surface
+  validation, runtime selection, and snapshot completeness.
+- Component tests cover the picker and the version-specific pages.
+- `yarn build` must generate every supported version route statically.
+- Sitemap, metadata, tests, and generated-data checks must cover every version.
+- In a browser, check version switching, anchors, focus, console output, and
+  responsive layout.

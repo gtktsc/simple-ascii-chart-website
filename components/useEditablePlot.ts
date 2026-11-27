@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { OnMount } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
 import type { Coordinates, Settings } from "simple-ascii-chart";
+import { clampChartPayload } from "../lib/chartLimits.mjs";
 import { LATEST_DOCUMENTATION_VERSION } from "../lib/documentationVersions.mjs";
 import {
   getEditablePlotExecutionError,
@@ -14,12 +15,29 @@ import {
 } from "../lib/editablePlot.mjs";
 
 type EditorHandle = Parameters<OnMount>[0];
+type PlotRuntime = ReturnType<typeof getEditablePlotRuntime>;
 
 type UseEditablePlotOptions = {
+  initiallyLimited?: boolean;
   input: Coordinates;
   options: Settings;
   version?: string;
 };
+
+// Editor code runs in this tab, so it gets the same size limits as the API;
+// oversized charts are trimmed instead of freezing the page.
+function renderLimitedChart(
+  input: unknown,
+  options: unknown,
+  plotRuntime: PlotRuntime,
+) {
+  const payload = clampChartPayload(input, options);
+
+  return {
+    limited: payload.clamped,
+    result: renderEditableChart(payload.input, payload.settings, plotRuntime),
+  };
+}
 
 function identifyEditorInput(editor: EditorHandle, name: string) {
   const textarea = editor.getDomNode()?.querySelector("textarea");
@@ -33,6 +51,7 @@ function identifyEditorInput(editor: EditorHandle, name: string) {
 }
 
 export function useEditablePlot({
+  initiallyLimited = false,
   input,
   options,
   version = LATEST_DOCUMENTATION_VERSION,
@@ -41,14 +60,21 @@ export function useEditablePlot({
   const optionsEditorRef = useRef<EditorHandle | null>(null);
   const initialInputRef = useRef(input);
   const initialOptionsRef = useRef(options);
+  const initiallyLimitedRef = useRef(initiallyLimited);
   const plotRuntime = getEditablePlotRuntime(version);
 
-  const [result, setResult] = useState(() =>
-    renderEditableChart(input, options, plotRuntime),
-  );
+  const [output, setOutput] = useState(() => {
+    const initial = renderLimitedChart(input, options, plotRuntime);
 
-  const plot = useCallback((nextInput: Coordinates, nextOptions: Settings) => {
-    setResult(renderEditableChart(nextInput, nextOptions, plotRuntime));
+    return { ...initial, limited: initiallyLimited || initial.limited };
+  });
+
+  const setResult = useCallback((result: string) => {
+    setOutput({ limited: false, result });
+  }, []);
+
+  const plot = useCallback((nextInput: unknown, nextOptions: unknown) => {
+    setOutput(renderLimitedChart(nextInput, nextOptions, plotRuntime));
   }, [plotRuntime]);
 
   const runCode = useCallback(() => {
@@ -60,7 +86,7 @@ export function useEditablePlot({
       const userOptions = new Function(`${optionsCode}; return options;`)();
 
       if (isEditablePlotPayload(userInput, userOptions)) {
-        plot(userInput as Coordinates, userOptions as Settings);
+        plot(userInput, userOptions);
       } else {
         setResult(getEditablePlotValidationError());
       }
@@ -71,7 +97,7 @@ export function useEditablePlot({
         setResult(errorMessage);
       }
     }
-  }, [plot]);
+  }, [plot, setResult]);
 
   const formatEditor = useCallback(async (editor: EditorHandle | null) => {
     if (!editor) {
@@ -116,19 +142,23 @@ export function useEditablePlot({
   }, [formatEditor]);
 
   useEffect(() => {
-    setResult(
-      renderEditableChart(
-        initialInputRef.current,
-        initialOptionsRef.current,
-        plotRuntime,
-      ),
+    const initial = renderLimitedChart(
+      initialInputRef.current,
+      initialOptionsRef.current,
+      plotRuntime,
     );
+
+    setOutput({
+      ...initial,
+      limited: initiallyLimitedRef.current || initial.limited,
+    });
   }, [plotRuntime]);
 
   return {
+    limited: output.limited,
     mountInputEditor,
     mountOptionsEditor,
-    result,
+    result: output.result,
     runCode,
   };
 }

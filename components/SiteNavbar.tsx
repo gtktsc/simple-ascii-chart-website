@@ -15,14 +15,18 @@ import {
   Navbar,
   PlayIcon,
   Stack,
+  useMediaQuery,
 } from "@pixxl-tools/components";
 import { useState, type ReactNode } from "react";
-import { MOBILE_NAV_QUERY, useMediaQuery } from "../hooks/useMediaQuery";
 import {
   getLibraryVersionFromPathname,
   routeForLibraryVersion,
 } from "../lib/documentationVersions.mjs";
-import { PACKAGE_NAME, SITE_ROUTES } from "../lib/siteConstants";
+import {
+  MOBILE_NAV_QUERY,
+  PACKAGE_NAME,
+  SITE_ROUTES,
+} from "../lib/siteConstants";
 import messages from "../messages/en.json";
 import NavControls from "./NavControls";
 import { useSitePreferences } from "./SiteProviders";

@@ -58,7 +58,10 @@ function createBox(defaultTag: keyof React.JSX.IntrinsicElements) {
 
 const Icon = ({ size: _size }: { size?: string }) => <span aria-hidden="true" />;
 
-vi.mock("@pixxl-tools/components", () => {
+vi.mock("@pixxl-tools/components", async (importOriginal) => {
+  // Hooks run for real so tests exercise pixxl's storage and media-query logic.
+  const { useMediaQuery, usePersistentTheme } =
+    await importOriginal<typeof import("@pixxl-tools/components")>();
   const Box = createBox("div");
   const Inline = createBox("div");
   const Stack = createBox("div");
@@ -241,6 +244,27 @@ vi.mock("@pixxl-tools/components", () => {
     );
   }
 
+  function FooterBar({
+    contact,
+    meta,
+    separator,
+    text,
+  }: BasicProps & {
+    contact?: { href: string; label: React.ReactNode };
+    meta?: React.ReactNode;
+    separator?: React.ReactNode;
+    text?: React.ReactNode;
+  }) {
+    return (
+      <footer>
+        {text ? <p>{text}</p> : null}
+        {contact ? <Link href={contact.href}>{contact.label}</Link> : null}
+        {contact && meta ? <span aria-hidden="true">{separator}</span> : null}
+        {meta ? <span>{meta}</span> : null}
+      </footer>
+    );
+  }
+
   function PixxlProvider({ children, theme }: BasicProps) {
     return <div data-theme={String(theme ?? "")}>{children}</div>;
   }
@@ -263,6 +287,7 @@ vi.mock("@pixxl-tools/components", () => {
     CodeFrame,
     CommandIcon: Icon,
     Container,
+    FooterBar,
     FormField,
     Heading,
     HomeIcon: Icon,
@@ -287,6 +312,8 @@ vi.mock("@pixxl-tools/components", () => {
     SunIcon: Icon,
     Tag,
     Text,
+    useMediaQuery,
+    usePersistentTheme,
   };
 });
 
@@ -367,6 +394,7 @@ vi.mock("@monaco-editor/react", () => {
 
   return {
     default: MonacoEditor,
+    loader: { config: vi.fn() },
   };
 });
 

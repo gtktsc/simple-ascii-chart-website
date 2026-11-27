@@ -5,6 +5,7 @@ import { API_DOCS_BY_VERSION } from "../../../generated/api-docs";
 import {
   DOCUMENTATION_VERSIONS,
   findDocumentationVersion,
+  isHistoricalDocumentationVersion,
 } from "../../../../lib/documentationVersions.mjs";
 import { documentationSurfaceRoute } from "../../../../lib/siteConstants";
 import { formatMessage } from "../../../../lib/messages.mjs";
@@ -19,6 +20,12 @@ function findSurface(version: string, id: string) {
   return API_DOCS_BY_VERSION[version]?.find((surface) => surface.id === id);
 }
 
+function surfaceCopy(version: string, id: string) {
+  return isHistoricalDocumentationVersion(version) && id === "reference"
+    ? messages.documentation.historicalSurfaces.reference
+    : surfaceMessages[id as keyof typeof surfaceMessages];
+}
+
 export function generateStaticParams() {
   return DOCUMENTATION_VERSIONS.flatMap(({ id: version, surfaces }) =>
     surfaces.map((surface) => ({ surface, version })),
@@ -29,11 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { surface: id, version } = await params;
   const surface = findSurface(version, id);
   if (!surface) return {};
-  const baseCopy = surfaceMessages[id as keyof typeof surfaceMessages];
-  const copy =
-    version === "5.4.0" && id === "reference"
-      ? messages.documentation.historicalSurfaces.reference
-      : baseCopy;
+  const copy = surfaceCopy(version, id);
 
   return buildPageMetadata({
     description: copy.description,
@@ -50,11 +53,7 @@ export default async function DocumentationSurface({ params }: PageProps) {
   const versionDefinition = findDocumentationVersion(version);
   const surface = findSurface(version, id);
   if (!versionDefinition || !surface) notFound();
-  const baseCopy = surfaceMessages[id as keyof typeof surfaceMessages];
-  const copy =
-    version === "5.4.0" && id === "reference"
-      ? messages.documentation.historicalSurfaces.reference
-      : baseCopy;
+  const copy = surfaceCopy(version, id);
 
   return (
     <ApiDocumentationPage

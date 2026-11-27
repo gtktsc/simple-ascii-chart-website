@@ -56,15 +56,6 @@ import SiteFooter from "../components/SiteFooter";
 import SiteNavbar from "../components/SiteNavbar";
 import { SiteProviders, useSitePreferences } from "../components/SiteProviders";
 import {
-  applyTheme,
-  getServerThemeSnapshot,
-  getThemeSnapshot,
-  isTheme,
-  readPreferredTheme,
-  subscribeToTheme,
-  THEME_COOKIE_NAME,
-} from "../components/siteThemeStore";
-import {
   applyLibraryVersion,
   getLibraryVersionSnapshot,
   getServerLibraryVersionSnapshot,
@@ -74,16 +65,18 @@ import {
   subscribeToLibraryVersion,
 } from "../components/libraryVersionStore";
 import { useEditablePlot } from "../components/useEditablePlot";
-import { usePersistentTheme } from "../components/usePersistentTheme";
-import { MOBILE_NAV_QUERY, useMediaQuery } from "../hooks/useMediaQuery";
+import { configureMonaco, createMonacoWorker } from "../components/monacoSetup";
+import { loader } from "@monaco-editor/react";
 import { buildPageMetadata, toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
 import {
   DEFAULT_PLAYGROUND_INPUT,
   DEFAULT_PLAYGROUND_OPTIONS,
   EXTERNAL_LINKS,
+  MOBILE_NAV_QUERY,
   PACKAGE_NAME,
   SITE_ROUTES,
   SITE_URL,
+  THEME_STORAGE_KEY,
 } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 import { API_DOCS_BY_VERSION } from "../app/generated/api-docs";
@@ -167,6 +160,12 @@ describe("pages and routes", () => {
     renderWithProviders(<Usage />);
     expect(screen.getAllByText(messages.usage.title).length).toBeGreaterThan(0);
     expect(screen.getByText(messages.usage.library.title)).toBeTruthy();
+    expect(screen.getByText(messages.usage.api.limitsTitle)).toBeTruthy();
+    expect(
+      screen.getByText(/up to 300 columns wide and 150 rows tall/)
+    ).toBeTruthy();
+    expect(screen.getByText(/20 series and 10,000 points/)).toBeTruthy();
+    expect(screen.getByText(/256 KB and GET query strings up to 8,192/)).toBeTruthy();
     cleanup();
 
     renderWithProviders(
@@ -292,7 +291,7 @@ describe("pages and routes", () => {
       }),
     ).resolves.toMatchObject({
       alternates: { canonical: "/documentation/5.4.0/reference" },
-      title: "Shared API reference — 5.4.0",
+      title: "Shared reference — 5.4.0",
     });
     await expect(
       generateDocumentationSurfaceMetadata({
@@ -400,7 +399,7 @@ describe("pages and routes", () => {
         params: Promise.resolve({ surface: "reference", version: "5.4.0" }),
       }),
     );
-    expect(screen.getByText("Shared API reference — 5.4.0")).toBeTruthy();
+    expect(screen.getByText("Shared reference — 5.4.0")).toBeTruthy();
     cleanup();
   });
 
@@ -540,6 +539,16 @@ describe("presentational components", () => {
 
     expect(screen.getByText(messages.footer.support)).toBeTruthy();
     expect(screen.getByText(/2030/)).toBeTruthy();
+    expect(
+      screen
+        .getByRole("link", { name: messages.footer.creditAuthor })
+        .getAttribute("href")
+    ).toBe("https://gtktsc.com");
+    expect(
+      screen
+        .getByRole("link", { name: messages.footer.support })
+        .getAttribute("href")
+    ).toBe(EXTERNAL_LINKS.support);
   });
 });
 
@@ -566,49 +575,31 @@ describe("theme and preferences", () => {
     applyLibraryVersion("6.0.0");
   });
 
-  test("site theme store reads local, cookie, and system preferences", () => {
-    const listener = vi.fn();
-    const unsubscribe = subscribeToTheme(listener);
+  test("SiteProviders restores theme from storage, cookie, and system preference", async () => {
+    function ThemeProbe() {
+      return <span data-testid="theme">{useSitePreferences().theme}</span>;
+    }
+    const renderTheme = async (expected: string) => {
+      renderWithProviders(<ThemeProbe />);
+      await waitFor(() => {
+        expect(screen.getByTestId("theme").textContent).toBe(expected);
+      });
+      cleanup();
+    };
 
-    expect(isTheme("dark")).toBe(true);
-    expect(isTheme("sepia")).toBe(false);
-    expect(getServerThemeSnapshot()).toBe("light");
-
-    applyTheme("dark");
-    expect(getThemeSnapshot()).toBe("dark");
-    expect(listener).toHaveBeenCalledTimes(1);
-
-    localStorage.setItem(THEME_COOKIE_NAME, "light");
-    expect(readPreferredTheme()).toBe("light");
-    localStorage.removeItem(THEME_COOKIE_NAME);
-
-    document.cookie = `${THEME_COOKIE_NAME}=dark`;
-    expect(readPreferredTheme()).toBe("dark");
-
-    document.cookie = `${THEME_COOKIE_NAME}=bad`;
-    installMatchMedia(true);
-    expect(readPreferredTheme()).toBe("dark");
-
-    unsubscribe();
-    applyTheme("light");
-    expect(listener).toHaveBeenCalledTimes(1);
-  });
-
-  test("usePersistentTheme applies and persists theme", async () => {
     installMatchMedia(false);
-    const { result } = renderHook(() => usePersistentTheme());
+    await renderTheme("light");
 
-    await waitFor(() => {
-      expect(result.current.theme).toBe("light");
-    });
+    document.cookie = `${THEME_STORAGE_KEY}=dark; path=/`;
+    await renderTheme("dark");
 
-    act(() => {
-      result.current.setTheme("dark");
-    });
+    localStorage.setItem(THEME_STORAGE_KEY, "light");
+    await renderTheme("light");
 
-    expect(result.current.theme).toBe("dark");
-    expect(localStorage.getItem(THEME_COOKIE_NAME)).toBe("dark");
-    expect(document.cookie).toContain(`${THEME_COOKIE_NAME}=dark`);
+    localStorage.removeItem(THEME_STORAGE_KEY);
+    document.cookie = `${THEME_STORAGE_KEY}=sepia; path=/`;
+    installMatchMedia(true);
+    await renderTheme("dark");
   });
 
   test("useSitePreferences requires provider and NavControls toggles theme", () => {
@@ -621,13 +612,16 @@ describe("theme and preferences", () => {
       messages.sitePreferences.errors.missingProvider
     );
 
+    installMatchMedia(false);
     renderWithProviders(<NavControls />);
     fireEvent.click(screen.getByLabelText(messages.theme.switchToDark));
-    expect(localStorage.getItem(THEME_COOKIE_NAME)).toBe("dark");
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+    expect(document.cookie).toContain(`${THEME_STORAGE_KEY}=dark`);
+    expect(screen.getByLabelText(messages.theme.switchToLight)).toBeTruthy();
   });
 
   test("AboutDemoImage follows active theme", async () => {
-    localStorage.setItem(THEME_COOKIE_NAME, "dark");
+    localStorage.setItem(THEME_STORAGE_KEY, "dark");
 
     renderWithProviders(<AboutDemoImage alt="demo" />);
 
@@ -640,31 +634,30 @@ describe("theme and preferences", () => {
 });
 
 describe("navigation and browser hooks", () => {
-  test("useMediaQuery syncs current match and unsubscribes", async () => {
+  test("SiteNavbar follows the mobile navigation media query", async () => {
     let listener: (() => void) | undefined;
     const media = {
       addEventListener: vi.fn((_event: string, callback: () => void) => {
         listener = callback;
       }),
-      matches: true,
+      matches: false,
       media: MOBILE_NAV_QUERY,
       removeEventListener: vi.fn(),
     };
     window.matchMedia = vi.fn().mockReturnValue(media);
 
-    const { result, unmount } = renderHook(() =>
-      useMediaQuery(MOBILE_NAV_QUERY)
-    );
+    const { unmount } = renderWithProviders(<SiteNavbar />);
 
-    await waitFor(() => {
-      expect(result.current).toBe(true);
-    });
+    expect(window.matchMedia).toHaveBeenCalledWith(MOBILE_NAV_QUERY);
+    expect(screen.getByText(messages.nav.usage)).toBeTruthy();
+    expect(screen.queryByLabelText(messages.nav.openMenuLabel)).toBeNull();
 
     act(() => {
-      media.matches = false;
+      media.matches = true;
       listener?.();
     });
-    expect(result.current).toBe(false);
+    expect(screen.getByLabelText(messages.nav.openMenuLabel)).toBeTruthy();
+    expect(screen.queryByText(messages.nav.usage)).toBeNull();
 
     unmount();
     expect(media.removeEventListener).toHaveBeenCalledWith("change", listener);
@@ -842,6 +835,25 @@ describe("playground components and hooks", () => {
 
     expect(result.current.input).toEqual(input);
     expect(result.current.options).toEqual(options);
+    expect(result.current.limited).toBe(false);
+  });
+
+  test("usePlaygroundState clamps oversized shared links", () => {
+    const input = Array.from({ length: 12_000 }, (_, index) => [index, 1]);
+    const options = { height: 20000, width: 20000 };
+    window.history.pushState(
+      {},
+      "",
+      `/playground?input=${encodeURIComponent(
+        JSON.stringify(input)
+      )}&options=${encodeURIComponent(JSON.stringify(options))}`
+    );
+
+    const { result } = renderHook(() => usePlaygroundState());
+
+    expect(result.current.limited).toBe(true);
+    expect(result.current.input).toHaveLength(10_000);
+    expect(result.current.options).toEqual({ height: 150, width: 300 });
   });
 
   test("usePlaygroundState falls back on malformed URL values", () => {
@@ -915,6 +927,106 @@ describe("playground components and hooks", () => {
       await shortcutHandler?.();
     });
     expect(result.current.result).toMatch(/[┤▲▶]/);
+  });
+
+  test("useEditablePlot clamps oversized runs and clears the notice afterwards", () => {
+    const { result } = renderHook(() =>
+      useEditablePlot({
+        input: [[1, 1]],
+        options: { height: 4, width: 12 },
+      })
+    );
+    const inputEditor = {
+      addCommand: vi.fn(),
+      getAction: () => ({ run: vi.fn(async () => undefined) }),
+      getDomNode: () => null,
+      getValue: vi.fn(() => "const input = [[0, 0], [1, 100000000]]"),
+    };
+    const optionsEditor = {
+      addCommand: vi.fn(),
+      getAction: () => ({ run: vi.fn(async () => undefined) }),
+      getDomNode: () => null,
+      getValue: vi.fn(() => "const options = { width: 20000 }"),
+    };
+
+    expect(result.current.limited).toBe(false);
+
+    act(() => {
+      result.current.mountInputEditor(inputEditor as never);
+      result.current.mountOptionsEditor(optionsEditor as never);
+      result.current.runCode();
+    });
+    expect(result.current.limited).toBe(true);
+    expect(result.current.result).toMatch(/[┤▲▶]/);
+    expect(result.current.result.split("\n").length).toBeLessThan(160);
+
+    optionsEditor.getValue.mockReturnValue("const options = 1");
+    act(() => {
+      result.current.runCode();
+    });
+    expect(result.current.limited).toBe(false);
+    expect(result.current.result).toBe(messages.editablePlot.validationError);
+
+    inputEditor.getValue.mockReturnValue("const input = [[1, 2], [2, 4]]");
+    optionsEditor.getValue.mockReturnValue("const options = { width: 16, height: 6 }");
+    act(() => {
+      result.current.runCode();
+    });
+    expect(result.current.limited).toBe(false);
+  });
+
+  test("DynamicEditablePlot shows the limit notice for clamped links", () => {
+    render(
+      <DynamicEditablePlot
+        input={[[1, 1]]}
+        limited
+        options={{ height: 4, width: 12 }}
+        version="6.0.0"
+      />
+    );
+
+    expect(screen.getByRole("status").textContent).toBe(
+      "Chart reduced to fit the playground limits: up to 300 columns, 150 rows, 20 series, and 10,000 points."
+    );
+  });
+
+  test("monacoSetup bundles workers and hands the loader the local monaco", () => {
+    const created: Array<{ options: WorkerOptions; url: string }> = [];
+    vi.stubGlobal(
+      "Worker",
+      class {
+        constructor(url: URL, options: WorkerOptions) {
+          created.push({ options, url: url.toString() });
+        }
+      }
+    );
+
+    createMonacoWorker("workerMain.js", "javascript");
+    createMonacoWorker("workerMain.js", "editorWorkerService");
+    vi.unstubAllGlobals();
+
+    expect(created).toEqual([
+      {
+        options: { name: "javascript", type: "module" },
+        url: expect.stringMatching(
+          /monaco-editor\/esm\/vs\/language\/typescript\/ts\.worker\.js/
+        ),
+      },
+      {
+        options: { name: "editorWorkerService", type: "module" },
+        url: expect.stringMatching(
+          /monaco-editor\/esm\/vs\/editor\/editor\.worker\.js/
+        ),
+      },
+    ]);
+    expect(created.every(({ url }) => !url.includes("jsdelivr"))).toBe(true);
+
+    const scope = {} as typeof globalThis;
+    configureMonaco(scope);
+    expect(scope.MonacoEnvironment?.getWorker).toBe(createMonacoWorker);
+    expect(loader.config).toHaveBeenCalledWith({
+      monaco: expect.objectContaining({ KeyMod: { CtrlCmd: 2048 } }),
+    });
   });
 
   test("DynamicEditablePlot renders editors and updates output", async () => {

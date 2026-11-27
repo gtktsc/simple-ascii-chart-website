@@ -15,6 +15,7 @@ import {
   PACKAGE_NAME,
   SITE_ROUTES,
 } from "../../lib/siteConstants";
+import { getChartLimitMessageValues } from "../../lib/chartLimits.mjs";
 import { formatMessage } from "../../lib/messages.mjs";
 import { buildPageMetadata } from "../../lib/seoMetadata";
 import messages from "../../messages/en.json";
@@ -26,6 +27,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Usage() {
+  const limitValues = getChartLimitMessageValues();
+
   return (
     <PublicPage
       description={messages.usage.description}
@@ -118,6 +121,17 @@ export default function Usage() {
                 {messages.usage.api.errorResponse}{" "}
                 <Code>{messages.usage.snippets.errorShape}</Code>.
               </p>
+            </Prose>
+
+            <Heading as="h3" size="sm">
+              {messages.usage.api.limitsTitle}
+            </Heading>
+            <Prose>
+              <ul>
+                {messages.usage.api.limits.map((limit) => (
+                  <li key={limit}>{formatMessage(limit, limitValues)}</li>
+                ))}
+              </ul>
             </Prose>
           </Stack>
         </PageSection>

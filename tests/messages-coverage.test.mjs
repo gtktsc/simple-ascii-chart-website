@@ -8,7 +8,7 @@ import messages from "../messages/en.json" with { type: "json" };
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 
-const sourceRoots = ["app", "components", "hooks", "lib", "scripts"];
+const sourceRoots = ["app", "components", "lib", "scripts"];
 const sourceExtensions = new Set([".tsx", ".ts", ".mjs", ".json", ".webmanifest"]);
 const skippedSegments = new Set(["generated"]);
 const technicalLiteralAllowlist = new Set([

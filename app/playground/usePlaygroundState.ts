@@ -10,24 +10,36 @@ import {
   parsePlaygroundInput,
   parsePlaygroundOptions,
 } from "../../lib/playgroundQuery.mjs";
+import { clampChartPayload } from "../../lib/chartLimits.mjs";
+
+type PlaygroundState = {
+  input: Coordinates;
+  limited: boolean;
+  options: Settings;
+};
 
 function getBrowserSearch() {
   return typeof window === "undefined" ? "" : window.location.search;
 }
 
-export function usePlaygroundState() {
-  const [input] = useState<Coordinates>(() =>
-    parsePlaygroundInput(
-      getBrowserSearch(),
-      DEFAULT_PLAYGROUND_INPUT,
-    ),
-  );
-  const [options] = useState<Settings>(() =>
-    parsePlaygroundOptions(
-      getBrowserSearch(),
-      DEFAULT_PLAYGROUND_OPTIONS,
-    ),
+// Shared links are untrusted: clamp them to the API limits before the chart
+// renders so a URL cannot ask the browser for a multi-million-cell grid.
+function readPlaygroundState(): PlaygroundState {
+  const search = getBrowserSearch();
+  const payload = clampChartPayload(
+    parsePlaygroundInput(search, DEFAULT_PLAYGROUND_INPUT),
+    parsePlaygroundOptions(search, DEFAULT_PLAYGROUND_OPTIONS),
   );
 
-  return { input, options };
+  return {
+    input: payload.input,
+    limited: payload.clamped,
+    options: payload.settings,
+  };
+}
+
+export function usePlaygroundState() {
+  const [state] = useState(readPlaygroundState);
+
+  return state;
 }

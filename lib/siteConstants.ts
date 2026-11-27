@@ -33,12 +33,18 @@ export const EXTERNAL_LINKS = {
   cliRepository: "https://github.com/gtktsc/simple-ascii-chart-cli",
   projectArticle: `${GTK_TSC_SITE_URL}/en/blog/ascii-chart-design`,
   support: "https://buymeacoffee.com/gtktsc",
+  author: GTK_TSC_SITE_URL,
 } as const;
 
 export const PACKAGE_NAME = "simple-ascii-chart";
 export const CLI_PACKAGE_NAME = "simple-ascii-chart-cli";
 export const PIXEL_SITE_LOCALE = "en-US";
-export const SITE_URL = "https://simple-ascii-chart.vercel.app";
+// Matches the original site theme store so saved preferences keep working;
+// pixxl uses the same key for the `theme` cookie.
+export const THEME_STORAGE_KEY = "theme";
+// Mirrors the pixxl `md` navbar breakpoint.
+export const MOBILE_NAV_QUERY = "(max-width: 720px)";
+export const SITE_URL = "https://simple-ascii-chart.gtktsc.com";
 export const SITE_TWITTER_HANDLE = "@gtktsc";
 
 export const SITE_SOCIAL_IMAGE = {

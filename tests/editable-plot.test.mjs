@@ -110,7 +110,7 @@ test("editable plot validation rejects primitive settings", () => {
   assert.equal(isEditablePlotPayload([[1, 1]], "bad"), false);
   assert.equal(
     getEditablePlotValidationError(),
-    "Ensure 'input' is a valid Coordinates type and 'options' is a Settings object."
+    "Check that input is an array or an object and that options is an object."
   );
 });
 

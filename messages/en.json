@@ -2,13 +2,13 @@
   "metadata": {
     "title": "simple-ascii-chart",
     "titleTemplate": "%s | simple-ascii-chart",
-    "homeTitle": "simple-ascii-chart | Terminal-native TypeScript ASCII charts",
+    "homeTitle": "simple-ascii-chart | TypeScript ASCII charts for terminals",
     "applicationName": "simple-ascii-chart",
     "manifestShortName": "ASCII Chart",
-    "description": "Simple ASCII Chart is a TypeScript library and CLI for rendering customizable ASCII charts in terminals, logs, API responses, and documentation.",
+    "description": "simple-ascii-chart is a TypeScript library that renders text charts for terminals, logs, API responses, and documentation. A separate package provides a CLI.",
     "authorName": "Bartosz Gryta",
     "authorUrl": "https://gtktsc.com",
-    "socialImageAlt": "simple-ascii-chart terminal chart preview"
+    "socialImageAlt": "Preview of a chart rendered by simple-ascii-chart in a terminal"
   },
   "common": {
     "copy": "Copy",
@@ -36,19 +36,20 @@
     "label": "Breadcrumb"
   },
   "footer": {
-    "credit": "Designed and built by Bartosz Gryta (gtktsc).",
-    "support": "Support",
+    "credit": "Designed and built by",
+    "creditAuthor": "Bartosz Gryta (gtktsc)",
+    "support": "Support this project",
     "separator": "/",
-    "copyright": "{year} © Bartosz Gryta. All rights reserved."
+    "copyright": "© {year} Bartosz Gryta. Released under the MIT License."
   },
   "home": {
-    "description": "Create terminal-native TypeScript ASCII charts for CLIs, logs, API responses, dashboards, and developer documentation.",
+    "description": "Render ASCII charts from TypeScript for command-line tools, logs, API responses, text dashboards, and documentation.",
     "primaryAction": "Open playground",
-    "heroAlt": "Simple ASCII Chart",
-    "intro": "Simple ASCII Chart is a lightweight and flexible TypeScript library for customizable ASCII charts directly in terminal output. It visualizes two-dimensional data, multiple series, colors, formatting, thresholds, legends, and axis labels.",
-    "useCases": "Generate compact charts where graphical rendering is not available: command-line tools, build logs, API responses, diagnostics, and lightweight dashboards.",
-    "usageLink": "Usage",
-    "documentationLink": "API documentation",
+    "heroAlt": "Animated sine and cosine chart drawn by simple-ascii-chart",
+    "intro": "simple-ascii-chart is a TypeScript library that renders charts as plain text. It draws line, point, bar, candlestick, heatmap, and sparkline charts, and bins raw samples into histogram data. Line, point, and bar charts support multiple series, ANSI colors, thresholds, legends, and axis labels, and can be drawn with Braille characters.",
+    "useCases": "Each chart is returned as a string, and the library has no runtime dependencies. Use it where graphics are not available: command-line tools, build logs, API responses, and diagnostics.",
+    "usageLink": "Usage guide",
+    "documentationLink": "Library documentation",
     "demoCodeTitle": "Example code",
     "demoCode": "let step = 0;\nconst interval = 0.1;\nconst maxPoints = 20;\nconst sinPoints: Point[] = [];\nconst cosPoints: Point[] = [];\n\nsetInterval(() => {\n  console.clear();\n\n  sinPoints.push([step, Math.sin(step)]);\n  cosPoints.push([step, Math.cos(step)]);\n\n  if (sinPoints.length > maxPoints) sinPoints.shift();\n  if (cosPoints.length > maxPoints) cosPoints.shift();\n\n  console.log(\n    plot([sinPoints, cosPoints], {\n      showTickLabel: true,\n      color: ['ansiRed', 'ansiBlue'],\n      width: 120,\n      height: 16,\n      yRange: [-1, 1],\n      xLabel: 'Step (π)',\n      yLabel: 'Amplitude',\n      legend: { position: 'bottom', series: ['Sine', 'Cosine'] },\n      axisCenter: [undefined, 0],\n      formatter: (x, { axis }) => {\n        if (axis === 'y') return x;\n        return `${(x / Math.PI).toFixed(1)}π`;\n      },\n    }),\n  );\n\n  step += interval;\n}, 200);",
     "resources": {
@@ -58,7 +59,7 @@
       },
       "libraryRepository": {
         "label": "Source repository",
-        "title": "Library repo"
+        "title": "Library on GitHub"
       },
       "cliPackage": {
         "label": "CLI package",
@@ -66,47 +67,55 @@
       },
       "cliRepository": {
         "label": "Source repository",
-        "title": "CLI repo"
+        "title": "CLI on GitHub"
       }
     },
     "projectArticle": {
       "title": "Project article",
-      "description": "Read the gtktsc.com write-up on the design choices behind simple-ascii-chart, from terminal defaults to API ergonomics:",
-      "link": "Designing simple-ascii-chart"
+      "description": "An article on gtktsc.com explains the design choices behind simple-ascii-chart and its CLI, from readable defaults to shell pipelines:",
+      "link": "What simple-ascii-chart taught me about API design"
     },
     "support": {
       "title": "Support",
-      "prefix": "If this project helps you, consider supporting the open-source work:",
+      "prefix": "If this project helps you, you can support its development:",
       "link": "Buy me a coffee"
     }
   },
   "usage": {
     "title": "Usage",
-    "description": "Install simple-ascii-chart, render charts from TypeScript, use the CLI, or call the hosted chart API.",
-    "intro": "Simple ASCII Chart generates ASCII-based charts in different environments: as a TypeScript library, through the CLI, or over the API.",
+    "description": "Install simple-ascii-chart, render charts from TypeScript, use the CLI, or call the HTTP API.",
+    "intro": "Render charts from TypeScript code with the library, from a shell with the CLI, or over HTTP with the hosted API.",
     "library": {
-      "title": "Library usage",
+      "title": "Library",
       "installPrefix": "Install",
       "installSuffix": "with npm or yarn:",
-      "import": "Import and call the chart function from application code:"
+      "import": "Import plot and pass it your data and settings:"
     },
     "cli": {
-      "title": "CLI usage",
-      "introPrefix": "Generate ASCII charts from the command line with the",
-      "link": "Simple ASCII Chart CLI",
+      "title": "CLI",
+      "introPrefix": "Render charts from the command line with",
+      "link": "simple-ascii-chart-cli",
       "install": "Install the CLI globally:",
-      "render": "Then render a chart directly in the terminal:"
+      "render": "Then render a chart in the terminal:"
     },
     "api": {
-      "title": "API usage",
-      "intro": "The API supports GET query params and POST JSON requests.",
+      "title": "HTTP API",
+      "intro": "The hosted API renders charts with plot. It accepts GET requests with query parameters and POST requests with a JSON body. Both use the same fields.",
       "get": "GET accepts",
       "andOptional": "and optional",
       "queryParameters": "query parameters.",
-      "inputDescription": "chart data as an array of points.",
-      "settingsDescription": "optional chart appearance settings.",
-      "response": "Example API response:",
-      "errorResponse": "Error responses return JSON as"
+      "inputDescription": "chart data as JSON: an array of [x, y] points, or an array of such arrays, one per series.",
+      "settingsDescription": "a JSON object of plot settings, such as width and height.",
+      "response": "Example response",
+      "errorResponse": "Error responses are JSON objects shaped like",
+      "limitsTitle": "Limits",
+      "limits": [
+        "Charts can be up to {maxWidth} columns wide and {maxHeight} rows tall. If you omit width or height, the size derived from your data must fit as well.",
+        "Input can contain up to {maxSeries} series and {maxPoints} points in total. Each axis can have up to {maxAxisTicks} ticks.",
+        "POST bodies can be up to {maxBodyKilobytes} KB and GET query strings up to {maxQueryLength} characters, so send larger charts with POST.",
+        "A request over a limit gets a JSON error with status 400, or 413 when the body is too large.",
+        "Successful GET responses can be cached by CDNs for one day."
+      ]
     },
     "snippets": {
       "npmInstall": "npm install simple-ascii-chart",
@@ -114,36 +123,36 @@
       "libraryExample": "import plot from 'simple-ascii-chart';\n\nconst input = [\n  [1, 1],\n  [2, 4],\n  [3, 8],\n  [4, 16],\n];\n\nconst settings = { width: 20, height: 10 };\nconsole.log(plot(input, settings));\n",
       "cliInstall": "npm install -g {cliPackageName}",
       "cliExample": "simple-ascii-chart \"[[1, 1], [2, 4], [3, 8]]\" --width 20 --height 10",
-      "apiGet": "curl -G https://simple-ascii-chart.vercel.app/api \\\n  --data-urlencode 'input=[[1,2],[2,3],[3,4]]' \\\n  --data-urlencode 'settings={\"width\":50,\"height\":10}'\n",
-      "apiPost": "curl -X POST https://simple-ascii-chart.vercel.app/api \\\n  -H 'content-type: application/json' \\\n  -d '{\"input\":[[1,2],[2,3],[3,4]],\"settings\":{\"width\":50,\"height\":10}}'\n",
+      "apiGet": "curl -G https://simple-ascii-chart.gtktsc.com/api \\\n  --data-urlencode 'input=[[1,2],[2,3],[3,4]]' \\\n  --data-urlencode 'settings={\"width\":50,\"height\":10}'\n",
+      "apiPost": "curl -X POST https://simple-ascii-chart.gtktsc.com/api \\\n  -H 'content-type: application/json' \\\n  -d '{\"input\":[[1,2],[2,3],[3,4]],\"settings\":{\"width\":50,\"height\":10}}'\n",
       "apiResponse": "  ▲\n 4┤   ┏━━\n  │   ┃\n 2┤ ┏━┛\n 1┤━┛\n  └┬─┬─┬▶\n   1 2 3",
       "errorShape": "{ error: { code, message, details? } }"
     }
   },
   "examples": {
     "title": "Examples",
-    "description": "Browse runnable examples for every simple-ascii-chart method with generated source, terminal output, and plot playground links.",
+    "description": "Examples for each simple-ascii-chart function, with source code and terminal output. Most plot examples also open in the playground.",
     "versionTitle": "Examples for {version}",
-    "historicalDescription": "These inputs, settings, and terminal outputs are frozen from simple-ascii-chart {version}.",
-    "openInPlayground": "Open in Playground",
-    "notShareable": "Not shareable via URL: this example includes values that cannot be safely serialized to query parameters.",
+    "historicalDescription": "These inputs, settings, and terminal outputs were captured from simple-ascii-chart {version}.",
+    "openInPlayground": "Open in playground",
+    "notShareable": "This example has no playground link because some of its values, such as functions, cannot be stored in URL query parameters.",
     "items": {
-      "basicWidthHeight": "Basic Example with Width/Height",
-      "logarithmicScale": "Logarithmic Scale",
-      "exponentialGrowth": "Exponential Growth",
-      "areaFill": "With Area Fill",
-      "customThresholds": "Custom Thresholds",
+      "basicWidthHeight": "Basic example with width and height",
+      "logarithmicScale": "Logarithmic curve",
+      "exponentialGrowth": "Exponential growth",
+      "areaFill": "With area fill",
+      "customThresholds": "Custom thresholds",
       "withPoints": "With points",
-      "customAxisCenter": "With Custom Axis Center",
-      "barChart": "Bar Chart",
-      "horizontalBarChart": "Horizontal Bar Chart",
-      "titleAndLabels": "With Title and Labels",
-      "legend": "With Legend",
-      "complexLegend": "With complex Legend",
-      "singleSeriesBarChart": "Bar chart",
-      "negativeBarChart": "Bar chart with negative values and axis center",
-      "singleSeriesHorizontalBarChart": "Horizontal bar chart",
-      "customFormatter": "Custom Formatter",
+      "customAxisCenter": "With custom axis center",
+      "barChart": "Bar chart",
+      "horizontalBarChart": "Horizontal bar chart",
+      "titleAndLabels": "With title and axis labels",
+      "legend": "With legend",
+      "complexLegend": "Legend with series, thresholds, and points",
+      "singleSeriesBarChart": "Bar chart with a single series",
+      "negativeBarChart": "Bar chart with negative values and custom axis center",
+      "singleSeriesHorizontalBarChart": "Horizontal bar chart with a single series",
+      "customFormatter": "Custom formatter",
       "structuredLine": "renderChart: Named line series",
       "structuredCategories": "renderChart: Categorical X axis",
       "structuredMixedSeries": "renderChart: Mixed bar and line series",
@@ -259,31 +268,31 @@
   },
   "documentation": {
     "title": "Documentation",
-    "description": "Learn every simple-ascii-chart function, renderer backend, option, callback, symbol, constant, and error contract.",
-    "intro": "Choose a public API for a focused guide, executable examples, terminal output, and a declaration-generated option reference.",
-    "browseTitle": "API guides",
-    "generatedNotice": "Signatures and option descriptions are generated from the installed simple-ascii-chart declarations. Examples execute against the same package during documentation generation.",
-    "historicalGeneratedNotice": "Signatures and option descriptions are generated from preserved 5.4.0 declarations. Examples and terminal output were captured from the published 5.4.0 runtime.",
+    "description": "Reference for every simple-ascii-chart function and renderer backend, with options, callbacks, symbols, constants, and error codes.",
+    "intro": "Each guide covers one part of the public API with examples, terminal output, and an option reference generated from the type declarations.",
+    "browseTitle": "Guides",
+    "generatedNotice": "Signatures and option descriptions are generated from the type declarations of the installed simple-ascii-chart package. Examples run against the same package when the documentation is generated.",
+    "historicalGeneratedNotice": "Signatures and option descriptions are generated from the saved 5.4.0 type declarations. Examples and terminal output were captured from the published 5.4.0 package.",
     "versionLabel": "Library version",
     "latestVersionLabel": "{version} (latest)",
     "versionTitle": "Documentation for {version}",
     "surfaceVersionTitle": "{surface} — {version}",
     "versions": {
       "6.0.0": {
-        "description": "Complete documentation for the current 6.0.0 API."
+        "description": "Documentation for simple-ascii-chart 6.0.0, the current release."
       },
       "5.4.0": {
-        "description": "Historical documentation for the 5.4.0 plot API."
+        "description": "Archived documentation for the plot API in simple-ascii-chart 5.4.0."
       }
     },
     "surfaceIndex": "On this page",
     "signature": "Signature",
     "examples": "Executable examples",
     "source": "Source",
-    "output": "Terminal output",
+    "output": "Output",
     "options": "Options",
     "publicExports": "Public exports",
-    "publicTypes": "Public types and closed variants",
+    "publicTypes": "Public types",
     "relatedExamples": "Related executable examples",
     "required": "Required",
     "optional": "Optional",
@@ -306,11 +315,11 @@
       },
       "render-chart": {
         "title": "renderChart",
-        "description": "Build structured charts with named series, native string or Date X values, mixed modes, annotations, and a secondary Y-axis."
+        "description": "Build structured charts with named series, string or Date X values, annotations, and a secondary Y axis. One chart can mix line, point, and bar series."
       },
       "candlestick": {
         "title": "candlestick",
-        "description": "Render validated financial OHLC data with direction-aware bodies, wicks, colors, symbols, axes, and thresholds."
+        "description": "Render OHLC data as candlesticks with axes and thresholds. Rising, falling, and unchanged prices can each have their own color and symbol."
       },
       "heatmap": {
         "title": "heatmap",
@@ -318,32 +327,32 @@
       },
       "sparkline": {
         "title": "sparkline",
-        "description": "Render one compact Unicode trend glyph per value with gaps, colors, thresholds, and custom levels."
+        "description": "Render one character per value, with null gaps, colors, thresholds, and custom levels."
       },
       "histogram": {
         "title": "histogram",
-        "description": "Bin raw samples or normalize pre-counted buckets into numeric data suitable for plot."
+        "description": "Bin raw samples, or normalize pre-counted bins, into data that plot can draw."
       },
       "renderers": {
         "title": "ASCII and Braille backends",
-        "description": "Compare both plot-cell backends using identical data and terminal dimensions."
+        "description": "Compare the ASCII and Braille backends on the same data and chart size."
       },
       "reference": {
-        "title": "Shared API reference",
-        "description": "Inspect shared symbols, callback contexts, constants, defaults, and stable error contracts."
+        "title": "Shared reference",
+        "description": "Shared symbols, callback contexts, constants, defaults, error classes, and error codes."
       }
     },
     "historicalSurfaces": {
       "reference": {
-        "title": "Shared API reference",
-        "description": "Inspect the constants, symbols, formatter contexts, and public types exported by version 5.4.0."
+        "title": "Shared reference",
+        "description": "Constants, symbols, formatter contexts, and public types exported by version 5.4.0."
       }
     }
   },
   "playground": {
     "title": "Playground",
     "versionTitle": "Playground — {version}",
-    "description": "Edit chart input and settings in the browser, then render simple-ascii-chart output instantly.",
+    "description": "Edit chart input and options in the browser, then run simple-ascii-chart to see the output.",
     "shortcutHint": "Use Cmd+S or Ctrl+S inside either editor to format and rerun the chart.",
     "errors": {
       "unsupportedVersion": "Unsupported playground library version: {version}"
@@ -361,14 +370,15 @@
     }
   },
   "editablePlot": {
-    "inputDescription": "Edit const input.",
-    "optionsDescription": "Edit const options.",
+    "inputDescription": "Assign the chart data to const input.",
+    "optionsDescription": "Assign the plot settings to const options.",
     "runAction": "Run code and plot",
-    "emptyOutput": "Run code to render output.",
-    "validationError": "Ensure 'input' is a valid Coordinates type and 'options' is a Settings object.",
+    "emptyOutput": "Run the code to see the chart.",
+    "validationError": "Check that input is an array or an object and that options is an object.",
     "plottingError": "Plotting error: {message}",
     "unknownPlottingError": "Plotting error: Unknown error.",
     "executionError": "Error: {message}",
+    "limitNotice": "Chart reduced to fit the playground limits: up to {maxWidth} columns, {maxHeight} rows, {maxSeries} series, and {maxPoints} points.",
     "templates": {
       "input": "const input = {input};",
       "options": "const options = {options};"
@@ -382,8 +392,15 @@
       "INVALID_BODY_JSON": "Request body must be valid JSON.",
       "INVALID_BODY": "Request body must be a JSON object.",
       "MISSING_INPUT_BODY": "Missing required body field: input.",
-      "INVALID_CHART_DATA": "Unable to render chart from the provided input/settings.",
-      "CHART_ERROR_DETAILS": "{message}"
+      "INVALID_CHART_DATA": "Unable to render a chart from the given input and settings.",
+      "CHART_ERROR_DETAILS": "{message}",
+      "PAYLOAD_TOO_LARGE": "Request body is larger than {maxBodyKilobytes} KB.",
+      "QUERY_TOO_LONG": "Query string is longer than {maxQueryLength} characters. Send larger charts with POST.",
+      "TOO_MANY_SERIES": "Input has {value} series; the limit is {max}.",
+      "TOO_MANY_POINTS": "Input has {value} points; the limit is {max}.",
+      "TOO_MANY_TICKS": "An axis asks for {value} ticks; the limit is {max}.",
+      "CHART_TOO_WIDE": "Chart would be {value} columns wide; the limit is {max}. Set settings.width to {max} or less.",
+      "CHART_TOO_TALL": "Chart would be {value} rows tall; the limit is {max}. Set settings.height to {max} or less."
     }
   },
   "generator": {
@@ -391,7 +408,7 @@
       "nodeVersions": ["Node 22", "Node 24"]
     },
     "errors": {
-      "missingPackageRoot": "Unable to locate the simple-ascii-chart package root.",
+      "missingPackageRoot": "Unable to locate the {packageName} package root.",
       "duplicateSurfaceId": "Duplicate API documentation surface ID.",
       "duplicateExampleId": "Duplicate example ID in API documentation surface: {id}",
       "duplicateAnchor": "Duplicate documentation anchor in API surface: {id}",

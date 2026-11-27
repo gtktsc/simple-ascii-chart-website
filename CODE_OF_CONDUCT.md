@@ -1,37 +1,38 @@
-# Code of Conduct
+# Code of conduct
 
 This project aims to be a welcoming and respectful space for everyone.
 
 ## Our standards
 
-Examples of behavior that contributes to a positive environment:
+Expected behavior includes:
 
 - Being respectful and constructive in discussions
-- Accepting feedback gracefully
-- Focusing on what is best for the community and users
-- Showing empathy and kindness to others
+- Taking feedback well
+- Keeping the needs of users and other contributors in mind
+- Being kind and considerate toward others
 
-Examples of unacceptable behavior:
+Unacceptable behavior includes:
 
 - Harassment, discrimination, or hateful language
-- Personal attacks, trolling, or insulting comments
-- Public or private intimidation
-- Sharing private information without explicit consent
+- Insults, personal attacks, or trolling
+- Intimidation, in public or in private
+- Sharing someone's private information without their explicit consent
 
 ## Scope
 
-This Code of Conduct applies to all project spaces, including issues, pull
+This code of conduct applies to all project spaces, including issues, pull
 requests, discussions, and any other community channels.
 
 ## Reporting
 
-If you experience or witness unacceptable behavior, please open a private
-report by contacting the maintainer through GitHub.
+If you experience or witness unacceptable behavior, report it privately by
+email to the maintainer. The address is in the Contact section of
+https://gtktsc.com.
 
-All reports will be reviewed and handled fairly.
+The maintainer will review every report and handle it fairly.
 
 ## Enforcement
 
-Project maintainers are responsible for clarifying and enforcing our standards.
-They may remove, edit, or reject comments, commits, code, wiki edits, issues,
-and other contributions that do not align with this Code of Conduct.
+Project maintainers explain and enforce these standards. They may edit,
+remove, or reject any contribution that does not follow this code of conduct,
+such as an issue, a comment, or a pull request.

@@ -1,19 +1,21 @@
 "use client";
 
-import { PixxlProvider } from "@pixxl-tools/components";
+import {
+  PixxlProvider,
+  usePersistentTheme,
+  type PersistentTheme,
+} from "@pixxl-tools/components";
 import {
   createContext,
   useContext,
   useMemo,
   type ReactNode,
 } from "react";
-import { PIXEL_SITE_LOCALE } from "../lib/siteConstants";
+import { PIXEL_SITE_LOCALE, THEME_STORAGE_KEY } from "../lib/siteConstants";
 import messages from "../messages/en.json";
-import type { Theme } from "./siteThemeStore";
 import { usePersistentLibraryVersion } from "./usePersistentLibraryVersion";
-import { usePersistentTheme } from "./usePersistentTheme";
 
-export type { Theme } from "./siteThemeStore";
+export type Theme = PersistentTheme;
 
 type SitePreferences = {
   libraryVersion: string;
@@ -30,7 +32,9 @@ const SitePreferencesContext = createContext<SitePreferences | null>(null);
 
 export function SiteProviders({ children }: SiteProvidersProps) {
   const { libraryVersion, setLibraryVersion } = usePersistentLibraryVersion();
-  const { setTheme, theme } = usePersistentTheme();
+  const { setTheme, theme } = usePersistentTheme({
+    storageKey: THEME_STORAGE_KEY,
+  });
 
   const preferences = useMemo<SitePreferences>(
     () => ({
