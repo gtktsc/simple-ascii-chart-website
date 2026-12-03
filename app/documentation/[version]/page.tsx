@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
-  Card,
-  Heading,
-  Link as PixxlLink,
   PageSection,
   Prose,
+  ProjectCard,
   PublicPage,
   SimpleGrid,
   Stack,
-  Text,
 } from "@pixxl-tools/components";
 import { API_DOCS_BY_VERSION } from "../../generated/api-docs";
 import {
@@ -24,6 +22,7 @@ import {
 import { formatMessage } from "../../../lib/messages.mjs";
 import { buildPageMetadata } from "../../../lib/seoMetadata";
 import messages from "../../../messages/en.json";
+import UnavailableSurfaceNotice from "../../../components/UnavailableSurfaceNotice";
 import VersionBreadcrumbs from "../../../components/VersionBreadcrumbs";
 
 type PageProps = { params: Promise<{ version: string }> };
@@ -67,42 +66,40 @@ export default async function DocumentationVersion({ params }: PageProps) {
       description={versionCopy.description}
       title={formatMessage(messages.documentation.versionTitle, { version })}
     >
-      <Stack gap="lg">
-        <PageSection>
-          <Prose>
-            <p>{messages.documentation.intro}</p>
-            <p>
-              {isHistorical
-                ? messages.documentation.historicalGeneratedNotice
-                : messages.documentation.generatedNotice}
-            </p>
-          </Prose>
-        </PageSection>
+      <Suspense fallback={null}>
+        <UnavailableSurfaceNotice version={version} />
+      </Suspense>
+      <Stack className="site-sections" gap="none">
+        <Prose>
+          <p>{messages.documentation.intro}</p>
+          <p>
+            {isHistorical
+              ? messages.documentation.historicalGeneratedNotice
+              : messages.documentation.generatedNotice}
+          </p>
+        </Prose>
 
-        <PageSection title={messages.documentation.browseTitle}>
-          <SimpleGrid minItemWidth="240px">
+        <PageSection
+          id="guides"
+          padding="sm"
+          title={messages.documentation.browseTitle}
+          variant="section"
+        >
+          <SimpleGrid minItemWidth="16rem">
             {surfaces.map((surface) => {
-              const baseCopy =
-                surfaceMessages[surface.id as keyof typeof surfaceMessages];
               const copy =
                 isHistorical && surface.id === "reference"
                   ? messages.documentation.historicalSurfaces.reference
-                  : baseCopy;
+                  : surfaceMessages[surface.id as keyof typeof surfaceMessages];
 
               return (
-                <PixxlLink
+                <ProjectCard
+                  description={copy.description}
+                  headingAs="h3"
                   href={documentationSurfaceRoute(version, surface.id)}
                   key={surface.id}
-                >
-                  <Card padding="lg">
-                    <Stack gap="sm">
-                      <Heading as="h3" size="sm">
-                        {copy.title}
-                      </Heading>
-                      <Text tone="muted">{copy.description}</Text>
-                    </Stack>
-                  </Card>
-                </PixxlLink>
+                  title={copy.title}
+                />
               );
             })}
           </SimpleGrid>

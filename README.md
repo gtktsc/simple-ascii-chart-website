@@ -2,8 +2,9 @@
 
 Source code for the [`simple-ascii-chart`](https://www.npmjs.com/package/simple-ascii-chart)
 website: the usage guide, versioned documentation, examples, playground, and
-HTTP API. The site is a Next.js app written in TypeScript and tested with
-Vitest and Testing Library.
+HTTP API. The site is a Next.js app written in TypeScript, built with
+[pixxl](https://github.com/gtktsc/pixxl) components (`@pixxl-tools/components`),
+and tested with Vitest and Testing Library.
 
 - Live site: [https://simple-ascii-chart.gtktsc.com/](https://simple-ascii-chart.gtktsc.com/)
 - Library repository: [https://github.com/gtktsc/ascii-chart](https://github.com/gtktsc/ascii-chart)
@@ -11,11 +12,17 @@ Vitest and Testing Library.
 
 ## Local development
 
+Requires Node.js 22.18 or later and Yarn 1.
+
 ```bash
 yarn install
 yarn docs:generate
 yarn dev
 ```
+
+Until `@pixxl-tools/*` 0.3.0 is published to npm, `package.json` installs it
+from local tarballs in `../pixxl/.release` (a checkout of the pixxl repository
+next to this one).
 
 ## Quality checks
 
@@ -44,7 +51,8 @@ The pages under `/documentation` are generated from the installed
 - one page per public function, plus pages for the renderer backends and the
   shared reference
 
-The generator has two parts: a library-agnostic engine (`lib/apiDocsEngine.mjs`:
+The generator has two parts: a library-agnostic engine
+([`@pixxl-tools/docs-engine`](https://github.com/gtktsc/pixxl/tree/main/docs-engine):
 declaration parsing, validation, output) and the `simple-ascii-chart` config
 (`lib/apiDocsConfig.mjs`: surfaces, examples, option coverage). Older releases
 are served from saved snapshots; see

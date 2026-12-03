@@ -1,17 +1,16 @@
 import {
-  ActionLink,
-  Inline,
-  PageSection,
+  CodeCard,
+  Heading,
   PlayIcon,
-  Prose,
   SimpleGrid,
-  Stack,
+  Text,
 } from "@pixxl-tools/components";
-import CodeCard from "../../components/CodeCard";
+import PlaygroundActionLink from "../../components/PlaygroundActionLink";
 import { CODE_SNIPPET_HEIGHTS } from "../../lib/siteConstants";
 import messages from "../../messages/en.json";
 
 type ExampleSectionProps = {
+  id?: string;
   inputSource?: string;
   optionsSource?: string;
   output: string;
@@ -22,6 +21,7 @@ type ExampleSectionProps = {
 };
 
 export default function ExampleSection({
+  id,
   inputSource,
   optionsSource,
   output,
@@ -31,64 +31,55 @@ export default function ExampleSection({
   title,
 }: ExampleSectionProps) {
   return (
-    <PageSection title={title}>
-      <Stack gap="md">
+    <article className="site-example" id={id}>
+      <div className="site-example-header">
+        <Heading as="h3" size="sm">
+          {title}
+        </Heading>
         {playgroundHref ? (
-          <Inline justify="end" wrap>
-            <ActionLink href={playgroundHref} size="sm" variant="outline">
-              <PlayIcon size="sm" />
-              {messages.examples.openInPlayground}
-            </ActionLink>
-          </Inline>
+          <PlaygroundActionLink href={playgroundHref} size="sm" variant="outline">
+            <PlayIcon size="sm" />
+            {messages.examples.openInPlayground}
+          </PlaygroundActionLink>
         ) : null}
+      </div>
 
-        {source ? (
-          <CodeCard
-            expandable
-            language="javascript"
-            maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
-            title={messages.common.source}
-            variant="soft"
-          >
-            {source}
-          </CodeCard>
-        ) : (
-          <SimpleGrid minItemWidth="260px" style={{ alignItems: "start" }}>
-            <CodeCard
-              expandable
-              language="javascript"
-              maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
-              title={messages.common.input}
-              variant="soft"
-            >
-              {inputSource}
-            </CodeCard>
-            <CodeCard
-              expandable
-              language="javascript"
-              maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
-              title={messages.common.options}
-              variant="soft"
-            >
-              {optionsSource}
-            </CodeCard>
-          </SimpleGrid>
-        )}
-
+      {source ? (
         <CodeCard
-          language="bash"
-          maxHeight={CODE_SNIPPET_HEIGHTS.examplesOutput}
-          title={messages.common.output}
-        >
-          {output}
-        </CodeCard>
+          code={source}
+          language="ts"
+          maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
+          title={messages.common.source}
+        />
+      ) : (
+        <SimpleGrid className="site-example-sources" minItemWidth="16rem">
+          <CodeCard
+            code={inputSource ?? ""}
+            language="js"
+            maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
+            title={messages.common.input}
+          />
+          <CodeCard
+            code={optionsSource ?? ""}
+            language="js"
+            maxHeight={CODE_SNIPPET_HEIGHTS.examplesSource}
+            title={messages.common.options}
+          />
+        </SimpleGrid>
+      )}
 
-        {showNotShareable ? (
-          <Prose density="compact">
-            <p>{messages.examples.notShareable}</p>
-          </Prose>
-        ) : null}
-      </Stack>
-    </PageSection>
+      <CodeCard
+        code={output}
+        maxHeight={CODE_SNIPPET_HEIGHTS.examplesOutput}
+        title={messages.common.output}
+        variant="terminal"
+      />
+
+      {showNotShareable ? (
+        <Text size="sm" tone="muted">
+          {messages.examples.notShareable}
+        </Text>
+      ) : null}
+    </article>
   );
 }

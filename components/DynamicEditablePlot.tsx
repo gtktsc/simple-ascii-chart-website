@@ -3,21 +3,25 @@
 import Editor from "@monaco-editor/react";
 import type { Coordinates, Settings } from "simple-ascii-chart";
 import {
+  Alert,
   Button,
+  CodeCard,
+  PlayIcon,
   Section,
   SimpleGrid,
   Stack,
   Text,
+  formatInlineCode,
+  useSitePreferences,
 } from "@pixxl-tools/components";
-import CodeSnippet from "./CodeSnippet";
 import "./monacoSetup";
 import {
   EDITOR_HEIGHT,
   EDITOR_LANGUAGE,
-  EDITOR_OPTIONS,
-  EDITOR_THEME,
+  INPUT_EDITOR_OPTIONS,
+  OPTIONS_EDITOR_OPTIONS,
+  editorTheme,
 } from "./editablePlotConstants";
-import { CODE_SNIPPET_HEIGHTS } from "../lib/siteConstants";
 import { getChartLimitMessageValues } from "../lib/chartLimits.mjs";
 import { formatMessage } from "../lib/messages.mjs";
 import messages from "../messages/en.json";
@@ -30,37 +34,60 @@ type EditablePlotProps = {
   version: string;
 };
 
+const copy = messages.editablePlot;
+
 export default function EditablePlot({
   input,
   limited: initiallyLimited,
   options,
   version,
 }: EditablePlotProps) {
-  const { limited, mountInputEditor, mountOptionsEditor, result, runCode } =
-    useEditablePlot({ initiallyLimited, input, options, version });
+  const {
+    chart,
+    error,
+    limited,
+    mountInputEditor,
+    mountOptionsEditor,
+    runCode,
+    tabMovesFocus,
+  } = useEditablePlot({ initiallyLimited, input, options, version });
+  const theme = editorTheme(useSitePreferences()?.resolvedTheme);
 
   return (
     <Stack gap="lg">
-      <SimpleGrid className="playground-editor-grid" minItemWidth="320px">
+      {/* Run sits above the editors, so phones reach it without scrolling
+          past them; the keyboard hints are hidden on touch-only screens. */}
+      <div className="playground-toolbar">
+        <Button leading={<PlayIcon size="sm" />} onClick={runCode} tone="primary">
+          {copy.runAction}
+        </Button>
+        <div className="playground-keyboard-hints">
+          <Text size="sm" tone="muted">
+            {copy.keyboardHint}
+          </Text>
+          <Text aria-live="polite" size="sm" tone="muted">
+            {tabMovesFocus ? copy.tabMovesFocusHint : copy.tabIndentsHint}
+          </Text>
+        </div>
+      </div>
+
+      <SimpleGrid className="playground-editor-grid" minItemWidth="18rem">
         <Section
           className="playground-editor-section"
-          description={messages.editablePlot.inputDescription}
+          description={formatInlineCode(copy.inputDescription)}
           title={messages.common.input}
           variant="soft"
         >
           <div className="playground-editor-shell">
             <Editor
               defaultLanguage={EDITOR_LANGUAGE}
-              defaultValue={formatMessage(
-                messages.editablePlot.templates.input,
-                {
-                  input: JSON.stringify(input),
-                }
-              )}
+              defaultValue={formatMessage(copy.templates.input, {
+                input: JSON.stringify(input),
+              })}
               height={EDITOR_HEIGHT}
               onMount={mountInputEditor}
-              options={EDITOR_OPTIONS}
-              theme={EDITOR_THEME}
+              options={INPUT_EDITOR_OPTIONS}
+              theme={theme}
               width="100%"
             />
           </div>
@@ -68,59 +95,51 @@ export default function EditablePlot({
 
         <Section
           className="playground-editor-section"
-          description={messages.editablePlot.optionsDescription}
+          description={formatInlineCode(copy.optionsDescription)}
           title={messages.common.options}
           variant="soft"
         >
           <div className="playground-editor-shell">
             <Editor
               defaultLanguage={EDITOR_LANGUAGE}
-              defaultValue={formatMessage(
-                messages.editablePlot.templates.options,
-                {
-                  options: JSON.stringify(options),
-                }
-              )}
+              defaultValue={formatMessage(copy.templates.options, {
+                options: JSON.stringify(options),
+              })}
               height={EDITOR_HEIGHT}
               onMount={mountOptionsEditor}
-              options={EDITOR_OPTIONS}
-              theme={EDITOR_THEME}
+              options={OPTIONS_EDITOR_OPTIONS}
+              theme={theme}
               width="100%"
             />
           </div>
         </Section>
       </SimpleGrid>
 
-      <Section
-        actions={
-          <Button onClick={runCode} tone="primary">
-            {messages.editablePlot.runAction}
-          </Button>
-        }
-        className="playground-output-section"
-        title={messages.common.output}
-      >
+      <section aria-label={messages.common.output} className="playground-output">
         <Stack gap="sm">
-          {limited ? (
-            <Text role="status" tone="muted">
-              {formatMessage(
-                messages.editablePlot.limitNotice,
-                getChartLimitMessageValues(),
-              )}
-            </Text>
+          {error ? (
+            <Alert live tone="danger" title={copy.errorTitle}>
+              {error}
+            </Alert>
           ) : null}
-          {result ? (
-            <CodeSnippet
-              language="bash"
-              maxHeight={CODE_SNIPPET_HEIGHTS.playgroundOutput}
-            >
-              {result}
-            </CodeSnippet>
-          ) : (
-            <Text tone="muted">{messages.editablePlot.emptyOutput}</Text>
+          {limited && !error ? (
+            <Alert live tone="warning">
+              {formatMessage(copy.limitNotice, getChartLimitMessageValues())}
+            </Alert>
+          ) : null}
+          {chart ? (
+            <CodeCard
+              className="playground-chart"
+              code={chart}
+              data-stale={error ? "true" : undefined}
+              title={error ? copy.staleOutput : messages.common.output}
+              variant="terminal"
+            />
+          ) : error ? null : (
+            <Text tone="muted">{copy.emptyOutput}</Text>
           )}
         </Stack>
-      </Section>
+      </section>
     </Stack>
   );
 }

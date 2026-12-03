@@ -16,7 +16,7 @@ import {
   parsePublicValueDefinitions,
   readPackageTypeDefinitions,
   validateApiDocs,
-} from "../lib/apiDocsEngine.mjs";
+} from "@pixxl-tools/docs-engine";
 import {
   DOCUMENTATION_VERSIONS,
   LATEST_DOCUMENTATION_VERSION,

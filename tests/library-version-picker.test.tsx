@@ -15,8 +15,8 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: state.push }),
 }));
 
-vi.mock("../components/SiteProviders", () => ({
-  useSitePreferences: () => ({
+vi.mock("../components/usePersistentLibraryVersion", () => ({
+  usePersistentLibraryVersion: () => ({
     libraryVersion: state.libraryVersion,
     setLibraryVersion: state.setLibraryVersion,
   }),
@@ -26,6 +26,15 @@ beforeEach(() => {
   state.pathname = "/documentation/6.0.0/plot";
   state.push.mockClear();
   state.setLibraryVersion.mockClear();
+});
+
+test("version picker marks the latest release", () => {
+  render(<LibraryVersionPicker />);
+
+  expect(
+    screen.getByRole("option", { name: "6.0.0 (latest)" }),
+  ).toBeTruthy();
+  expect(screen.getByRole("option", { name: "5.4.0" })).toBeTruthy();
 });
 
 test("version picker navigates to the selected canonical route", () => {
@@ -63,4 +72,15 @@ test("version picker preserves playground query values", () => {
   expect(state.push).toHaveBeenCalledWith(
     "/playground/5.4.0?input=%5B%5B1%2C2%5D%5D&options=%7B%7D",
   );
+});
+
+test("a guide the version lacks opens its index with a note (R2-061)", () => {
+  state.pathname = "/documentation/6.0.0/heatmap";
+  render(<LibraryVersionPicker />);
+
+  fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
+    target: { value: "5.4.0" },
+  });
+
+  expect(state.push).toHaveBeenCalledWith("/documentation/5.4.0?unavailable=heatmap");
 });

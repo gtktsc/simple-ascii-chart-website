@@ -1,20 +1,22 @@
 "use client";
 
-import {
-  ActionLink,
-  type ActionLinkProps,
-} from "@pixxl-tools/components";
+import type { ActionLinkProps } from "@pixxl-tools/components";
 import { playgroundVersionRoute } from "../lib/siteConstants";
-import { useSitePreferences } from "./SiteProviders";
+import PlaygroundActionLink from "./PlaygroundActionLink";
+import { usePersistentLibraryVersion } from "./usePersistentLibraryVersion";
 
-type VersionedPlaygroundLinkProps = Omit<ActionLinkProps, "href">;
+type VersionedPlaygroundLinkProps = Omit<ActionLinkProps, "asChild" | "href">;
 
+/** Opens the playground of the library version the visitor last chose. */
 export default function VersionedPlaygroundLink(
   props: VersionedPlaygroundLinkProps,
 ) {
-  const { libraryVersion } = useSitePreferences();
+  const { libraryVersion } = usePersistentLibraryVersion();
 
   return (
-    <ActionLink {...props} href={playgroundVersionRoute(libraryVersion)} />
+    <PlaygroundActionLink
+      {...props}
+      href={playgroundVersionRoute(libraryVersion)}
+    />
   );
 }

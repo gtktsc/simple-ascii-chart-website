@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import {
-  Card,
-  Heading,
-  Link as PixxlLink,
-  MediaStage,
+  ActionLink,
+  BookOpenIcon,
+  ChartLineIcon,
+  CodeCard,
+  CodeIcon,
+  Container,
+  FeatureGrid,
+  GridIcon,
+  Hero,
+  LayersIcon,
   PageSection,
-  PublicPage,
+  ProjectCard,
   SimpleGrid,
-  Stack,
-  Text,
+  TerminalIcon,
 } from "@pixxl-tools/components";
-import CodeCard from "../components/CodeCard";
 import AboutDemoImage from "../components/AboutDemoImage";
+import JsonLd from "../components/JsonLd";
+import VersionedPlaygroundLink from "../components/VersionedPlaygroundLink";
 import {
+  CLI_PACKAGE_NAME,
   CODE_SNIPPET_HEIGHTS,
   EXTERNAL_LINKS,
   PACKAGE_NAME,
@@ -24,71 +31,50 @@ import {
   createWebSiteStructuredData,
 } from "../lib/structuredData";
 import messages from "../messages/en.json";
-import JsonLd from "../components/JsonLd";
-import VersionedPlaygroundLink from "../components/VersionedPlaygroundLink";
 
 export const metadata: Metadata = buildPageMetadata({
   description: messages.home.description,
   pathname: SITE_ROUTES.home,
-  title: messages.metadata.homeTitle,
 });
 
-const resources = [
+const { features, resources } = messages.home;
+
+const FEATURES = [
+  { icon: <ChartLineIcon />, id: "charts", ...features.charts },
+  { icon: <LayersIcon />, id: "series", ...features.series },
+  { icon: <GridIcon />, id: "braille", ...features.braille },
+  { icon: <CodeIcon />, id: "strings", ...features.strings },
+  { icon: <TerminalIcon />, id: "cli", ...features.cli },
+  { icon: <BookOpenIcon />, id: "versions", ...features.versions },
+];
+
+/** GitHub cards are titled with the repository path ("owner/name"). */
+function repositoryName(url: string) {
+  return new URL(url).pathname.slice(1);
+}
+
+const RESOURCES = [
   {
     href: EXTERNAL_LINKS.libraryPackage,
-    label: messages.home.resources.libraryPackage.label,
-    title: messages.home.resources.libraryPackage.title,
+    title: PACKAGE_NAME,
+    ...resources.libraryPackage,
   },
   {
     href: EXTERNAL_LINKS.libraryRepository,
-    label: messages.home.resources.libraryRepository.label,
-    title: messages.home.resources.libraryRepository.title,
+    title: repositoryName(EXTERNAL_LINKS.libraryRepository),
+    ...resources.libraryRepository,
   },
   {
     href: EXTERNAL_LINKS.cliPackage,
-    label: messages.home.resources.cliPackage.label,
-    title: messages.home.resources.cliPackage.title,
+    title: CLI_PACKAGE_NAME,
+    ...resources.cliPackage,
   },
   {
     href: EXTERNAL_LINKS.cliRepository,
-    label: messages.home.resources.cliRepository.label,
-    title: messages.home.resources.cliRepository.title,
+    title: repositoryName(EXTERNAL_LINKS.cliRepository),
+    ...resources.cliRepository,
   },
 ];
-
-const primaryLinks = [
-  {
-    href: SITE_ROUTES.usage,
-    label: messages.home.usageLink,
-  },
-  {
-    href: SITE_ROUTES.documentation,
-    label: messages.home.documentationLink,
-  },
-];
-
-function LinkedCard({
-  href,
-  label,
-  title,
-}: {
-  href: string;
-  label?: string;
-  title: string;
-}) {
-  return (
-    <PixxlLink href={href}>
-      <Card padding="lg">
-        <Stack gap="md">
-          <Heading as="h2" size="sm">
-            {title}
-          </Heading>
-          {label ? <Text tone="muted">{label}</Text> : null}
-        </Stack>
-      </Card>
-    </PixxlLink>
-  );
-}
 
 export default function Home() {
   const structuredData = [
@@ -97,86 +83,78 @@ export default function Home() {
   ];
 
   return (
-    <>
+    <Container className="site-home" maxWidth="lg">
       <JsonLd data={structuredData} />
-      <PublicPage
+      <Hero
         actions={
-          <VersionedPlaygroundLink tone="primary">
-            {messages.home.primaryAction}
-          </VersionedPlaygroundLink>
+          <>
+            <VersionedPlaygroundLink tone="primary" variant="solid">
+              {messages.home.primaryAction}
+            </VersionedPlaygroundLink>
+            <ActionLink href={SITE_ROUTES.usage} variant="outline">
+              {messages.home.secondaryAction}
+            </ActionLink>
+          </>
         }
-        description={messages.home.description}
-        title={PACKAGE_NAME}
+        eyebrow={messages.home.eyebrow}
+        lead={messages.home.lead}
+        media={<AboutDemoImage alt={messages.home.heroAlt} />}
+        title={messages.home.title}
+      />
+
+      <PageSection
+        padding="sm"
+        title={messages.home.featuresTitle}
+        variant="section"
       >
-        <Stack gap="lg">
-          <PageSection title={PACKAGE_NAME}>
-            <Stack gap="md">
-              <Text>{messages.home.intro}</Text>
+        <FeatureGrid items={FEATURES} variant="card" />
+      </PageSection>
 
-              <MediaStage aspectRatio="16 / 9" fit="cover" style={{ minHeight: 0 }}>
-                <AboutDemoImage alt={messages.home.heroAlt} />
-              </MediaStage>
+      <PageSection
+        description={messages.home.demoDescription}
+        padding="sm"
+        title={messages.home.demoTitle}
+        variant="section"
+      >
+        <CodeCard
+          code={messages.home.demoCode}
+          language="ts"
+          maxHeight={CODE_SNIPPET_HEIGHTS.homeDemo}
+          title={messages.home.demoCodeTitle}
+        />
+      </PageSection>
 
-              <CodeCard
-                expandable
-                language="javascript"
-                maxHeight={CODE_SNIPPET_HEIGHTS.homeDemo}
-                title={messages.home.demoCodeTitle}
-                variant="soft"
-              >
-                {messages.home.demoCode}
-              </CodeCard>
+      <PageSection
+        padding="sm"
+        title={messages.home.resourcesTitle}
+        variant="section"
+      >
+        <SimpleGrid minItemWidth="15rem">
+          {RESOURCES.map((resource) => (
+            <ProjectCard
+              description={resource.description}
+              external
+              href={resource.href}
+              key={resource.href}
+              meta={resource.meta}
+              title={resource.title}
+            />
+          ))}
+        </SimpleGrid>
+      </PageSection>
 
-              <Text tone="muted">{messages.home.useCases}</Text>
-            </Stack>
-          </PageSection>
-
-          <PageSection>
-            <SimpleGrid minItemWidth="220px">
-              {primaryLinks.map((link) => (
-                <LinkedCard
-                  href={link.href}
-                  key={link.href}
-                  title={link.label}
-                />
-              ))}
-            </SimpleGrid>
-          </PageSection>
-
-          <PageSection>
-            <SimpleGrid minItemWidth="220px">
-              {resources.map((resource) => (
-                <LinkedCard
-                  href={resource.href}
-                  key={resource.href}
-                  label={resource.label}
-                  title={resource.title}
-                />
-              ))}
-            </SimpleGrid>
-          </PageSection>
-
-          <PageSection title={messages.home.projectArticle.title}>
-            <Text>
-              {messages.home.projectArticle.description}{" "}
-              <PixxlLink href={EXTERNAL_LINKS.projectArticle}>
-                {messages.home.projectArticle.link}
-              </PixxlLink>
-              .
-            </Text>
-          </PageSection>
-
-          <PageSection title={messages.home.support.title}>
-            <Text>
-              {messages.home.support.prefix}{" "}
-              <PixxlLink href={EXTERNAL_LINKS.support}>
-                {messages.home.support.link}
-              </PixxlLink>
-              .
-            </Text>
-          </PageSection>
-        </Stack>
-      </PublicPage>
-    </>
+      <PageSection
+        padding="sm"
+        title={messages.home.projectArticle.title}
+        variant="section"
+      >
+        <ProjectCard
+          description={messages.home.projectArticle.description}
+          href={EXTERNAL_LINKS.projectArticle}
+          meta={messages.home.projectArticle.meta}
+          title={messages.home.projectArticle.link}
+        />
+      </PageSection>
+    </Container>
   );
 }

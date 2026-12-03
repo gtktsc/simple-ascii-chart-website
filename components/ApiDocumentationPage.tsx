@@ -1,94 +1,131 @@
 import {
-  Card,
-  Code,
+  AnchorNav,
+  ApiPropertyCard,
+  CodeCard,
+  DocumentationLayout,
   Heading,
-  Inline,
+  Link,
   PageSection,
-  Prose,
   PublicPage,
-  SimpleGrid,
   Stack,
-  Tag,
+  Text,
+  TypeSignature,
+  formatInlineCode,
+  type AnchorNavItem,
 } from "@pixxl-tools/components";
 import type { GeneratedApiSurface } from "../app/generated/api-docs";
-import messages from "../messages/en.json";
-import CodeCard from "./CodeCard";
-import DocumentationAnchorNav from "./DocumentationAnchorNav";
-import VersionBreadcrumbs from "./VersionBreadcrumbs";
 import { formatMessage } from "../lib/messages.mjs";
+import { CODE_SNIPPET_HEIGHTS } from "../lib/siteConstants";
+import messages from "../messages/en.json";
+import VersionBreadcrumbs from "./VersionBreadcrumbs";
 
 type SurfaceMessages =
   (typeof messages.documentation.surfaces)[keyof typeof messages.documentation.surfaces];
 
-function renderDescription(description: string) {
-  return description.split(/(`[^`]+`)/g).map((part, index) => {
-    if (!part) return null;
-    if (part.startsWith("`") && part.endsWith("`")) {
-      return <Tag key={`${part}-${index}`}>{part.slice(1, -1)}</Tag>;
-    }
-    return part;
-  });
-}
+type OptionGroup = GeneratedApiSurface["optionGroups"][number];
 
-function groupAnchor(name: string) {
+const SECTION_IDS = {
+  examples: "examples",
+  exports: "public-exports",
+  signature: "signature",
+  types: "public-types",
+} as const;
+
+export function groupAnchor(name: string) {
   return name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
-function OptionGroup({
-  group,
-}: {
-  group: GeneratedApiSurface["optionGroups"][number];
-}) {
+function exampleTitle(exampleId: string) {
+  return messages.documentation.exampleTitles[
+    exampleId as keyof typeof messages.documentation.exampleTitles
+  ];
+}
+
+function sectionItems(surface: GeneratedApiSurface): AnchorNavItem[] {
+  const items: AnchorNavItem[] = [
+    {
+      href: `#${SECTION_IDS.signature}`,
+      id: SECTION_IDS.signature,
+      label: messages.documentation.signature,
+    },
+    {
+      href: `#${SECTION_IDS.examples}`,
+      id: SECTION_IDS.examples,
+      label: messages.documentation.examples,
+    },
+  ];
+
+  if (surface.exports.length > 0) {
+    items.push({
+      href: `#${SECTION_IDS.exports}`,
+      id: SECTION_IDS.exports,
+      label: messages.documentation.publicExports,
+    });
+  }
+
+  if (surface.typeReferences.length > 0) {
+    items.push({
+      href: `#${SECTION_IDS.types}`,
+      id: SECTION_IDS.types,
+      label: messages.documentation.publicTypes,
+    });
+  }
+
+  return [
+    ...items,
+    ...surface.optionGroups.map((group) => ({
+      href: `#${groupAnchor(group.name)}`,
+      id: groupAnchor(group.name),
+      label: group.name,
+    })),
+  ];
+}
+
+function RelatedExamples({ exampleIds }: { exampleIds: readonly string[] }) {
   return (
-    <PageSection id={groupAnchor(group.name)} title={group.name}>
+    <Text size="sm" tone="muted">
+      {messages.documentation.relatedExamples}:{" "}
+      {exampleIds.map((exampleId, index) => (
+        <span key={exampleId}>
+          {index > 0 ? ", " : null}
+          <Link href={`#example-${exampleId}`}>{exampleTitle(exampleId)}</Link>
+        </span>
+      ))}
+    </Text>
+  );
+}
+
+function OptionGroupSection({ group }: { group: OptionGroup }) {
+  const anchor = groupAnchor(group.name);
+
+  return (
+    <PageSection
+      id={anchor}
+      padding="sm"
+      title={<code>{group.name}</code>}
+      variant="section"
+    >
       <Stack gap="md">
-        <Prose density="compact">
-          <p>{renderDescription(group.description)}</p>
-        </Prose>
-        <pre className="documentation-type-definition">
-          <code>{`type ${group.name} = ${group.signature};`}</code>
-        </pre>
-        <SimpleGrid minItemWidth="280px">
+        <Text>{formatInlineCode(group.description)}</Text>
+        <CodeCard
+          code={`type ${group.name} = ${group.signature};`}
+          language="ts"
+          maxHeight={CODE_SNIPPET_HEIGHTS.documentationSource}
+        />
+        <Stack gap="sm">
           {group.options.map((option) => (
-            <Card
+            <ApiPropertyCard
+              description={option.description}
+              id={`${anchor}-${option.anchor}`}
               key={`${group.name}.${option.key}`}
-              padding="lg"
-              variant="soft"
+              name={option.key}
+              required={option.required}
+              type={option.typeSignature}
             >
-              <Stack gap="sm">
-                <Heading as="h3" size="sm">
-                  <Code>{option.key}</Code>
-                </Heading>
-                <Inline gap="xs" wrap>
-                  <Tag>{option.typeSignature}</Tag>
-                  <Tag>
-                    {option.required
-                      ? messages.documentation.required
-                      : messages.documentation.optional}
-                  </Tag>
-                </Inline>
-                <Prose density="compact">
-                  <p>{renderDescription(option.description)}</p>
-                  <p>
-                    {messages.documentation.relatedExamples}:{" "}
-                    {option.exampleIds.map((exampleId, index) => (
-                      <span key={exampleId}>
-                        {index > 0 ? ", " : null}
-                        <a href={`#example-${exampleId}`}>
-                          {
-                            messages.documentation.exampleTitles[
-                              exampleId as keyof typeof messages.documentation.exampleTitles
-                            ]
-                          }
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                </Prose>
-              </Stack>
-            </Card>
+              <RelatedExamples exampleIds={option.exampleIds} />
+            </ApiPropertyCard>
           ))}
-        </SimpleGrid>
+        </Stack>
       </Stack>
     </PageSection>
   );
@@ -103,12 +140,6 @@ export default function ApiDocumentationPage({
   currentVersion: string;
   surface: GeneratedApiSurface;
 }) {
-  const navItems = surface.optionGroups.map((group) => ({
-    href: `#${groupAnchor(group.name)}`,
-    id: group.name,
-    label: group.name,
-  }));
-
   return (
     <PublicPage
       breadcrumbs={
@@ -124,105 +155,113 @@ export default function ApiDocumentationPage({
         version: currentVersion,
       })}
     >
-      <Stack gap="lg">
-        <PageSection title={messages.documentation.signature}>
-          <CodeCard
-            language="javascript"
+      <DocumentationLayout
+        sidebar={
+          <AnchorNav
+            aria-label={messages.documentation.surfaceIndex}
+            items={sectionItems(surface)}
+            scrollSpy
+          />
+        }
+      >
+        <Stack className="site-sections" gap="none">
+          <PageSection
+            id={SECTION_IDS.signature}
+            padding="sm"
             title={messages.documentation.signature}
+            variant="section"
           >
-            {surface.signature}
-          </CodeCard>
-        </PageSection>
+            <TypeSignature copyable>{surface.signature}</TypeSignature>
+          </PageSection>
 
-        <PageSection title={messages.documentation.examples}>
-          <Stack gap="lg">
-            {surface.examples.map((example) => (
-              <Stack gap="md" id={`example-${example.id}`} key={example.id}>
-                <Heading as="h3" size="sm">
-                  {
-                    messages.documentation.exampleTitles[
-                      example.id as keyof typeof messages.documentation.exampleTitles
-                    ]
-                  }
-                </Heading>
-                <CodeCard
-                  expandable
-                  language="javascript"
-                  title={messages.documentation.source}
+          <PageSection
+            id={SECTION_IDS.examples}
+            padding="sm"
+            title={messages.documentation.examples}
+            variant="section"
+          >
+            <Stack gap="lg">
+              {surface.examples.map((example) => (
+                <Stack
+                  className="site-doc-example"
+                  gap="sm"
+                  id={`example-${example.id}`}
+                  key={example.id}
                 >
-                  {example.code}
-                </CodeCard>
-                <CodeCard language="bash" title={messages.documentation.output}>
-                  {example.output}
-                </CodeCard>
+                  <Heading as="h3" size="sm">
+                    {exampleTitle(example.id)}
+                  </Heading>
+                  <CodeCard
+                    code={example.code}
+                    language="ts"
+                    maxHeight={CODE_SNIPPET_HEIGHTS.documentationSource}
+                    title={messages.documentation.source}
+                  />
+                  <CodeCard
+                    code={example.output}
+                    title={messages.documentation.output}
+                    variant="terminal"
+                  />
+                </Stack>
+              ))}
+            </Stack>
+          </PageSection>
+
+          {surface.exports.length > 0 ? (
+            <PageSection
+              id={SECTION_IDS.exports}
+              padding="sm"
+              title={messages.documentation.publicExports}
+              variant="section"
+            >
+              <Stack gap="lg">
+                {surface.exports.map((exportDoc) => (
+                  <Stack gap="sm" key={exportDoc.name}>
+                    <Heading as="h3" size="sm">
+                      <code>{exportDoc.name}</code>
+                    </Heading>
+                    <Text>{formatInlineCode(exportDoc.description)}</Text>
+                    <CodeCard
+                      code={exportDoc.signature}
+                      language="ts"
+                      maxHeight={CODE_SNIPPET_HEIGHTS.documentationSource}
+                    />
+                  </Stack>
+                ))}
               </Stack>
-            ))}
-          </Stack>
-        </PageSection>
+            </PageSection>
+          ) : null}
 
-        {surface.exports.length > 0 ? (
-          <PageSection title={messages.documentation.publicExports}>
-            <SimpleGrid minItemWidth="280px">
-              {surface.exports.map((exportDoc) => (
-                <Card key={exportDoc.name} padding="lg" variant="soft">
-                  <Stack gap="sm">
+          {surface.typeReferences.length > 0 ? (
+            <PageSection
+              id={SECTION_IDS.types}
+              padding="sm"
+              title={messages.documentation.publicTypes}
+              variant="section"
+            >
+              <Stack gap="lg">
+                {surface.typeReferences.map((type) => (
+                  <Stack gap="sm" key={type.name}>
                     <Heading as="h3" size="sm">
-                      {exportDoc.name}
+                      <code>{type.name}</code>
                     </Heading>
-                    <Prose density="compact">
-                      <p>{renderDescription(exportDoc.description)}</p>
-                    </Prose>
-                    <pre className="documentation-type-definition">
-                      <code>{exportDoc.signature}</code>
-                    </pre>
+                    <Text>{formatInlineCode(type.description)}</Text>
+                    <CodeCard
+                      code={`type ${type.name} = ${type.signature};`}
+                      language="ts"
+                      maxHeight={CODE_SNIPPET_HEIGHTS.documentationSource}
+                    />
                   </Stack>
-                </Card>
-              ))}
-            </SimpleGrid>
-          </PageSection>
-        ) : null}
+                ))}
+              </Stack>
+            </PageSection>
+          ) : null}
 
-        {surface.typeReferences.length > 0 ? (
-          <PageSection title={messages.documentation.publicTypes}>
-            <Stack gap="md">
-              {surface.typeReferences.map((type) => (
-                <Card key={type.name} padding="lg" variant="soft">
-                  <Stack gap="sm">
-                    <Heading as="h3" size="sm">
-                      {type.name}
-                    </Heading>
-                    <Prose density="compact">
-                      <p>{renderDescription(type.description)}</p>
-                    </Prose>
-                    <pre className="documentation-type-definition">
-                      <code>{`type ${type.name} = ${type.signature};`}</code>
-                    </pre>
-                  </Stack>
-                </Card>
-              ))}
-            </Stack>
-          </PageSection>
-        ) : null}
-
-        {surface.optionGroups.length > 0 ? (
-          <div className="documentation-layout">
-            <aside className="documentation-index">
-              <Card
-                padding="lg"
-                title={messages.documentation.surfaceIndex}
-                variant="soft"
-              >
-                <DocumentationAnchorNav items={navItems} />
-              </Card>
-            </aside>
-            <Stack className="documentation-settings" gap="lg">
-              {surface.optionGroups.map((group) => (
-                <OptionGroup group={group} key={group.name} />
-              ))}
-            </Stack>
-          </div>
-        ) : null}
-      </Stack>
+          {surface.optionGroups.map((group) => (
+            <OptionGroupSection group={group} key={group.name} />
+          ))}
+        </Stack>
+      </DocumentationLayout>
     </PublicPage>
   );
 }

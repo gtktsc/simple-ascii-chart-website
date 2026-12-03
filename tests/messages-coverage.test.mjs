@@ -18,6 +18,8 @@ const technicalLiteralAllowlist = new Set([
   "return input;",
   "return options;",
   "(prefers-color-scheme: dark)",
+  "(prefers-color-scheme: light)",
+  "light dark",
 ]);
 const technicalLiteralPatterns = [
   /^\.{0,2}\//,

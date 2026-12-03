@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 import type { Coordinates, Settings } from "simple-ascii-chart";
 import {
   DEFAULT_PLAYGROUND_INPUT,
@@ -12,20 +13,17 @@ import {
 } from "../../lib/playgroundQuery.mjs";
 import { clampChartPayload } from "../../lib/chartLimits.mjs";
 
-type PlaygroundState = {
+export type PlaygroundState = {
   input: Coordinates;
   limited: boolean;
   options: Settings;
+  /** The query the state was read from; a new query remounts the editors. */
+  search: string;
 };
-
-function getBrowserSearch() {
-  return typeof window === "undefined" ? "" : window.location.search;
-}
 
 // Shared links are untrusted: clamp them to the API limits before the chart
 // renders so a URL cannot ask the browser for a multi-million-cell grid.
-function readPlaygroundState(): PlaygroundState {
-  const search = getBrowserSearch();
+export function readPlaygroundState(search: string): PlaygroundState {
   const payload = clampChartPayload(
     parsePlaygroundInput(search, DEFAULT_PLAYGROUND_INPUT),
     parsePlaygroundOptions(search, DEFAULT_PLAYGROUND_OPTIONS),
@@ -35,11 +33,19 @@ function readPlaygroundState(): PlaygroundState {
     input: payload.input,
     limited: payload.clamped,
     options: payload.settings,
+    search,
   };
 }
 
-export function usePlaygroundState() {
-  const [state] = useState(readPlaygroundState);
+/**
+ * The chart in the URL (`?input=…&options=…`). Read through Next's
+ * `useSearchParams`, which already holds the destination query while a
+ * client-side navigation from an example's playground link renders this page;
+ * `window.location` still has the previous URL at that point (R2-001).
+ * Render it inside a Suspense boundary: the page is statically generated.
+ */
+export function usePlaygroundState(): PlaygroundState {
+  const search = useSearchParams().toString();
 
-  return state;
+  return useMemo(() => readPlaygroundState(search), [search]);
 }

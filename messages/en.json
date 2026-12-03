@@ -1,8 +1,7 @@
 {
   "metadata": {
     "title": "simple-ascii-chart",
-    "titleTemplate": "%s | simple-ascii-chart",
-    "homeTitle": "simple-ascii-chart | TypeScript ASCII charts for terminals",
+    "tagline": "TypeScript ASCII charts for terminals",
     "applicationName": "simple-ascii-chart",
     "manifestShortName": "ASCII Chart",
     "description": "simple-ascii-chart is a TypeScript library that renders text charts for terminals, logs, API responses, and documentation. A separate package provides a CLI.",
@@ -11,20 +10,13 @@
     "socialImageAlt": "Preview of a chart rendered by simple-ascii-chart in a terminal"
   },
   "common": {
-    "copy": "Copy",
-    "copied": "Copied",
-    "expand": "Expand",
-    "collapse": "Collapse",
     "input": "Input",
     "options": "Options",
     "source": "Source",
     "output": "Output",
-    "type": "Type"
+    "terminal": "Terminal"
   },
   "nav": {
-    "mainNavigationLabel": "Main navigation",
-    "openMenuLabel": "Open main menu",
-    "closeMenuLabel": "Close main menu",
     "about": "About",
     "usage": "Usage",
     "examples": "Examples",
@@ -32,82 +24,113 @@
     "playground": "Playground"
   },
   "breadcrumbs": {
-    "home": "Home",
-    "label": "Breadcrumb"
+    "home": "Home"
   },
   "footer": {
-    "credit": "Designed and built by",
-    "creditAuthor": "Bartosz Gryta (gtktsc)",
-    "support": "Support this project",
-    "separator": "/",
-    "copyright": "© {year} Bartosz Gryta. Released under the MIT License."
+    "author": "Bartosz Gryta",
+    "license": "MIT",
+    "linksLabel": "Project links",
+    "librarySource": "Library source",
+    "websiteSource": "Website source"
   },
   "home": {
     "description": "Render ASCII charts from TypeScript for command-line tools, logs, API responses, text dashboards, and documentation.",
-    "primaryAction": "Open playground",
+    "eyebrow": "TypeScript library and CLI",
+    "title": "ASCII charts for terminals, logs, and docs",
+    "lead": "simple-ascii-chart renders line, point, bar, candlestick, heatmap, and sparkline charts as plain text. Use it in command-line tools, build logs, API responses, and documentation.",
+    "primaryAction": "Open the playground",
+    "secondaryAction": "Read the usage guide",
     "heroAlt": "Animated sine and cosine chart drawn by simple-ascii-chart",
     "intro": "simple-ascii-chart is a TypeScript library that renders charts as plain text. It draws line, point, bar, candlestick, heatmap, and sparkline charts, and bins raw samples into histogram data. Line, point, and bar charts support multiple series, ANSI colors, thresholds, legends, and axis labels, and can be drawn with Braille characters.",
-    "useCases": "Each chart is returned as a string, and the library has no runtime dependencies. Use it where graphics are not available: command-line tools, build logs, API responses, and diagnostics.",
-    "usageLink": "Usage guide",
-    "documentationLink": "Library documentation",
-    "demoCodeTitle": "Example code",
+    "featuresTitle": "Features",
+    "features": {
+      "charts": {
+        "title": "Six chart types",
+        "description": "Line, point, bar, candlestick, heatmap, and sparkline charts, plus histogram binning for raw samples."
+      },
+      "series": {
+        "title": "Multiple series",
+        "description": "Line, point, and bar charts take several series, with legends, thresholds, points, ANSI colors, and axis labels."
+      },
+      "braille": {
+        "title": "ASCII or Braille",
+        "description": "Draw line, point, and bar charts with box-drawing characters or with Braille dots for finer detail."
+      },
+      "strings": {
+        "title": "Plain strings",
+        "description": "Every chart is returned as a string, and the library has no runtime dependencies."
+      },
+      "cli": {
+        "title": "CLI and HTTP API",
+        "description": "Render charts from a shell with simple-ascii-chart-cli, or over HTTP with the hosted API."
+      },
+      "versions": {
+        "title": "Versioned documentation",
+        "description": "Each release keeps its own documentation, examples, and playground."
+      }
+    },
+    "demoTitle": "Example",
+    "demoDescription": "The animated chart above comes from this loop: two series, ANSI colors, a legend, axis labels, and a custom formatter.",
+    "demoCodeTitle": "Animated sine and cosine",
     "demoCode": "let step = 0;\nconst interval = 0.1;\nconst maxPoints = 20;\nconst sinPoints: Point[] = [];\nconst cosPoints: Point[] = [];\n\nsetInterval(() => {\n  console.clear();\n\n  sinPoints.push([step, Math.sin(step)]);\n  cosPoints.push([step, Math.cos(step)]);\n\n  if (sinPoints.length > maxPoints) sinPoints.shift();\n  if (cosPoints.length > maxPoints) cosPoints.shift();\n\n  console.log(\n    plot([sinPoints, cosPoints], {\n      showTickLabel: true,\n      color: ['ansiRed', 'ansiBlue'],\n      width: 120,\n      height: 16,\n      yRange: [-1, 1],\n      xLabel: 'Step (π)',\n      yLabel: 'Amplitude',\n      legend: { position: 'bottom', series: ['Sine', 'Cosine'] },\n      axisCenter: [undefined, 0],\n      formatter: (x, { axis }) => {\n        if (axis === 'y') return x;\n        return `${(x / Math.PI).toFixed(1)}π`;\n      },\n    }),\n  );\n\n  step += interval;\n}, 200);",
+    "resourcesTitle": "Packages and source",
     "resources": {
       "libraryPackage": {
-        "label": "Library package",
-        "title": "simple-ascii-chart"
+        "meta": "npm package",
+        "description": "The TypeScript library: plot, renderChart, candlestick, heatmap, sparkline, and histogram."
       },
       "libraryRepository": {
-        "label": "Source repository",
-        "title": "Library on GitHub"
+        "meta": "GitHub repository",
+        "description": "Library source, issues, and releases."
       },
       "cliPackage": {
-        "label": "CLI package",
-        "title": "simple-ascii-chart-cli"
+        "meta": "npm package",
+        "description": "The command-line interface: render charts from JSON in a terminal."
       },
       "cliRepository": {
-        "label": "Source repository",
-        "title": "CLI on GitHub"
+        "meta": "GitHub repository",
+        "description": "CLI source, issues, and releases."
       }
     },
     "projectArticle": {
-      "title": "Project article",
-      "description": "An article on gtktsc.com explains the design choices behind simple-ascii-chart and its CLI, from readable defaults to shell pipelines:",
-      "link": "What simple-ascii-chart taught me about API design"
-    },
-    "support": {
-      "title": "Support",
-      "prefix": "If this project helps you, you can support its development:",
-      "link": "Buy me a coffee"
+      "title": "Read more",
+      "meta": "Article on gtktsc.com",
+      "link": "What simple-ascii-chart taught me about API design",
+      "description": "The design choices behind simple-ascii-chart and its CLI, from readable defaults to shell pipelines."
     }
   },
   "usage": {
     "title": "Usage",
     "description": "Install simple-ascii-chart, render charts from TypeScript, use the CLI, or call the HTTP API.",
     "intro": "Render charts from TypeScript code with the library, from a shell with the CLI, or over HTTP with the hosted API.",
+    "install": {
+      "title": "Installation",
+      "intro": "Add the library to your project:",
+      "label": "Package manager"
+    },
     "library": {
-      "title": "Library",
-      "installPrefix": "Install",
-      "installSuffix": "with npm or yarn:",
-      "import": "Import plot and pass it your data and settings:"
+      "title": "TypeScript API",
+      "intro": "Import `plot` and pass it your data and settings:"
     },
     "cli": {
       "title": "CLI",
-      "introPrefix": "Render charts from the command line with",
+      "introPrefix": "Render charts from the terminal with",
       "link": "simple-ascii-chart-cli",
       "install": "Install the CLI globally:",
       "render": "Then render a chart in the terminal:"
     },
     "api": {
       "title": "HTTP API",
-      "intro": "The hosted API renders charts with plot. It accepts GET requests with query parameters and POST requests with a JSON body. Both use the same fields.",
-      "get": "GET accepts",
-      "andOptional": "and optional",
-      "queryParameters": "query parameters.",
-      "inputDescription": "chart data as JSON: an array of [x, y] points, or an array of such arrays, one per series.",
-      "settingsDescription": "a JSON object of plot settings, such as width and height.",
+      "intro": "The hosted API renders charts with `plot`. It accepts GET requests with query parameters and POST requests with a JSON body. Both use the same fields:",
+      "fields": [
+        "`input` (required): chart data as JSON, either an array of `[x, y]` points or an array of such arrays, one per series.",
+        "`settings` (optional): a JSON object of `plot` settings, such as `width` and `height`."
+      ],
+      "getTitle": "GET request",
+      "postTitle": "POST request",
       "response": "Example response",
-      "errorResponse": "Error responses are JSON objects shaped like",
+      "responseIntro": "A successful request returns the chart as plain text:",
+      "errorResponse": "Errors return JSON shaped like `{ error: { code, message, details? } }`.",
       "limitsTitle": "Limits",
       "limits": [
         "Charts can be up to {maxWidth} columns wide and {maxHeight} rows tall. If you omit width or height, the size derived from your data must fit as well.",
@@ -118,15 +141,11 @@
       ]
     },
     "snippets": {
-      "npmInstall": "npm install simple-ascii-chart",
-      "yarnInstall": "yarn add simple-ascii-chart",
       "libraryExample": "import plot from 'simple-ascii-chart';\n\nconst input = [\n  [1, 1],\n  [2, 4],\n  [3, 8],\n  [4, 16],\n];\n\nconst settings = { width: 20, height: 10 };\nconsole.log(plot(input, settings));\n",
-      "cliInstall": "npm install -g {cliPackageName}",
       "cliExample": "simple-ascii-chart \"[[1, 1], [2, 4], [3, 8]]\" --width 20 --height 10",
       "apiGet": "curl -G https://simple-ascii-chart.gtktsc.com/api \\\n  --data-urlencode 'input=[[1,2],[2,3],[3,4]]' \\\n  --data-urlencode 'settings={\"width\":50,\"height\":10}'\n",
       "apiPost": "curl -X POST https://simple-ascii-chart.gtktsc.com/api \\\n  -H 'content-type: application/json' \\\n  -d '{\"input\":[[1,2],[2,3],[3,4]],\"settings\":{\"width\":50,\"height\":10}}'\n",
-      "apiResponse": "  ▲\n 4┤   ┏━━\n  │   ┃\n 2┤ ┏━┛\n 1┤━┛\n  └┬─┬─┬▶\n   1 2 3",
-      "errorShape": "{ error: { code, message, details? } }"
+      "apiResponse": "  ▲\n 4┤   ┏━━\n  │   ┃\n 2┤ ┏━┛\n 1┤━┛\n  └┬─┬─┬▶\n   1 2 3"
     }
   },
   "examples": {
@@ -274,9 +293,9 @@
     "generatedNotice": "Signatures and option descriptions are generated from the type declarations of the installed simple-ascii-chart package. Examples run against the same package when the documentation is generated.",
     "historicalGeneratedNotice": "Signatures and option descriptions are generated from the saved 5.4.0 type declarations. Examples and terminal output were captured from the published 5.4.0 package.",
     "versionLabel": "Library version",
-    "latestVersionLabel": "{version} (latest)",
     "versionTitle": "Documentation for {version}",
-    "surfaceVersionTitle": "{surface} — {version}",
+    "surfaceVersionTitle": "{surface} ({version})",
+    "unavailableSurface": "There is no {surface} page in the {version} documentation: it was added in {since}.",
     "versions": {
       "6.0.0": {
         "description": "Documentation for simple-ascii-chart 6.0.0, the current release."
@@ -287,15 +306,13 @@
     },
     "surfaceIndex": "On this page",
     "signature": "Signature",
-    "examples": "Executable examples",
+    "examples": "Examples",
     "source": "Source",
     "output": "Output",
     "options": "Options",
     "publicExports": "Public exports",
     "publicTypes": "Public types",
-    "relatedExamples": "Related executable examples",
-    "required": "Required",
-    "optional": "Optional",
+    "relatedExamples": "Used in",
     "exampleTitles": {
       "plot-complete": "Numeric plot",
       "structured-complete": "Structured chart",
@@ -306,7 +323,9 @@
       "histogram-options": "Histogram bins",
       "renderer-ascii": "ASCII backend",
       "renderer-braille": "Braille backend",
-      "public-reference": "Constants and errors"
+      "public-reference": "Constants and errors",
+      "plot-legacy-complete": "Numeric plot",
+      "public-reference-legacy": "Constants and errors"
     },
     "surfaces": {
       "plot": {
@@ -351,28 +370,24 @@
   },
   "playground": {
     "title": "Playground",
-    "versionTitle": "Playground — {version}",
+    "versionTitle": "Playground for {version}",
     "description": "Edit chart input and options in the browser, then run simple-ascii-chart to see the output.",
-    "shortcutHint": "Use Cmd+S or Ctrl+S inside either editor to format and rerun the chart.",
+    "loading": "Loading the editors…",
     "errors": {
       "unsupportedVersion": "Unsupported playground library version: {version}"
     }
   },
-  "theme": {
-    "switchToDark": "Switch to dark mode",
-    "switchToLight": "Switch to light mode",
-    "darkMode": "Dark mode",
-    "lightMode": "Light mode"
-  },
-  "sitePreferences": {
-    "errors": {
-      "missingProvider": "useSitePreferences must be used inside SiteProviders"
-    }
-  },
   "editablePlot": {
-    "inputDescription": "Assign the chart data to const input.",
-    "optionsDescription": "Assign the plot settings to const options.",
+    "inputDescription": "Assign the chart data to `const input`.",
+    "optionsDescription": "Assign the plot settings to `const options`.",
     "runAction": "Run code and plot",
+    "inputEditorLabel": "Chart input (JavaScript)",
+    "optionsEditorLabel": "Chart options (JavaScript)",
+    "keyboardHint": "Keyboard: Cmd+S or Ctrl+S in an editor formats the code and reruns the chart.",
+    "tabMovesFocusHint": "Tab moves focus out of the editors. Press Ctrl+M in an editor to indent with Tab instead.",
+    "tabIndentsHint": "Tab indents code in the editors. Press Ctrl+M to make Tab move focus again.",
+    "errorTitle": "The chart could not be drawn",
+    "staleOutput": "Last chart that rendered",
     "emptyOutput": "Run the code to see the chart.",
     "validationError": "Check that input is an array or an object and that options is an object.",
     "plottingError": "Plotting error: {message}",
@@ -406,29 +421,9 @@
   "generator": {
     "exampleData": {
       "nodeVersions": ["Node 22", "Node 24"]
-    },
-    "errors": {
-      "missingPackageRoot": "Unable to locate the {packageName} package root.",
-      "duplicateSurfaceId": "Duplicate API documentation surface ID.",
-      "duplicateExampleId": "Duplicate example ID in API documentation surface: {id}",
-      "duplicateAnchor": "Duplicate documentation anchor in API surface: {id}",
-      "incompleteSurfaces": "API documentation surfaces are incomplete: {ids}",
-      "missingPublicType": "Missing public type definition: {name}",
-      "missingPublicExport": "Missing public export declaration: {name}",
-      "missingExportDescription": "Missing description or signature for public export: {name}",
-      "missingTypeDescription": "Missing description for {name}",
-      "missingTypeOptions": "Missing options for {name}",
-      "missingOptionDescription": "Missing description for {path}",
-      "missingOptionExample": "Missing executable example coverage for {path}",
-      "unknownCoveragePath": "Unknown executable example coverage path: {path}",
-      "incompleteExample": "Incomplete executable example: {id}",
-      "missingSurfaceExamples": "Missing executable examples for {id}",
-      "missingGeneratedDocs": "Missing generated docs file: {path}",
-      "staleGeneratedDocs": "Generated docs are out of date. Run: yarn docs:generate"
-    },
-    "logs": {
-      "docsCurrent": "Generated docs are up to date.",
-      "docsWritten": "Generated API docs: {path}"
     }
+  },
+  "notFound": {
+    "secondaryAction": "Browse the documentation"
   }
 }

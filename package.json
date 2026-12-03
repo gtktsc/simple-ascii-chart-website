@@ -2,6 +2,9 @@
   "name": "simple-ascii-chart-website",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "next dev",
     "docs:generate": "node scripts/generate-settings-docs.mjs",
@@ -15,20 +18,21 @@
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
-    "@pixxl-tools/components": "0.2.0",
-    "monaco-editor": "^0.56.0",
+    "@pixxl-tools/components": "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz",
+    "monaco-editor": "^0.58.0",
     "next": "16.4.6",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "simple-ascii-chart": "6.0.0",
     "simple-ascii-chart-5-4-0": "npm:simple-ascii-chart@5.4.0"
   },
   "devDependencies": {
+    "@pixxl-tools/docs-engine": "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "26.6.11",
+    "@types/react": "19.2.18",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/react": "^16.3.2",
-    "@types/node": "26.1.1",
-    "@types/react": "19.2.17",
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
@@ -37,6 +41,14 @@
     "vitest": "^4.1.12"
   },
   "resolutions": {
+    "@pixxl-tools/canchart": "file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz",
+    "@pixxl-tools/candraw": "file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz",
+    "@pixxl-tools/cangraph": "file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz",
+    "@pixxl-tools/cantext": "file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz",
+    "@pixxl-tools/canvas": "file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz",
+    "@pixxl-tools/compare": "file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz",
+    "@pixxl-tools/components": "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz",
+    "@pixxl-tools/docs-engine": "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz",
     "monaco-editor/dompurify": "3.5.0",
     "next/postcss": "8.5.33"
   }

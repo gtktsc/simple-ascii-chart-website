@@ -12,12 +12,6 @@ test("home and usage snippets live in locale messages", () => {
     messages.usage.snippets.libraryExample,
     /import plot from 'simple-ascii-chart'/
   );
-  assert.equal(
-    formatMessage(messages.usage.snippets.cliInstall, {
-      cliPackageName: "simple-ascii-chart-cli",
-    }),
-    "npm install -g simple-ascii-chart-cli"
-  );
   assert.match(messages.usage.snippets.apiGet, /curl -G/);
   assert.match(messages.usage.snippets.apiPost, /content-type/);
   assert.match(messages.usage.snippets.apiResponse, /┏━━/);

@@ -13,7 +13,7 @@ import {
   sanitizeOutput,
   syncGeneratedFile,
   validateApiDocs,
-} from "../lib/apiDocsEngine.mjs";
+} from "@pixxl-tools/docs-engine";
 
 test("coverage validation fails closed for malformed documentation records", () => {
   const createSurface = () => ({

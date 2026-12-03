@@ -1,63 +1,110 @@
-.pixxl-code-frame,
-.pixxl-code-block {
-  background: var(--pixxl-color-surface-muted);
-  color: var(--pixxl-color-text);
+/*
+ * Site-only styles. Everything else comes from @pixxl-tools/components;
+ * values use --pixxl-* tokens and site-only properties use --site-*.
+ */
+:root {
+  /* Inter from next/font (app/layout.tsx); pixxl's sans stack puts it first. */
+  --pixxl-font-sans-brand: var(--font-inter);
 }
 
-.site-code-card[data-collapsed="true"] > :not(.pixxl-card-header) {
+.site-brand-logo {
+  border-radius: var(--pixxl-radius-sm);
+  flex: none;
+}
+
+/* Focused by the skip link; the landmark itself needs no ring. */
+.site-main:focus {
+  outline: none;
+}
+
+.site-home,
+.site-status-page {
+  padding-block: var(--pixxl-space-6) var(--pixxl-layout-section-gap-sm);
+}
+
+/*
+ * Documentation pages: a column of `PageSection variant="section"` (titled
+ * regions with a divider between them). The column starts and ends flush
+ * with the sidebar and the page header.
+ */
+.site-sections > .pixxl-page-section:first-child {
+  padding-block-start: 0;
+}
+
+.site-sections > .pixxl-page-section:last-child {
+  padding-block-end: 0;
+}
+
+.site-sections .pixxl-page-section-title code {
+  font-family: var(--pixxl-font-family-mono);
+}
+
+/* Long identifiers in headings (exports, types) wrap instead of overflowing. */
+.site-sections :where(h2, h3) code {
+  overflow-wrap: anywhere;
+}
+
+.site-example {
+  display: grid;
+  gap: var(--pixxl-space-4);
+  min-width: 0;
+}
+
+.site-example + .site-example,
+.site-doc-example + .site-doc-example {
+  margin-block-start: var(--pixxl-space-4);
+}
+
+.site-example-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pixxl-space-2) var(--pixxl-space-4);
+  justify-content: space-between;
+}
+
+.site-example-sources {
+  align-items: start;
+}
+
+/* Theme-matched demo recording (see components/AboutDemoImage.tsx). */
+.site-demo-image {
+  block-size: auto;
+  border-radius: var(--pixxl-radius-2xl);
+  display: block;
+  inline-size: 100%;
+}
+
+.site-demo-image[data-theme-variant="dark"],
+:root[data-resolved-theme="dark"] .site-demo-image[data-theme-variant="light"] {
   display: none;
 }
 
-.about-demo-image {
+:root[data-resolved-theme="dark"] .site-demo-image[data-theme-variant="dark"] {
   display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
 }
 
-.documentation-layout {
-  display: grid;
-  gap: var(--pixxl-space-5);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-resolved-theme]) .site-demo-image[data-theme-variant="light"] {
+    display: none;
+  }
+
+  :root:not([data-resolved-theme]) .site-demo-image[data-theme-variant="dark"] {
+    display: block;
+  }
 }
 
-.documentation-index,
-.documentation-settings {
-  min-width: 0;
-}
-
-.documentation-metadata-tag {
-  align-self: start;
-  max-width: 100%;
-  width: fit-content;
-}
-
-.documentation-metadata-tag .pixxl-code {
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.documentation-type-definition {
-  background: var(--pixxl-color-surface);
-  border: 1px solid var(--pixxl-color-border);
-  border-radius: var(--pixxl-radius-sm);
-  color: var(--pixxl-color-text);
-  font-family: var(--pixxl-font-mono);
-  font-size: 12px;
-  margin: 0;
-  overflow: auto;
-  padding: var(--pixxl-space-3);
-  white-space: pre-wrap;
-}
-
+/* Monaco measures its container: keep the editors inside the grid track. */
 .playground-editor-grid,
 .playground-editor-grid > *,
 .playground-editor-section,
-.playground-editor-section .pixxl-section-body,
 .playground-editor-shell {
   min-width: 0;
 }
 
 .playground-editor-shell {
+  border: var(--pixxl-border-width-sm) solid var(--pixxl-color-border);
+  border-radius: var(--pixxl-radius-md);
   inline-size: 100%;
   max-inline-size: 100%;
   overflow: hidden;
@@ -68,25 +115,41 @@
   max-inline-size: 100%;
 }
 
-.playground-output-section .pixxl-section-header {
+@media (pointer: coarse) {
+  /* Monaco's input textarea: 16px or more, so iOS does not zoom on focus. */
+  .playground-editor-shell textarea {
+    font-size: var(--pixxl-font-size-md);
+  }
+}
+
+/* Playground toolbar: Run first, then the keyboard instructions. */
+.playground-toolbar {
+  align-items: center;
+  display: flex;
   flex-wrap: wrap;
+  gap: var(--pixxl-space-3) var(--pixxl-space-5);
 }
 
-@media (min-width: 768px) {
-  .documentation-layout {
-    align-items: start;
-    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+.playground-keyboard-hints {
+  display: grid;
+  flex: 1 1 20rem;
+  gap: var(--pixxl-space-1);
+  min-width: 0;
+}
+
+/* Touch-only screens have no Tab, Ctrl+M or Cmd+S to explain. */
+@media (hover: none) and (pointer: coarse) {
+  .playground-keyboard-hints {
+    display: none;
   }
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  .documentation-index {
-    position: sticky;
-    top: var(--pixxl-space-5);
-  }
+/* After an error the last chart stays visible, dimmed, under the alert. */
+.playground-chart[data-stale="true"] {
+  opacity: 0.55;
+}
 
-  .documentation-index > .pixxl-card {
-    max-height: calc(100vh - var(--pixxl-space-5) - var(--pixxl-space-5));
-    overflow: auto;
-  }
+/* "There is no heatmap page in 5.4.0" above a version index (R2-061). */
+.pixxl-public-page-body > .pixxl-alert + .site-sections {
+  margin-block-start: var(--pixxl-space-6);
 }

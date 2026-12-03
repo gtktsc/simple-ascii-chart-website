@@ -23,8 +23,8 @@ redirect permanently to the `6.0.0` page; these redirects live in
 
 - `lib/documentationVersions.mjs`: latest-version constant, the version
   registry (with each version's `kind`), validation, and route mapping.
-- `lib/apiDocsEngine.mjs`: library-agnostic generator engine (declaration
-  parsing, validation, generated-module output).
+- `@pixxl-tools/docs-engine` (dev dependency): library-agnostic generator
+  engine (declaration parsing, validation, generated-module output).
 - `lib/apiDocsConfig.mjs`: `simple-ascii-chart` surfaces, examples, option
   coverage, and per-version declaration sources.
 - `app/generated/api-docs.ts`: generated, immutable documentation snapshots
@@ -35,11 +35,12 @@ redirect permanently to the `6.0.0` page; these redirects live in
 - `app/playground/[version]`: playground for a version.
 - `package.json`: the exact current dependency, plus an npm alias for each
   historical playground runtime.
-- `components/LibraryVersionPicker.tsx`: accessible, site-wide version picker.
+- `components/LibraryVersionPicker.tsx`: site-wide version picker, built on
+  pixxl's `VersionPicker`.
 - `components/libraryVersionStore.ts`: version preference saved for the whole
   site.
-- `components/NavControls.tsx`: version picker and theme control in the top
-  right corner.
+- `components/SiteShell.tsx`: site header (navigation, version picker, theme
+  switcher) and footer.
 
 ## Registry
 
@@ -62,7 +63,8 @@ all derive from it.
 
 ## Version picker
 
-The picker sits beside the theme control on every page.
+The picker sits beside the theme switcher in the header of every page (in the
+menu on small screens).
 
 - On documentation, example, and playground pages it opens the same page in the
   chosen version right away. A documentation page that the chosen version does

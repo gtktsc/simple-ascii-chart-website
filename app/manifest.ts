@@ -1,9 +1,14 @@
 import type { MetadataRoute } from "next";
+import { getThemeColors } from "@pixxl-tools/components/tokens";
+import { SITE_ACCENT } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 
 export default function manifest(): MetadataRoute.Manifest {
+  const { background } = getThemeColors("light", SITE_ACCENT);
+
   return {
-    background_color: "#111923",
+    background_color: background,
+    description: messages.metadata.description,
     display: "standalone",
     icons: [
       {
@@ -19,6 +24,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     name: messages.metadata.applicationName,
     short_name: messages.metadata.manifestShortName,
-    theme_color: "#111923",
+    start_url: "/",
+    theme_color: background,
   };
 }

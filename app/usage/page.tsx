@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import {
-  Code,
-  Heading,
-  Link as PixxlLink,
+  CodeCard,
+  InstallCommand,
+  Link,
   PageSection,
   Prose,
   PublicPage,
   Stack,
+  Text,
+  formatInlineCode,
 } from "@pixxl-tools/components";
-import CodeSnippet from "../../components/CodeSnippet";
 import {
   CLI_PACKAGE_NAME,
   EXTERNAL_LINKS,
@@ -17,6 +18,7 @@ import {
 } from "../../lib/siteConstants";
 import { getChartLimitMessageValues } from "../../lib/chartLimits.mjs";
 import { formatMessage } from "../../lib/messages.mjs";
+import { PACKAGE_MANAGERS } from "../../lib/packageManagers";
 import { buildPageMetadata } from "../../lib/seoMetadata";
 import messages from "../../messages/en.json";
 
@@ -26,6 +28,8 @@ export const metadata: Metadata = buildPageMetadata({
   title: messages.usage.title,
 });
 
+const { api, cli, install, library, snippets } = messages.usage;
+
 export default function Usage() {
   const limitValues = getChartLimitMessageValues();
 
@@ -34,101 +38,78 @@ export default function Usage() {
       description={messages.usage.description}
       title={messages.usage.title}
     >
-      <Stack gap="lg">
-        <PageSection>
-          <Prose>
-            <p>{messages.usage.intro}</p>
-          </Prose>
-        </PageSection>
+      <Stack className="site-sections" gap="none">
+        <Prose>
+          <p>{messages.usage.intro}</p>
+        </Prose>
 
-        <PageSection title={messages.usage.library.title}>
+        <PageSection id="installation" padding="sm" title={install.title} variant="section">
           <Stack gap="md">
-            <Prose>
-              <p>
-                {messages.usage.library.installPrefix}{" "}
-                <strong>{PACKAGE_NAME}</strong>{" "}
-                {messages.usage.library.installSuffix}
-              </p>
-            </Prose>
-            <CodeSnippet language="bash">{messages.usage.snippets.npmInstall}</CodeSnippet>
-            <CodeSnippet language="bash">{messages.usage.snippets.yarnInstall}</CodeSnippet>
-            <Prose>
-              <p>{messages.usage.library.import}</p>
-            </Prose>
-            <CodeSnippet language="javascript">
-              {messages.usage.snippets.libraryExample}
-            </CodeSnippet>
+            <Text>{install.intro}</Text>
+            <InstallCommand
+              label={install.label}
+              managers={PACKAGE_MANAGERS}
+              packages={PACKAGE_NAME}
+            />
           </Stack>
         </PageSection>
 
-        <PageSection title={messages.usage.cli.title}>
+        <PageSection id="typescript-api" padding="sm" title={library.title} variant="section">
           <Stack gap="md">
-            <Prose>
-              <p>
-                {messages.usage.cli.introPrefix}{" "}
-                <PixxlLink href={EXTERNAL_LINKS.cliRepository}>
-                  {messages.usage.cli.link}
-                </PixxlLink>
-                .
-              </p>
-              <p>{messages.usage.cli.install}</p>
-            </Prose>
-            <CodeSnippet language="bash">
-              {formatMessage(messages.usage.snippets.cliInstall, {
-                cliPackageName: CLI_PACKAGE_NAME,
-              })}
-            </CodeSnippet>
-            <Prose>
-              <p>{messages.usage.cli.render}</p>
-            </Prose>
-            <CodeSnippet language="bash">{messages.usage.snippets.cliExample}</CodeSnippet>
+            <Text>{formatInlineCode(library.intro)}</Text>
+            <CodeCard code={snippets.libraryExample} language="ts" />
           </Stack>
         </PageSection>
 
-        <PageSection title={messages.usage.api.title}>
+        <PageSection id="cli" padding="sm" title={cli.title} variant="section">
+          <Stack gap="md">
+            <Text>
+              {cli.introPrefix}{" "}
+              <Link href={EXTERNAL_LINKS.cliRepository}>{cli.link}</Link>.
+            </Text>
+            <Text>{cli.install}</Text>
+            <InstallCommand
+              global
+              label={install.label}
+              managers={PACKAGE_MANAGERS}
+              packages={CLI_PACKAGE_NAME}
+            />
+            <Text>{cli.render}</Text>
+            <CodeCard code={snippets.cliExample} language="bash" />
+          </Stack>
+        </PageSection>
+
+        <PageSection id="http-api" padding="sm" title={api.title} variant="section">
           <Stack gap="md">
             <Prose>
-              <p>{messages.usage.api.intro}</p>
-              <p>
-                {messages.usage.api.get} <Code>input</Code>{" "}
-                {messages.usage.api.andOptional} <Code>settings</Code>{" "}
-                {messages.usage.api.queryParameters}
-              </p>
+              <p>{formatInlineCode(api.intro)}</p>
               <ul>
-                <li>
-                  <strong>input</strong>: {messages.usage.api.inputDescription}
-                </li>
-                <li>
-                  <strong>settings</strong>:{" "}
-                  {messages.usage.api.settingsDescription}
-                </li>
+                {api.fields.map((field) => (
+                  <li key={field}>{formatInlineCode(field)}</li>
+                ))}
               </ul>
             </Prose>
-
-            <CodeSnippet language="bash">{messages.usage.snippets.apiGet}</CodeSnippet>
-
-            <CodeSnippet language="bash">{messages.usage.snippets.apiPost}</CodeSnippet>
-
-            <Heading as="h3" size="sm">
-              {messages.usage.api.response}
-            </Heading>
-            <CodeSnippet language="bash">
-              {messages.usage.snippets.apiResponse}
-            </CodeSnippet>
-
+            <CodeCard
+              code={snippets.apiGet}
+              language="bash"
+              title={api.getTitle}
+            />
+            <CodeCard
+              code={snippets.apiPost}
+              language="bash"
+              title={api.postTitle}
+            />
+            <Text>{api.responseIntro}</Text>
+            <CodeCard
+              code={snippets.apiResponse}
+              title={api.response}
+              variant="terminal"
+            />
+            <Text>{formatInlineCode(api.errorResponse)}</Text>
             <Prose>
-              <p>
-                {messages.usage.api.errorResponse}{" "}
-                <Code>{messages.usage.snippets.errorShape}</Code>.
-              </p>
-            </Prose>
-
-            <Heading as="h3" size="sm">
-              {messages.usage.api.limitsTitle}
-            </Heading>
-            <Prose>
+              <h3>{api.limitsTitle}</h3>
               <ul>
-                {messages.usage.api.limits.map((limit) => (
+                {api.limits.map((limit) => (
                   <li key={limit}>{formatMessage(limit, limitValues)}</li>
                 ))}
               </ul>

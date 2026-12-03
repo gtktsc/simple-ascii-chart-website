@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { formatHomeTitle, formatPageTitle } from "@pixxl-tools/components/server";
 import {
   PACKAGE_NAME,
-  PIXEL_SITE_LOCALE,
+  SITE_LOCALE,
   SITE_SOCIAL_IMAGE,
   SITE_TWITTER_HANDLE,
   SITE_URL,
@@ -12,7 +13,12 @@ type BuildPageMetadataOptions = {
   description: string;
   index?: boolean;
   pathname: string;
-  title: string;
+  /**
+   * The page's own name ("Usage"); the root layout's template adds the site
+   * ("Usage – simple-ascii-chart"). Omit it on the landing page, which uses
+   * the template default ("simple-ascii-chart – tagline").
+   */
+  title?: string;
 };
 
 const ensureLeadingSlash = (value: string) => {
@@ -23,12 +29,11 @@ export const toCanonicalAbsoluteUrl = (pathname: string) => {
   return new URL(ensureLeadingSlash(pathname), SITE_URL).toString();
 };
 
-const toRenderedTitle = (pathname: string, title: string) => {
-  if (ensureLeadingSlash(pathname) === "/") {
-    return title;
-  }
-
-  return `${title} | ${PACKAGE_NAME}`;
+/** The full document title, for Open Graph and Twitter cards. */
+const toRenderedTitle = (title: string | undefined) => {
+  return title
+    ? formatPageTitle(title, PACKAGE_NAME)
+    : formatHomeTitle(PACKAGE_NAME, { tagline: messages.metadata.tagline });
 };
 
 export const buildPageMetadata = ({
@@ -39,7 +44,7 @@ export const buildPageMetadata = ({
 }: BuildPageMetadataOptions): Metadata => {
   const canonicalPath = ensureLeadingSlash(pathname);
   const canonicalUrl = toCanonicalAbsoluteUrl(canonicalPath);
-  const renderedTitle = toRenderedTitle(canonicalPath, title);
+  const renderedTitle = toRenderedTitle(title);
   const socialImageUrl = toCanonicalAbsoluteUrl(SITE_SOCIAL_IMAGE.path);
 
   return {
@@ -57,7 +62,7 @@ export const buildPageMetadata = ({
           width: SITE_SOCIAL_IMAGE.width,
         },
       ],
-      locale: PIXEL_SITE_LOCALE.replace("-", "_"),
+      locale: SITE_LOCALE.replace("-", "_"),
       siteName: messages.metadata.applicationName,
       title: renderedTitle,
       type: "website",
@@ -67,12 +72,7 @@ export const buildPageMetadata = ({
       follow: true,
       index,
     },
-    title:
-      canonicalPath === "/"
-        ? {
-            absolute: title,
-          }
-        : title,
+    ...(title ? { title } : {}),
     twitter: {
       card: "summary_large_image",
       creator: SITE_TWITTER_HANDLE,

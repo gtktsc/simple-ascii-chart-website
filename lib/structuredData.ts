@@ -1,6 +1,6 @@
 import {
   EXTERNAL_LINKS,
-  PIXEL_SITE_LOCALE,
+  SITE_LOCALE,
   SITE_ROUTES,
   SITE_SOCIAL_IMAGE,
 } from "./siteConstants";
@@ -18,7 +18,7 @@ export const createWebSiteStructuredData = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     description: messages.metadata.description,
-    inLanguage: PIXEL_SITE_LOCALE,
+    inLanguage: SITE_LOCALE,
     name: messages.metadata.applicationName,
     url: toCanonicalAbsoluteUrl(SITE_ROUTES.home),
   };
@@ -32,7 +32,7 @@ export const createSoftwareSourceCodeStructuredData = () => {
     codeRepository: EXTERNAL_LINKS.libraryRepository,
     description: messages.home.intro,
     image: toCanonicalAbsoluteUrl(SITE_SOCIAL_IMAGE.path),
-    inLanguage: PIXEL_SITE_LOCALE,
+    inLanguage: SITE_LOCALE,
     license: `${EXTERNAL_LINKS.libraryRepository}/blob/main/LICENSE`,
     name: messages.metadata.applicationName,
     programmingLanguage: "TypeScript",

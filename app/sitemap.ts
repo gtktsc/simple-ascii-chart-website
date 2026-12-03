@@ -9,11 +9,11 @@ import {
 } from "../lib/siteConstants";
 import { toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
 
+// `/examples`, `/documentation` and `/playground` redirect to the latest
+// version, so only the versioned URLs are listed.
 const routes = [
   { path: SITE_ROUTES.home, priority: 1 },
   { path: SITE_ROUTES.usage, priority: 0.8 },
-  { path: SITE_ROUTES.examples, priority: 0.8 },
-  { path: SITE_ROUTES.documentation, priority: 0.8 },
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
