@@ -28,7 +28,7 @@ export function playgroundVersionRoute(version: string) {
 
 export const EXTERNAL_LINKS = {
   libraryPackage: "https://www.npmjs.com/package/simple-ascii-chart",
-  libraryRepository: "https://github.com/gtktsc/ascii-chart",
+  libraryRepository: "https://github.com/gtktsc/simple-ascii-chart",
   cliPackage: "https://www.npmjs.com/package/simple-ascii-chart-cli",
   cliRepository: "https://github.com/gtktsc/simple-ascii-chart-cli",
   websiteRepository: "https://github.com/gtktsc/simple-ascii-chart-website",
@@ -44,6 +44,12 @@ export const CLI_PACKAGE_NAME = "simple-ascii-chart-cli";
 export const SITE_LOCALE = "en-US";
 /** `data-accent` preset of this site; the other gtktsc.com sites use their own. */
 export const SITE_ACCENT = "green";
+/**
+ * Theme cookie shared by every gtktsc.com site: the library sets it on
+ * `.gtktsc.com` for gtktsc.com and its subdomains and keeps it host-only on
+ * localhost and preview hosts (`resolveCookieDomain`).
+ */
+export const SITE_COOKIE_DOMAIN = { shared: ".gtktsc.com" } as const;
 export const SITE_URL = "https://simple-ascii-chart.gtktsc.com";
 export const SITE_TWITTER_HANDLE = "@gtktsc";
 

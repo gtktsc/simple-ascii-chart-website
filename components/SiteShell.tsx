@@ -12,8 +12,7 @@ import {
   type FooterBarSource,
   type SiteHeaderLink,
 } from "@pixxl-tools/components";
-import { useState, type ReactNode } from "react";
-import { getCookieDomain } from "../lib/cookieDomain.mjs";
+import type { ReactNode } from "react";
 import {
   getLibraryVersionFromPathname,
   routeForLibraryVersion,
@@ -22,6 +21,7 @@ import {
   EXTERNAL_LINKS,
   PACKAGE_NAME,
   SITE_ACCENT,
+  SITE_COOKIE_DOMAIN,
   SITE_LOCALE,
   SITE_ROUTES,
 } from "../lib/siteConstants";
@@ -60,11 +60,6 @@ const FOOTER_SOURCES: FooterBarSource[] = [
   },
 ];
 
-const FOOTER_LINKS = [
-  // The author's home page, labelled with its host name ("gtktsc.com").
-  { href: EXTERNAL_LINKS.author, label: new URL(EXTERNAL_LINKS.author).host },
-];
-
 /** Version-aware header links: versioned sections open the chosen release. */
 export function useSiteNavLinks(pathname: string): SiteHeaderLink[] {
   const { libraryVersion } = usePersistentLibraryVersion();
@@ -85,45 +80,32 @@ function SiteNavigation() {
 
   return (
     <SiteHeader
-      brand={
-        <>
-          <Image
-            alt=""
-            className="site-brand-logo"
-            height={28}
-            priority
-            src="/android-chrome-192x192.png"
-            width={28}
-          />
-          <span>{PACKAGE_NAME}</span>
-        </>
-      }
+      brand={PACKAGE_NAME}
       brandHref={SITE_ROUTES.home}
       breakpoint="lg"
       controls={<LibraryVersionPicker />}
       currentPath={pathname}
       links={links}
+      // The app icon (public/icon.svg) in the library's 32 px logo slot.
+      logo={<Image alt="" height={32} priority src="/icon.svg" width={32} />}
       renderLink={(props, link) =>
-        // A new document for the playground: its CSP differs (R2-025).
+        // A new document for the playground: its CSP differs.
         link.id === "playground" ? <a {...props} /> : <Link {...props} />
       }
-      skipToContent="#main"
       themeSwitcher
     />
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ year }: { year: number }) {
   return (
     <FooterBar
       author={{ href: EXTERNAL_LINKS.author, name: messages.footer.author }}
-      copyright={{ owner: messages.footer.author }}
+      copyright={{ owner: messages.footer.author, year }}
       license={{
         href: EXTERNAL_LINKS.websiteLicense,
         name: messages.footer.license,
       }}
-      links={FOOTER_LINKS}
-      linksLabel={messages.footer.linksLabel}
       source={FOOTER_SOURCES}
       support={{ href: EXTERNAL_LINKS.support }}
     />
@@ -133,35 +115,36 @@ function SiteFooter() {
 /**
  * Client shell around every page: theme and accent (applied before paint by
  * the provider's ThemeScript; the theme uses the library's default
- * `pixxl-theme` key, shared with the other gtktsc.com sites), next/link for
- * library links, the header, the main landmark and the footer.
+ * `pixxl-theme` key, shared with the other gtktsc.com sites through the
+ * `.gtktsc.com` cookie), next/link for library links, the header (skip link
+ * to the library's `#main`), the main landmark and the footer.
+ *
+ * `year`: the copyright year, read on the server by the root layout so the
+ * prerendered footer and the hydrated one agree.
  */
-export default function SiteShell({ children }: { children: ReactNode }) {
-  // Shared with the other gtktsc.com sites; host-only cookies elsewhere.
-  const [cookieDomain] = useState(() =>
-    typeof window === "undefined"
-      ? undefined
-      : getCookieDomain(window.location.hostname),
-  );
-
+export default function SiteShell({
+  children,
+  year,
+}: {
+  children: ReactNode;
+  year: number;
+}) {
   return (
     <SitePreferencesProvider
       accent={SITE_ACCENT}
       accentStorageKey={false}
-      cookieDomain={cookieDomain}
+      cookieDomain={SITE_COOKIE_DOMAIN}
       densityStorageKey={false}
       linkComponent={Link}
       locale={SITE_LOCALE}
       localeCookieName={false}
       themeAttribute="data-resolved-theme"
     >
-      <LegacyThemeMigration cookieDomain={cookieDomain} />
+      <LegacyThemeMigration />
       <AppShell className="site-shell">
         <SiteNavigation />
-        <AppMain className="site-main" id="main" tabIndex={-1}>
-          {children}
-        </AppMain>
-        <SiteFooter />
+        <AppMain>{children}</AppMain>
+        <SiteFooter year={year} />
       </AppShell>
     </SitePreferencesProvider>
   );

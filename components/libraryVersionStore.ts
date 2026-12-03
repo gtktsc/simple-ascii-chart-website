@@ -13,8 +13,29 @@ export const isLibraryVersion = (
 ): value is string =>
   Boolean(value && findDocumentationVersion(value));
 
+/**
+ * Storage can throw (site data blocked: SecurityError; quota exceeded). The
+ * version choice is a convenience, so a failure falls back to the latest
+ * version instead of crashing the root layout.
+ */
+const readStoredVersion = () => {
+  try {
+    return localStorage.getItem(LIBRARY_VERSION_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+const storeVersion = (version: string) => {
+  try {
+    localStorage.setItem(LIBRARY_VERSION_STORAGE_KEY, version);
+  } catch {
+    // Not persisted; the choice still applies to this page view.
+  }
+};
+
 export const readPreferredLibraryVersion = () => {
-  const storedVersion = localStorage.getItem(LIBRARY_VERSION_STORAGE_KEY);
+  const storedVersion = readStoredVersion();
 
   return isLibraryVersion(storedVersion)
     ? storedVersion
@@ -42,7 +63,7 @@ export const applyLibraryVersion = (version: string, persist = false) => {
   currentLibraryVersion = version;
 
   if (persist) {
-    localStorage.setItem(LIBRARY_VERSION_STORAGE_KEY, version);
+    storeVersion(version);
   }
 
   emitLibraryVersionChange();

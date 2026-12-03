@@ -7,16 +7,6 @@
   --pixxl-font-sans-brand: var(--font-inter);
 }
 
-.site-brand-logo {
-  border-radius: var(--pixxl-radius-sm);
-  flex: none;
-}
-
-/* Focused by the skip link; the landmark itself needs no ring. */
-.site-main:focus {
-  outline: none;
-}
-
 .site-home,
 .site-status-page {
   padding-block: var(--pixxl-space-6) var(--pixxl-layout-section-gap-sm);
@@ -25,7 +15,8 @@
 /*
  * Documentation pages: a column of `PageSection variant="section"` (titled
  * regions with a divider between them). The column starts and ends flush
- * with the sidebar and the page header.
+ * with the sidebar and the page header. API surface pages are pixxl's
+ * ApiSurfaceReference, which lays out its own column the same way.
  */
 .site-sections > .pixxl-page-section:first-child {
   padding-block-start: 0;
@@ -50,8 +41,7 @@
   min-width: 0;
 }
 
-.site-example + .site-example,
-.site-doc-example + .site-doc-example {
+.site-example + .site-example {
   margin-block-start: var(--pixxl-space-4);
 }
 
@@ -149,7 +139,7 @@
   opacity: 0.55;
 }
 
-/* "There is no heatmap page in 5.4.0" above a version index (R2-061). */
+/* "There is no heatmap page in 5.4.0" above a version index. */
 .pixxl-public-page-body > .pixxl-alert + .site-sections {
   margin-block-start: var(--pixxl-space-6);
 }

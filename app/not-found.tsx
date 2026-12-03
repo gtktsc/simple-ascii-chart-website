@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 /** The library's 404 ("Page not found", "Back to home") plus one site link. */
 export default function NotFound() {
   return (
-    <Container className="site-status-page" maxWidth="lg">
+    <Container className="site-status-page">
       <NotFoundPage
         secondaryLink={{
           href: SITE_ROUTES.documentation,

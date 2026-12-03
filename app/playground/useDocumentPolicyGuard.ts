@@ -14,7 +14,7 @@ export function canEvaluateEditorCode() {
 }
 
 /**
- * The playground's CSP is the only one with 'unsafe-eval' (R2-025). Links
+ * The playground's CSP is the only one with 'unsafe-eval'. Links
  * into it load a new document; if a client-side navigation still lands here
  * under another page's policy, load the page once more so its own policy
  * applies (at most once per address, so a broken policy cannot loop).

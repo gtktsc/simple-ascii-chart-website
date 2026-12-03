@@ -123,42 +123,46 @@ vi.mock("@monaco-editor/react", () => {
   };
 });
 
-afterEach(() => {
-  cleanup();
-  // The library's theme cookie and the site's pre-0.3 one (see lib/themeMigration.ts).
-  document.cookie = "pixxl-theme=; path=/; max-age=0";
-  document.cookie = "theme=; path=/; max-age=0";
-  document.documentElement.removeAttribute("style");
-  localStorage.clear();
-  window.history.pushState({}, "", "/");
-});
+// Browser stand-ins for the jsdom suites; node-environment suites (the
+// share image route renders with next/og's WebAssembly) skip them.
+if (typeof window !== "undefined") {
+  afterEach(() => {
+    cleanup();
+    // The library's theme cookie and the site's pre-0.3 one (see lib/themeMigration.ts).
+    document.cookie = "pixxl-theme=; path=/; max-age=0";
+    document.cookie = "theme=; path=/; max-age=0";
+    document.documentElement.removeAttribute("style");
+    localStorage.clear();
+    window.history.pushState({}, "", "/");
+  });
 
-Object.defineProperty(window, "matchMedia", {
-  value: vi.fn().mockImplementation((query: string) => ({
-    addEventListener: vi.fn(),
-    addListener: vi.fn(),
-    matches: false,
-    media: query,
-    removeEventListener: vi.fn(),
-    removeListener: vi.fn(),
-  })),
-  writable: true,
-});
+  Object.defineProperty(window, "matchMedia", {
+    value: vi.fn().mockImplementation((query: string) => ({
+      addEventListener: vi.fn(),
+      addListener: vi.fn(),
+      matches: false,
+      media: query,
+      removeEventListener: vi.fn(),
+      removeListener: vi.fn(),
+    })),
+    writable: true,
+  });
 
-// jsdom has no layout observers; pixxl's scroll spy, sticky-header padding
-// and code-card overflow checks only need them to exist.
-class NoopObserver {
-  disconnect() {}
-  observe() {}
-  takeRecords() {
-    return [];
+  // jsdom has no layout observers; pixxl's scroll spy, sticky-header padding
+  // and code-card overflow checks only need them to exist.
+  class NoopObserver {
+    disconnect() {}
+    observe() {}
+    takeRecords() {
+      return [];
+    }
+    unobserve() {}
   }
-  unobserve() {}
+
+  window.IntersectionObserver ??= NoopObserver as unknown as typeof IntersectionObserver;
+  window.ResizeObserver ??= NoopObserver as unknown as typeof ResizeObserver;
+  Element.prototype.scrollIntoView ??= function scrollIntoView() {};
+
+  window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
+  window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
 }
-
-window.IntersectionObserver ??= NoopObserver as unknown as typeof IntersectionObserver;
-window.ResizeObserver ??= NoopObserver as unknown as typeof ResizeObserver;
-Element.prototype.scrollIntoView ??= function scrollIntoView() {};
-
-window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
-window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);

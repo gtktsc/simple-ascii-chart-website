@@ -9,7 +9,7 @@ type ErrorBoundaryProps = {
 
 export default function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
   return (
-    <Container className="site-status-page" maxWidth="lg">
+    <Container className="site-status-page">
       <ErrorPage error={error} reset={reset} />
     </Container>
   );

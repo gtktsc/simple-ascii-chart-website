@@ -1,4 +1,6 @@
 import React from "react";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   act,
   cleanup,
@@ -10,8 +12,13 @@ import {
   within,
 } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
-import { SitePreferencesProvider } from "@pixxl-tools/components";
+import {
+  SitePreferencesProvider,
+  apiExampleAnchor,
+  apiGroupAnchor,
+} from "@pixxl-tools/components";
 import { en } from "@pixxl-tools/components/locales/en";
+import { getThemeColorMeta, getThemeColors } from "@pixxl-tools/components/tokens";
 import Home from "../app/page";
 import RootLayout, { viewport } from "../app/layout";
 import NotFound, { metadata as notFoundMetadata } from "../app/not-found";
@@ -49,7 +56,6 @@ import robots from "../app/robots";
 import manifest from "../app/manifest";
 import { GET, POST } from "../app/api/route";
 import AboutDemoImage from "../components/AboutDemoImage";
-import ApiDocumentationPage from "../components/ApiDocumentationPage";
 import DynamicEditablePlot from "../components/DynamicEditablePlot";
 import EditablePlot from "../components/EditablePlot";
 import JsonLd from "../components/JsonLd";
@@ -72,6 +78,7 @@ import {
   DEFAULT_PLAYGROUND_INPUT,
   DEFAULT_PLAYGROUND_OPTIONS,
   EXTERNAL_LINKS,
+  PACKAGE_NAME,
   SITE_ACCENT,
   SITE_ROUTES,
   SITE_URL,
@@ -234,15 +241,18 @@ describe("pages and routes", () => {
     const layout = RootLayout({ children: <div>content</div> });
     expect(layout.type).toBe("html");
     expect(layout.props["data-accent"]).toBe("green");
+    expect(layout.props.children.props.children.props.year).toBe(new Date().getFullYear());
+    // Each scheme's page background for the site preset (library tokens).
+    expect(viewport.themeColor).toEqual(getThemeColorMeta("green"));
     expect(viewport.themeColor).toEqual([
-      { color: expect.stringMatching(/^#/), media: "(prefers-color-scheme: light)" },
-      { color: expect.stringMatching(/^#/), media: "(prefers-color-scheme: dark)" },
+      { color: getThemeColors("light", "green").background, media: "(prefers-color-scheme: light)" },
+      { color: getThemeColors("dark", "green").background, media: "(prefers-color-scheme: dark)" },
     ]);
 
     render(<NotFound />);
     expect(screen.getByRole("heading", { name: "Page not found" })).toBeTruthy();
     expect(linkHref("Back to home")).toBe("/");
-    // One site-specific secondary action (house 404 recipe, R2-072).
+    // One site-specific secondary action (house 404 recipe).
     expect(linkHref(messages.notFound.secondaryAction)).toBe(
       SITE_ROUTES.documentation,
     );
@@ -459,32 +469,23 @@ describe("pages and routes", () => {
   });
 
 
-  test("renders complete generated API documentation surfaces", () => {
+  test("renders complete generated API documentation surfaces", async () => {
     const plot = API_DOCS_BY_VERSION["6.0.0"].find(
       (surface) => surface.id === "plot",
     );
-    const reference = API_DOCS_BY_VERSION["6.0.0"].find(
-      (surface) => surface.id === "reference",
-    );
     expect(plot).toBeTruthy();
-    expect(reference).toBeTruthy();
-    const requiredPlot = structuredClone(plot!);
-    requiredPlot.optionGroups[0].description = "`Settings`";
-    requiredPlot.optionGroups[0].options[0].description = "`Color`";
-    requiredPlot.optionGroups[0].options[0].required = true;
-    requiredPlot.optionGroups[0].options[0].exampleIds = [
-      "plot-complete",
-      "renderer-ascii",
-    ];
+    const [firstGroup] = plot!.optionGroups;
+    const [firstOption] = firstGroup.options;
+    const linkedExample = plot!.optionGroups
+      .flatMap((group) => group.options)
+      .flatMap((option) => option.exampleIds)[0];
 
-    render(
-      <ApiDocumentationPage
-        copy={messages.documentation.surfaces.plot}
-        currentVersion="6.0.0"
-        surface={requiredPlot}
-      />,
+    // The library's ApiSurfaceReference with the site's catalog wording.
+    renderWithProviders(
+      await DocumentationSurface({
+        params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
+      }),
     );
-    expect(screen.getByText("plot (6.0.0)")).toBeTruthy();
     const sections = within(
       screen.getByRole("navigation", {
         name: messages.documentation.surfaceIndex,
@@ -493,29 +494,49 @@ describe("pages and routes", () => {
     expect(sections.map((link) => link.getAttribute("href")).slice(0, 3)).toEqual([
       "#signature",
       "#examples",
-      "#settings",
+      `#${apiGroupAnchor(firstGroup.name)}`,
     ]);
+    expect(firstGroup.name).toBe("Settings");
     expect(document.getElementById("settings")).toBeTruthy();
-    expect(document.getElementById("settings-color")).toBeTruthy();
-    expect(document.getElementById("example-plot-complete")).toBeTruthy();
+    expect(document.getElementById(`settings-${firstOption.anchor}`)).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.signature }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.examples }),
+    ).toBeTruthy();
+    for (const example of plot!.examples) {
+      const section = document.getElementById(apiExampleAnchor(example.id));
+      expect(section).toBeTruthy();
+      expect(within(section!).getByRole("heading").textContent).toBe(
+        messages.documentation.exampleTitles[
+          example.id as keyof typeof messages.documentation.exampleTitles
+        ],
+      );
+      expect(within(section!).getByText(messages.documentation.source)).toBeTruthy();
+      expect(within(section!).getByText(messages.documentation.output)).toBeTruthy();
+    }
     expect(screen.getAllByText("width").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Optional").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Required").length).toBeGreaterThan(0);
+    expect(linkedExample).toBeTruthy();
     expect(
       screen
         .getAllByRole("link", {
-          name: messages.documentation.exampleTitles["renderer-ascii"],
+          name: messages.documentation.exampleTitles[
+            linkedExample as keyof typeof messages.documentation.exampleTitles
+          ],
         })[0]
         .getAttribute("href"),
-    ).toBe("#example-renderer-ascii");
+    ).toBe(`#${apiExampleAnchor(linkedExample)}`);
+    expect(
+      screen.getAllByText(new RegExp(`^${messages.documentation.relatedExamples}`)).length,
+    ).toBeGreaterThan(0);
     cleanup();
 
-    render(
-      <ApiDocumentationPage
-        copy={messages.documentation.surfaces.reference}
-        currentVersion="6.0.0"
-        surface={reference!}
-      />,
+    renderWithProviders(
+      await DocumentationSurface({
+        params: Promise.resolve({ surface: "reference", version: "6.0.0" }),
+      }),
     );
     expect(
       screen.getByRole("heading", { name: messages.documentation.publicExports }),
@@ -568,13 +589,21 @@ describe("site shell and components", () => {
     window.history.pushState({}, "", "/documentation/5.4.0/plot");
 
     render(
-      <SiteShell>
+      <SiteShell year={2026}>
         <p>Page body</p>
       </SiteShell>,
     );
 
+    // The library's main landmark (APP_MAIN_ID, focusable by the skip link).
     expect(screen.getByRole("main").id).toBe("main");
+    expect(screen.getByRole("main").getAttribute("tabindex")).toBe("-1");
     expect(linkHref("Skip to content")).toBe("#main");
+    // SiteHeader `logo`: the app icon, decorative, inside the brand link.
+    const brand = screen.getByRole("link", { name: PACKAGE_NAME });
+    expect(brand.getAttribute("href")).toBe(SITE_ROUTES.home);
+    expect(brand.querySelector('[aria-hidden="true"] img')?.getAttribute("src")).toContain(
+      "icon.svg",
+    );
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     await waitFor(() => {
       expect(
@@ -594,8 +623,9 @@ describe("site shell and components", () => {
     ).toBe("5.4.0");
 
     const footer = screen.getByRole("contentinfo");
+    // The family footer: the author linked to gtktsc.com, the MIT licence, public sources.
     expect(
-      within(footer).getByRole("link", { name: "gtktsc.com" }).getAttribute("href"),
+      within(footer).getByRole("link", { name: messages.footer.author }).getAttribute("href"),
     ).toBe("https://gtktsc.com");
     expect(
       within(footer)
@@ -607,8 +637,9 @@ describe("site shell and components", () => {
         .getByRole("link", { name: /Support this project/ })
         .getAttribute("href"),
     ).toBe(EXTERNAL_LINKS.support);
-    expect(within(footer).getByText(/© \d{4} Bartosz Gryta\./)).toBeTruthy();
-    // FooterBar `source` (R2-020): both repositories, before the other links.
+    // The year comes from the server (RootLayout), not the client clock.
+    expect(within(footer).getByText(/© 2026 Bartosz Gryta\./)).toBeTruthy();
+    // FooterBar `source`: both public repositories, then support; no extra link row.
     expect(
       within(footer)
         .getAllByRole("link")
@@ -617,10 +648,9 @@ describe("site shell and components", () => {
     ).toEqual([
       messages.footer.librarySource,
       messages.footer.websiteSource,
-      "gtktsc.com",
       expect.stringMatching(/Support this project/),
     ]);
-    // The one house theme control, rendered by SiteHeader (R2-004).
+    // The one house theme control, rendered by SiteHeader.
     expect(
       screen.getByRole("radiogroup", { name: "Theme" }).querySelectorAll('[role="radio"]'),
     ).toHaveLength(3);
@@ -630,7 +660,7 @@ describe("site shell and components", () => {
 
   test("SiteShell theme switcher persists light, dark, and system", () => {
     render(
-      <SiteShell>
+      <SiteShell year={2026}>
         <p>Page body</p>
       </SiteShell>,
     );
@@ -647,7 +677,7 @@ describe("site shell and components", () => {
     window.history.pushState({}, "", SITE_ROUTES.home);
 
     render(
-      <SiteShell>
+      <SiteShell year={2026}>
         <p>Home</p>
       </SiteShell>,
     );
@@ -670,18 +700,32 @@ describe("site shell and components", () => {
     expect(script?.innerHTML).not.toContain("<script>");
   });
 
-  test("AboutDemoImage renders both theme variants for CSS to pick", () => {
+  test("AboutDemoImage renders both theme variants for CSS to pick, lazily", () => {
     render(<AboutDemoImage alt="demo" />);
 
     expect(
       screen.getAllByAltText("demo").map((image) => [
         image.getAttribute("data-theme-variant"),
         image.getAttribute("src"),
+        image.getAttribute("loading"),
       ]),
     ).toEqual([
-      ["light", "/about-demo-light.gif"],
-      ["dark", "/about-demo-dark.gif"],
+      ["light", "/about-demo-light.webp", "lazy"],
+      ["dark", "/about-demo-dark.webp", "lazy"],
     ]);
+  });
+
+  test("AboutDemoImage sources are 2x animated WebP recordings", () => {
+    for (const variant of ["light", "dark"]) {
+      const file = readFileSync(join(process.cwd(), "public", `about-demo-${variant}.webp`));
+      // RIFF/WEBP with a VP8X header: animation flag set, canvas 1280x720 (24-bit, minus one).
+      expect(file.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(file.toString("ascii", 8, 16)).toBe("WEBPVP8X");
+      expect(file[20] & 0x02).toBe(0x02);
+      expect(file.readUIntLE(24, 3) + 1).toBe(1280);
+      expect(file.readUIntLE(27, 3) + 1).toBe(720);
+      expect(existsSync(join(process.cwd(), "public", `about-demo-${variant}.gif`))).toBe(false);
+    }
   });
 
   test("library version store validates, persists, and notifies", () => {
@@ -799,7 +843,7 @@ describe("playground components and hooks", () => {
     expect(result.current.error).toBeNull();
     const lastChart = result.current.chart;
 
-    // Errors never replace the chart text (R2-029): the last chart stays.
+    // Errors never replace the chart text: the last chart stays.
     inputEditor.getValue.mockReturnValue("const input = 1");
     act(() => {
       result.current.runCode();

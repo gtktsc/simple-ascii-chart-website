@@ -83,9 +83,12 @@ export default function Home() {
   ];
 
   return (
-    <Container className="site-home" maxWidth="lg">
+    <Container className="site-home">
       <JsonLd data={structuredData} />
       <Hero
+        // Not `primaryAction`: the playground link follows the visitor's
+        // saved library version (client state) and must load a new document
+        // for the playground's CSP, which a HeroAction object cannot express.
         actions={
           <>
             <VersionedPlaygroundLink tone="primary" variant="solid">

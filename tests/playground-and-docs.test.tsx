@@ -38,7 +38,7 @@ function optionsEditor() {
   return screen.getByLabelText(copy.optionsEditorLabel) as HTMLTextAreaElement;
 }
 
-describe("R2-001: Open in playground loads the example", () => {
+describe("Open in playground loads the example", () => {
   const areaFill = EXAMPLE_DEFINITIONS.find((example) => example.id === "areaFill");
   if (!areaFill || areaFill.method !== "plot") throw new Error("areaFill example missing");
   const href = buildPlaygroundHref(areaFill.input, areaFill.options, "6.0.0");
@@ -94,7 +94,7 @@ describe("R2-001: Open in playground loads the example", () => {
   });
 });
 
-describe("R2-002: the editors do not trap Tab", () => {
+describe("the editors do not trap Tab", () => {
   test("each editor has its own name and Tab moves focus until Ctrl+M", async () => {
     const { mountedEditors } = (await import("@monaco-editor/react")) as unknown as {
       mountedEditors: Array<{
@@ -133,7 +133,7 @@ describe("R2-002: the editors do not trap Tab", () => {
   });
 });
 
-describe("R2-029 and R2-060: playground output and layout", () => {
+describe("playground output and layout", () => {
   test("an error shows a danger alert and dims the last chart", async () => {
     render(withProviders(
       <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
@@ -174,7 +174,7 @@ describe("R2-029 and R2-060: playground output and layout", () => {
   });
 });
 
-describe("R2-061: switching to a version without the guide says so", () => {
+describe("switching to a version without the guide says so", () => {
   test("names the guide and the version that added it", () => {
     window.history.pushState({}, "", "/documentation/5.4.0?unavailable=heatmap");
     render(<UnavailableSurfaceNotice version="5.4.0" />);
@@ -195,7 +195,7 @@ describe("R2-061: switching to a version without the guide says so", () => {
   });
 });
 
-describe("R2-030: example sources print compactly", () => {
+describe("example sources print compactly", () => {
   test("coordinate pairs and small objects stay on one line", () => {
     expect(toJavaScriptLiteral([[1, 2], [2, 4]])).toBe("[\n  [1, 2],\n  [2, 4]\n]");
     expect(toJavaScriptLiteral({ thresholds: [{ y: 5 }], width: 30 })).toBe(
@@ -216,7 +216,7 @@ describe("R2-030: example sources print compactly", () => {
   });
 });
 
-describe("R2-019: one title format", () => {
+describe("one title format", () => {
   test("pages read 'Page – simple-ascii-chart', the landing page has the tagline", () => {
     expect(rootMetadata.title).toEqual({
       default: `simple-ascii-chart – ${messages.metadata.tagline}`,
@@ -249,7 +249,7 @@ describe("every documented example has a title", () => {
   });
 });
 
-describe("R2-008 / R3-05 / R3-12: running text has a measure", () => {
+describe("running text has a measure", () => {
   test("the library caps section paragraphs and project card descriptions; the site adds no override", () => {
     const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8");
     const library = "node_modules/@pixxl-tools/components/dist/css";

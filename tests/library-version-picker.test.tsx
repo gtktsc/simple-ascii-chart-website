@@ -74,7 +74,7 @@ test("version picker preserves playground query values", () => {
   );
 });
 
-test("a guide the version lacks opens its index with a note (R2-061)", () => {
+test("a guide the version lacks opens its index with a note", () => {
   state.pathname = "/documentation/6.0.0/heatmap";
   render(<LibraryVersionPicker />);
 

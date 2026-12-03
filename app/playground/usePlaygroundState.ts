@@ -41,7 +41,7 @@ export function readPlaygroundState(search: string): PlaygroundState {
  * The chart in the URL (`?input=…&options=…`). Read through Next's
  * `useSearchParams`, which already holds the destination query while a
  * client-side navigation from an example's playground link renders this page;
- * `window.location` still has the previous URL at that point (R2-001).
+ * `window.location` still has the previous URL at that point.
  * Render it inside a Suspense boundary: the page is statically generated.
  */
 export function usePlaygroundState(): PlaygroundState {

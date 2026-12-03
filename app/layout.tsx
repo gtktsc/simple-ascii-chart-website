@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { createTitleTemplate } from "@pixxl-tools/components/server";
-import { getThemeColors } from "@pixxl-tools/components/tokens";
+import { getThemeColorMeta } from "@pixxl-tools/components/tokens";
 // Documentation site = core + site (header, footer, hero, content pages) +
 // docs (DocumentationLayout, AnchorNav, CodeCard, InstallCommand, API cards,
 // VersionPicker); document.css paints <html> and gives <body> the body font
@@ -50,20 +50,16 @@ export const metadata: Metadata = {
         url: "/apple-touch-icon.png",
       },
     ],
+    // The *.gtktsc.com icon family: accent tile + white mark (public/icon.svg);
+    // the .ico (16/32/48) for browsers without SVG favicons.
     icon: [
       {
-        sizes: "any",
+        sizes: "32x32",
         url: "/favicon.ico",
       },
       {
-        sizes: "16x16",
-        type: "image/png",
-        url: "/favicon-16x16.png",
-      },
-      {
-        sizes: "32x32",
-        type: "image/png",
-        url: "/favicon-32x32.png",
+        type: "image/svg+xml",
+        url: "/icon.svg",
       },
     ],
   },
@@ -80,23 +76,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   initialScale: 1,
-  themeColor: [
-    {
-      color: getThemeColors("light", SITE_ACCENT).background,
-      media: "(prefers-color-scheme: light)",
-    },
-    {
-      color: getThemeColors("dark", SITE_ACCENT).background,
-      media: "(prefers-color-scheme: dark)",
-    },
-  ],
+  // The page background of each scheme; an explicit theme choice updates the
+  // meta at runtime (the library's ThemeScript and provider).
+  themeColor: getThemeColorMeta(SITE_ACCENT),
   viewportFit: "cover",
   width: "device-width",
 };
 
 /**
  * `suppressHydrationWarning`: the ThemeScript rendered by SiteShell sets the
- * stored theme on <html> before React hydrates.
+ * stored theme on <html> before React hydrates. The footer year is read here,
+ * on the server, and handed to the client shell.
  */
 export default function RootLayout({
   children,
@@ -111,7 +101,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <SiteShell>{children}</SiteShell>
+        <SiteShell year={new Date().getFullYear()}>{children}</SiteShell>
       </body>
     </html>
   );

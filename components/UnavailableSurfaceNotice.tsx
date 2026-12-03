@@ -15,7 +15,7 @@ const surfaceMessages = messages.documentation.surfaces;
 /**
  * Explains a version switch that could not keep the reader's guide (e.g.
  * heatmap from 6.0.0 to 5.4.0): the picker opens the version index with
- * `?unavailable=heatmap` (R2-061). Render inside a Suspense boundary.
+ * `?unavailable=heatmap`. Render inside a Suspense boundary.
  */
 export default function UnavailableSurfaceNotice({ version }: { version: string }) {
   const surface = useSearchParams().get(UNAVAILABLE_SURFACE_PARAM);

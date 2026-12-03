@@ -33,7 +33,8 @@ export const createSoftwareSourceCodeStructuredData = () => {
     description: messages.home.intro,
     image: toCanonicalAbsoluteUrl(SITE_SOCIAL_IMAGE.path),
     inLanguage: SITE_LOCALE,
-    license: `${EXTERNAL_LINKS.libraryRepository}/blob/main/LICENSE`,
+    // simple-ascii-chart's default branch is master (blob/main 404s).
+    license: `${EXTERNAL_LINKS.libraryRepository}/blob/master/LICENSE`,
     name: messages.metadata.applicationName,
     programmingLanguage: "TypeScript",
     runtimePlatform: "Node.js",

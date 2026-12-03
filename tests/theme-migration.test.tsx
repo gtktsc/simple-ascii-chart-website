@@ -133,7 +133,7 @@ describe("legacy theme key migration", () => {
     document.cookie = `${LEGACY_THEME_KEY}=dark; path=/`;
 
     render(
-      <SiteShell>
+      <SiteShell year={2026}>
         <p>Page body</p>
       </SiteShell>,
     );
