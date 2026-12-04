@@ -32,8 +32,8 @@ export const EXTERNAL_LINKS = {
   cliPackage: "https://www.npmjs.com/package/simple-ascii-chart-cli",
   cliRepository: "https://github.com/gtktsc/simple-ascii-chart-cli",
   websiteRepository: "https://github.com/gtktsc/simple-ascii-chart-website",
-  websiteLicense:
-    "https://github.com/gtktsc/simple-ascii-chart-website/blob/main/LICENSE",
+  // Same footer licence target on every gtktsc.com site: the MIT text.
+  mitLicense: "https://opensource.org/license/mit",
   projectArticle: `${GTK_TSC_SITE_URL}/en/blog/ascii-chart-design`,
   support: "https://buymeacoffee.com/gtktsc",
   author: GTK_TSC_SITE_URL,

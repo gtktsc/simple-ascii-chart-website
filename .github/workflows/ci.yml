@@ -18,17 +18,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: yarn
 
-      # Until @pixxl-tools 0.3.0 is on npm, package.json points at local
-      # tarballs (file:../pixxl/.release/...) that do not exist on the runner,
-      # so this step fails until the file: references become ^0.3.0.
+      # pixxl-local-install: Until @pixxl-tools 0.3.0 is on npm, package.json points at local
+      # pixxl-local-install: tarballs (file:../pixxl/.release/...) that do not exist on the runner,
+      # pixxl-local-install: so this step fails until the file: references become ^0.3.0.
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 

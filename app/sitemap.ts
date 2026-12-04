@@ -7,7 +7,7 @@ import {
   playgroundVersionRoute,
   SITE_ROUTES,
 } from "../lib/siteConstants";
-import { toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
+import { siteMetadata } from "../lib/seoMetadata";
 
 // `/examples`, `/documentation` and `/playground` redirect to the latest
 // version, so only the versioned URLs are listed.
@@ -21,28 +21,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...routes.map((route) => ({
       changeFrequency: "monthly" as const,
       priority: route.priority,
-      url: toCanonicalAbsoluteUrl(route.path),
+      url: siteMetadata.url(route.path),
     })),
     ...DOCUMENTATION_VERSIONS.flatMap(({ id: version, surfaces }) => [
       {
         changeFrequency: "monthly" as const,
         priority: 0.8,
-        url: toCanonicalAbsoluteUrl(documentationVersionRoute(version)),
+        url: siteMetadata.url(documentationVersionRoute(version)),
       },
       {
         changeFrequency: "monthly" as const,
         priority: 0.7,
-        url: toCanonicalAbsoluteUrl(examplesVersionRoute(version)),
+        url: siteMetadata.url(examplesVersionRoute(version)),
       },
       {
         changeFrequency: "monthly" as const,
         priority: 0.7,
-        url: toCanonicalAbsoluteUrl(playgroundVersionRoute(version)),
+        url: siteMetadata.url(playgroundVersionRoute(version)),
       },
       ...surfaces.map((surface) => ({
         changeFrequency: "monthly" as const,
         priority: 0.7,
-        url: toCanonicalAbsoluteUrl(
+        url: siteMetadata.url(
           documentationSurfaceRoute(version, surface),
         ),
       })),

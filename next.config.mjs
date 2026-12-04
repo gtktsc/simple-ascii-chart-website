@@ -26,11 +26,11 @@ const nextConfig = {
   async headers() {
     // `next dev`: eval for React refresh, inline styles for CSS hot reload,
     // the HMR websocket, plain http (no upgrade-insecure-requests, no HSTS).
-    const development = process.env.NODE_ENV !== "production";
+    const development = process.env.NODE_ENV === "development";
 
     // The later rule overrides only the CSP of the first one on the playground.
     return [
-      ...createSecurityHeaderRoutes({ development }, "/:path*"),
+      ...createSecurityHeaderRoutes({ development }),
       {
         headers: [
           {

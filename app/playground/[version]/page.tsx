@@ -6,7 +6,7 @@ import {
   findDocumentationVersion,
 } from "../../../lib/documentationVersions.mjs";
 import { formatMessage } from "../../../lib/messages.mjs";
-import { buildPageMetadata } from "../../../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../../../lib/seoMetadata";
 import { playgroundVersionRoute } from "../../../lib/siteConstants";
 import messages from "../../../messages/en.json";
 
@@ -18,11 +18,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { version } = await params;
-  if (!findDocumentationVersion(version)) return {};
+  if (!findDocumentationVersion(version)) return NOT_FOUND_METADATA;
 
-  return buildPageMetadata({
+  return siteMetadata.page({
     description: messages.playground.description,
-    pathname: playgroundVersionRoute(version),
+    path: playgroundVersionRoute(version),
     title: formatMessage(messages.playground.versionTitle, { version }),
   });
 }

@@ -13,18 +13,18 @@ import {
 import {
   CLI_PACKAGE_NAME,
   EXTERNAL_LINKS,
-  PACKAGE_NAME,
   SITE_ROUTES,
 } from "../../lib/siteConstants";
 import { getChartLimitMessageValues } from "../../lib/chartLimits.mjs";
 import { formatMessage } from "../../lib/messages.mjs";
 import { PACKAGE_MANAGERS } from "../../lib/packageManagers";
-import { buildPageMetadata } from "../../lib/seoMetadata";
+import VersionedInstallCommand from "../../components/VersionedInstallCommand";
+import { siteMetadata } from "../../lib/seoMetadata";
 import messages from "../../messages/en.json";
 
-export const metadata: Metadata = buildPageMetadata({
+export const metadata: Metadata = siteMetadata.page({
   description: messages.usage.description,
-  pathname: SITE_ROUTES.usage,
+  path: SITE_ROUTES.usage,
   title: messages.usage.title,
 });
 
@@ -46,18 +46,18 @@ export default function Usage() {
         <PageSection id="installation" padding="sm" title={install.title} variant="section">
           <Stack gap="md">
             <Text>{install.intro}</Text>
-            <InstallCommand
-              label={install.label}
-              managers={PACKAGE_MANAGERS}
-              packages={PACKAGE_NAME}
-            />
+            <VersionedInstallCommand label={install.label} />
           </Stack>
         </PageSection>
 
         <PageSection id="typescript-api" padding="sm" title={library.title} variant="section">
           <Stack gap="md">
             <Text>{formatInlineCode(library.intro)}</Text>
-            <CodeCard code={snippets.libraryExample} language="ts" />
+            <CodeCard
+              code={snippets.libraryExample}
+              label={`${library.title}: ${messages.common.source}`}
+              language="ts"
+            />
           </Stack>
         </PageSection>
 
@@ -65,7 +65,11 @@ export default function Usage() {
           <Stack gap="md">
             <Text>
               {cli.introPrefix}{" "}
-              <Link href={EXTERNAL_LINKS.cliRepository}>{cli.link}</Link>.
+              {/* Opens in a new tab like the other external links; Link adds the notice. */}
+              <Link href={EXTERNAL_LINKS.cliRepository} target="_blank">
+                {cli.link}
+              </Link>
+              .
             </Text>
             <Text>{cli.install}</Text>
             <InstallCommand
@@ -75,7 +79,11 @@ export default function Usage() {
               packages={CLI_PACKAGE_NAME}
             />
             <Text>{cli.render}</Text>
-            <CodeCard code={snippets.cliExample} language="bash" />
+            <CodeCard
+              code={snippets.cliExample}
+              label={`${cli.title}: ${messages.common.source}`}
+              language="bash"
+            />
           </Stack>
         </PageSection>
 

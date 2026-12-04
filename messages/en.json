@@ -39,7 +39,12 @@
     "lead": "simple-ascii-chart renders line, point, bar, candlestick, heatmap, and sparkline charts as plain text. Use it in command-line tools, build logs, API responses, and documentation.",
     "primaryAction": "Open the playground",
     "secondaryAction": "Read the usage guide",
-    "heroAlt": "Animated sine and cosine chart drawn by simple-ascii-chart",
+    "heroAlt": "Sine and cosine chart drawn by simple-ascii-chart",
+    "install": {
+      "title": "Install",
+      "library": "Add the library to a project:",
+      "cli": "Install the CLI globally:"
+    },
     "intro": "simple-ascii-chart is a TypeScript library that renders charts as plain text. It draws line, point, bar, candlestick, heatmap, and sparkline charts, and bins raw samples into histogram data. Line, point, and bar charts support multiple series, ANSI colors, thresholds, legends, and axis labels, and can be drawn with Braille characters.",
     "featuresTitle": "Features",
     "features": {
@@ -69,7 +74,7 @@
       }
     },
     "demoTitle": "Example",
-    "demoDescription": "The animated chart above comes from this loop: two series, ANSI colors, a legend, axis labels, and a custom formatter.",
+    "demoDescription": "The chart above comes from this loop: two series, ANSI colors, a legend, axis labels, and a custom formatter.",
     "demoCodeTitle": "Animated sine and cosine",
     "demoCode": "let step = 0;\nconst interval = 0.1;\nconst maxPoints = 20;\nconst sinPoints: Point[] = [];\nconst cosPoints: Point[] = [];\n\nsetInterval(() => {\n  console.clear();\n\n  sinPoints.push([step, Math.sin(step)]);\n  cosPoints.push([step, Math.cos(step)]);\n\n  if (sinPoints.length > maxPoints) sinPoints.shift();\n  if (cosPoints.length > maxPoints) cosPoints.shift();\n\n  console.log(\n    plot([sinPoints, cosPoints], {\n      showTickLabel: true,\n      color: ['ansiRed', 'ansiBlue'],\n      width: 120,\n      height: 16,\n      yRange: [-1, 1],\n      xLabel: 'Step (π)',\n      yLabel: 'Amplitude',\n      legend: { position: 'bottom', series: ['Sine', 'Cosine'] },\n      axisCenter: [undefined, 0],\n      formatter: (x, { axis }) => {\n        if (axis === 'y') return x;\n        return `${(x / Math.PI).toFixed(1)}π`;\n      },\n    }),\n  );\n\n  step += interval;\n}, 200);",
     "resourcesTitle": "Packages and source",
@@ -380,6 +385,8 @@
     "inputDescription": "Assign the chart data to `const input`.",
     "optionsDescription": "Assign the plot settings to `const options`.",
     "runAction": "Run code and plot",
+    "runUpdated": "Chart updated below.",
+    "runFailed": "The chart could not be drawn. See the error below.",
     "inputEditorLabel": "Chart input (JavaScript)",
     "optionsEditorLabel": "Chart options (JavaScript)",
     "keyboardHint": "Keyboard: Cmd+S or Ctrl+S in an editor formats the code and reruns the chart.",

@@ -11,7 +11,7 @@ import { EXAMPLE_DEFINITIONS, getExampleSource } from "../app/examples/exampleDa
 import historicalSources from "../docs/versions/5.4.0/example-sources.json";
 import DynamicEditablePlot from "../components/DynamicEditablePlot";
 import UnavailableSurfaceNotice from "../components/UnavailableSurfaceNotice";
-import { buildPageMetadata } from "../lib/seoMetadata";
+import { siteMetadata } from "../lib/seoMetadata";
 import { buildPlaygroundHref, toJavaScriptLiteral } from "../lib/optionsSerialization.mjs";
 import { SITE_ACCENT } from "../lib/siteConstants";
 import messages from "../messages/en.json";
@@ -154,6 +154,30 @@ describe("playground output and layout", () => {
     expect(chartBefore.textContent).toMatch(/[┤▲▶]/);
   });
 
+  test("after each run a polite status next to Run says where the result is", async () => {
+    render(withProviders(
+      <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
+    ));
+
+    const status = document.querySelector(".playground-run-status");
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+    expect(status?.textContent).toBe("");
+
+    const run = screen.getByRole("button", { name: copy.runAction });
+    fireEvent.click(run);
+    await waitFor(() => expect(status?.textContent?.trim()).toBe(copy.runUpdated));
+
+    fireEvent.change(inputEditor(), { target: { value: "const input = [" } });
+    fireEvent.click(run);
+    await waitFor(() => expect(status?.textContent?.trim()).toBe(copy.runFailed));
+
+    // The same result again is announced again (the text changes invisibly).
+    const before = status?.textContent;
+    fireEvent.click(run);
+    await waitFor(() => expect(status?.textContent).not.toBe(before));
+    expect(status?.textContent?.trim()).toBe(copy.runFailed);
+  });
+
   test("Run comes before the editors and the keyboard hints hide on touch", () => {
     render(withProviders(
       <DynamicEditablePlot input={[[1, 1]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
@@ -222,11 +246,11 @@ describe("one title format", () => {
       default: `simple-ascii-chart – ${messages.metadata.tagline}`,
       template: "%s – simple-ascii-chart",
     });
-    const usage = buildPageMetadata({ description: "d", pathname: "/usage", title: "Usage" });
-    expect(usage.title).toBe("Usage");
+    const usage = siteMetadata.page({ description: "d", path: "/usage", title: "Usage" });
+    expect(usage.title).toEqual({ absolute: usage.openGraph?.title });
     expect(usage.openGraph?.title).toBe("Usage – simple-ascii-chart");
-    const home = buildPageMetadata({ description: "d", pathname: "/" });
-    expect(home.title).toBeUndefined();
+    const home = siteMetadata.page({ description: "d", path: "/" });
+    expect(home.title).toEqual({ absolute: home.openGraph?.title });
     expect(home.openGraph?.title).toBe(`simple-ascii-chart – ${messages.metadata.tagline}`);
   });
 });

@@ -20,9 +20,11 @@ yarn docs:generate
 yarn dev
 ```
 
+<!-- pixxl-local-install:start -->
 Until `@pixxl-tools/*` 0.3.0 is published to npm, `package.json` installs it
 from local tarballs in `../pixxl/.release` (a checkout of the pixxl repository
 next to this one).
+<!-- pixxl-local-install:end -->
 
 ## Quality checks
 
@@ -68,10 +70,11 @@ yarn docs:check      # fail if generated docs are stale
 ```
 
 The home-page demo (`public/about-demo-{light,dark}.webp`) is real `plot()`
-output recorded at 2x as a looping animated WebP by
-`scripts/record-home-demo.mjs`. It needs Playwright and `img2webp` (libwebp),
-which are not dependencies of this site; the script header explains how to
-run it.
+output recorded at 2x as an animated WebP by `scripts/record-home-demo.mjs`.
+It plays three times (4.5 s) and stops; visitors who prefer reduced motion get
+the still first frame (`public/about-demo-{light,dark}-still.webp`) instead.
+The script needs Playwright and `img2webp`/`cwebp` (libwebp), which are not
+dependencies of this site; its header explains how to run it.
 
 ## Site chrome, headers and share image
 

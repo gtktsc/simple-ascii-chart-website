@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
  * Records the home-page hero demo (public/about-demo-{light,dark}.webp): a terminal-style window
- * with a simple-ascii-chart sine/cosine plot whose phase loops. Each frame is the real `plot()`
- * output, screenshotted at 2x DPR (1280x720) and packed into a looping animated WebP.
+ * with a simple-ascii-chart sine/cosine plot whose phase moves. Each frame is the real `plot()`
+ * output, screenshotted at 2x DPR (1280x720) and packed into an animated WebP that plays LOOPS
+ * times and then stops (under five seconds in all, so it needs no pause control). The first
+ * frame is also saved as a still (public/about-demo-{light,dark}-still.webp), which the page
+ * shows instead when the visitor prefers reduced motion.
  *
  * Needs two tools that are not dependencies of this site:
  * - Playwright with Chromium. Set PLAYWRIGHT_PACKAGE to a Playwright (or @playwright/test)
  *   package directory if `playwright` does not resolve from here.
- * - `img2webp` from libwebp on PATH (e.g. `brew install webp`).
+ * - `img2webp` and `cwebp` from libwebp on PATH (e.g. `brew install webp`).
  *
  * Usage: PLAYWRIGHT_PACKAGE=/path/to/node_modules/playwright node scripts/record-home-demo.mjs
  */
@@ -23,6 +26,8 @@ import { plot } from "simple-ascii-chart";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FRAMES = 12;
 const FRAME_MS = 125;
+/** 3 plays of 12 frames at 125 ms: 4.5 s, then the animation rests on its last frame. */
+const LOOPS = 3;
 const POINTS = 40;
 const VIEWPORT = { height: 360, width: 640 };
 
@@ -105,9 +110,12 @@ try {
     }
     await tab.close();
     const output = path.join(ROOT, "public", `about-demo-${name}.webp`);
-    execFileSync("img2webp", ["-loop", "0", "-min_size", "-d", String(FRAME_MS), "-lossless", "-q", "100", "-m", "6", ...files, "-o", output]);
+    execFileSync("img2webp", ["-loop", String(LOOPS), "-min_size", "-d", String(FRAME_MS), "-lossless", "-q", "100", "-m", "6", ...files, "-o", output]);
+    const still = path.join(ROOT, "public", `about-demo-${name}-still.webp`);
+    execFileSync("cwebp", ["-quiet", "-lossless", "-q", "100", "-m", "6", files[0], "-o", still]);
     fs.rmSync(dir, { force: true, recursive: true });
-    console.log(`${path.relative(ROOT, output)}: ${FRAMES} frames, ${fs.statSync(output).size} bytes`);
+    console.log(`${path.relative(ROOT, output)}: ${FRAMES} frames, ${LOOPS} plays, ${fs.statSync(output).size} bytes`);
+    console.log(`${path.relative(ROOT, still)}: ${fs.statSync(still).size} bytes`);
   }
 } finally {
   await browser.close();

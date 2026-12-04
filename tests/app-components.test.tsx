@@ -56,24 +56,18 @@ import robots from "../app/robots";
 import manifest from "../app/manifest";
 import { GET, POST } from "../app/api/route";
 import AboutDemoImage from "../components/AboutDemoImage";
+import HomeHero from "../components/HomeHero";
+import VersionedInstallCommand, { packageSpecForVersion } from "../components/VersionedInstallCommand";
 import DynamicEditablePlot from "../components/DynamicEditablePlot";
 import EditablePlot from "../components/EditablePlot";
-import JsonLd from "../components/JsonLd";
+import SiteFooter from "../components/SiteFooter";
 import SiteShell from "../components/SiteShell";
-import {
-  applyLibraryVersion,
-  getLibraryVersionSnapshot,
-  getServerLibraryVersionSnapshot,
-  isLibraryVersion,
-  LIBRARY_VERSION_STORAGE_KEY,
-  readPreferredLibraryVersion,
-  subscribeToLibraryVersion,
-} from "../components/libraryVersionStore";
+import { libraryVersionStore } from "../components/usePersistentLibraryVersion";
 import { editorTheme } from "../components/editablePlotConstants";
-import { useEditablePlot } from "../components/useEditablePlot";
+import { hideShowKeyboardWidget, useEditablePlot } from "../components/useEditablePlot";
 import { configureMonaco, createMonacoWorker } from "../components/monacoSetup";
 import { loader } from "@monaco-editor/react";
-import { buildPageMetadata, toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../lib/seoMetadata";
 import {
   DEFAULT_PLAYGROUND_INPUT,
   DEFAULT_PLAYGROUND_OPTIONS,
@@ -83,7 +77,7 @@ import {
   SITE_ROUTES,
   SITE_URL,
 } from "../lib/siteConstants";
-import { THEME_KEY } from "../lib/themeMigration";
+const THEME_KEY = "pixxl-theme";
 import messages from "../messages/en.json";
 import { API_DOCS_BY_VERSION } from "../app/generated/api-docs";
 
@@ -159,6 +153,13 @@ describe("pages and routes", () => {
       EXTERNAL_LINKS.projectArticle,
     );
     expect(screen.getAllByAltText(messages.home.heroAlt)).toHaveLength(2);
+    // The sibling sites open with the same "Install" block right after the hero.
+    expect(document.querySelector("h2")?.textContent).toBe(messages.home.install.title);
+    expect(
+      [...(document.getElementById("install")?.querySelectorAll("pre") ?? [])].map(
+        (pre) => pre.textContent,
+      ),
+    ).toEqual(["npm install simple-ascii-chart", "npm install --global simple-ascii-chart-cli"]);
     expect(
       screen.getByRole("heading", { name: messages.home.features.charts.title }),
     ).toBeTruthy();
@@ -241,7 +242,7 @@ describe("pages and routes", () => {
     const layout = RootLayout({ children: <div>content</div> });
     expect(layout.type).toBe("html");
     expect(layout.props["data-accent"]).toBe("green");
-    expect(layout.props.children.props.children.props.year).toBe(new Date().getFullYear());
+    expect(layout.props.children.props.children.props.footer.props.year).toBe(new Date().getFullYear());
     // Each scheme's page background for the site preset (library tokens).
     expect(viewport.themeColor).toEqual(getThemeColorMeta("green"));
     expect(viewport.themeColor).toEqual([
@@ -258,7 +259,16 @@ describe("pages and routes", () => {
     );
     expect(notFoundMetadata).toMatchObject({
       robots: { index: false },
-      title: en.notFoundPage.title,
+      title: { absolute: `${en.notFoundPage.title} – ${PACKAGE_NAME}` },
+    });
+    // Its own social cards, nothing inherited from the home page.
+    expect(notFoundMetadata.alternates?.canonical).toBeUndefined();
+    expect(notFoundMetadata.openGraph).toMatchObject({
+      title: `${en.notFoundPage.title} – ${PACKAGE_NAME}`,
+    });
+    expect(notFoundMetadata.openGraph).not.toHaveProperty("url");
+    expect(notFoundMetadata.twitter).toMatchObject({
+      title: `${en.notFoundPage.title} – ${PACKAGE_NAME}`,
     });
     cleanup();
 
@@ -287,12 +297,12 @@ describe("pages and routes", () => {
       name: messages.metadata.applicationName,
       start_url: "/",
     });
-    expect(toCanonicalAbsoluteUrl("usage")).toBe(`${SITE_URL}/usage`);
+    expect(siteMetadata.url("usage")).toBe(`${SITE_URL}/usage`);
     expect(
-      buildPageMetadata({
+      siteMetadata.page({
         description: "No index",
         index: false,
-        pathname: "private",
+        path: "private",
         title: "Private",
       }).robots
     ).toMatchObject({ follow: true, index: false });
@@ -342,63 +352,63 @@ describe("pages and routes", () => {
         params: Promise.resolve({ version: "6.0.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/documentation/6.0.0" },
-      title: "Documentation for 6.0.0",
+      alternates: { canonical: `${SITE_URL}/documentation/6.0.0` },
+      title: { absolute: `Documentation for 6.0.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generateDocumentationVersionMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "reference", version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/documentation/5.4.0/reference" },
-      title: "Shared reference (5.4.0)",
+      alternates: { canonical: `${SITE_URL}/documentation/5.4.0/reference` },
+      title: { absolute: `Shared reference (5.4.0) – ${PACKAGE_NAME}` },
     });
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
       }),
-    ).resolves.toMatchObject({ title: "plot (6.0.0)" });
+    ).resolves.toMatchObject({ title: { absolute: `plot (6.0.0) – ${PACKAGE_NAME}` } });
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "missing", version: "6.0.0" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/examples/5.4.0" },
-      title: "Examples for 5.4.0",
+      alternates: { canonical: `${SITE_URL}/examples/5.4.0` },
+      title: { absolute: `Examples for 5.4.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "6.0.0" }),
       }),
-    ).resolves.toMatchObject({ title: "Examples for 6.0.0" });
+    ).resolves.toMatchObject({ title: { absolute: `Examples for 6.0.0 – ${PACKAGE_NAME}` } });
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generatePlaygroundMetadata({
         params: Promise.resolve({ version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/playground/5.4.0" },
-      title: "Playground for 5.4.0",
+      alternates: { canonical: `${SITE_URL}/playground/5.4.0` },
+      title: { absolute: `Playground for 5.4.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generatePlaygroundMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
 
     expect(() => Documentation()).toThrow(
       "NEXT_REDIRECT:/documentation/6.0.0",
@@ -584,12 +594,26 @@ describe("pages and routes", () => {
   });
 });
 
+describe("examples page", () => {
+  test("every copy button on the examples page has its own name", async () => {
+    render(
+      await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) }),
+    );
+    const names = screen
+      .getAllByRole("button", { name: /^Copy / })
+      .map((button) => button.getAttribute("aria-label") ?? button.textContent);
+
+    expect(names.length).toBeGreaterThan(1);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
+
 describe("site shell and components", () => {
   test("SiteShell renders the header, skip link, main landmark, and footer", async () => {
     window.history.pushState({}, "", "/documentation/5.4.0/plot");
 
     render(
-      <SiteShell year={2026}>
+      <SiteShell footer={<SiteFooter year={2026} />}>
         <p>Page body</p>
       </SiteShell>,
     );
@@ -631,7 +655,7 @@ describe("site shell and components", () => {
       within(footer)
         .getByRole("link", { name: messages.footer.license })
         .getAttribute("href"),
-    ).toBe(EXTERNAL_LINKS.websiteLicense);
+    ).toBe(EXTERNAL_LINKS.mitLicense);
     expect(
       within(footer)
         .getByRole("link", { name: /Support this project/ })
@@ -655,12 +679,33 @@ describe("site shell and components", () => {
       screen.getByRole("radiogroup", { name: "Theme" }).querySelectorAll('[role="radio"]'),
     ).toHaveLength(3);
 
-    applyLibraryVersion("6.0.0");
+    libraryVersionStore.reset();
+  });
+
+  test("SiteShell's theme script moves a theme stored under the old key once", () => {
+    render(
+      <SiteShell footer={<SiteFooter year={2026} />}>
+        <p>Page</p>
+      </SiteShell>,
+    );
+    const script = document.getElementById("pixxl-theme-script")?.textContent ?? "";
+
+    localStorage.setItem("theme", "dark");
+    window.eval(script);
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    expect(localStorage.getItem("theme")).toBeNull();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+
+    // A newer choice wins over the old key.
+    localStorage.setItem("theme", "light");
+    window.eval(script);
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    expect(localStorage.getItem("theme")).toBeNull();
   });
 
   test("SiteShell theme switcher persists light, dark, and system", () => {
     render(
-      <SiteShell year={2026}>
+      <SiteShell footer={<SiteFooter year={2026} />}>
         <p>Page body</p>
       </SiteShell>,
     );
@@ -677,7 +722,7 @@ describe("site shell and components", () => {
     window.history.pushState({}, "", SITE_ROUTES.home);
 
     render(
-      <SiteShell year={2026}>
+      <SiteShell footer={<SiteFooter year={2026} />}>
         <p>Home</p>
       </SiteShell>,
     );
@@ -691,21 +736,12 @@ describe("site shell and components", () => {
     ).toBeNull();
   });
 
-  test("JsonLd escapes unsafe script payloads", () => {
-    const { container } = render(<JsonLd data={{ name: "<script>" }} />);
-    const script = container.querySelector("script");
-
-    expect(script?.type).toBe("application/ld+json");
-    expect(script?.innerHTML).toContain("\\u003cscript>");
-    expect(script?.innerHTML).not.toContain("<script>");
-  });
-
   test("AboutDemoImage renders both theme variants for CSS to pick, lazily", () => {
     render(<AboutDemoImage alt="demo" />);
 
     expect(
       screen.getAllByAltText("demo").map((image) => [
-        image.getAttribute("data-theme-variant"),
+        image.closest("picture")?.getAttribute("data-theme-variant"),
         image.getAttribute("src"),
         image.getAttribute("loading"),
       ]),
@@ -715,7 +751,21 @@ describe("site shell and components", () => {
     ]);
   });
 
-  test("AboutDemoImage sources are 2x animated WebP recordings", () => {
+  test("AboutDemoImage shows a still frame to visitors who prefer reduced motion", () => {
+    const { container } = render(<AboutDemoImage alt="demo" />);
+
+    expect(
+      [...container.querySelectorAll("picture source")].map((source) => [
+        source.getAttribute("media"),
+        source.getAttribute("srcset"),
+      ]),
+    ).toEqual([
+      ["(prefers-reduced-motion: reduce)", "/about-demo-light-still.webp"],
+      ["(prefers-reduced-motion: reduce)", "/about-demo-dark-still.webp"],
+    ]);
+  });
+
+  test("AboutDemoImage recordings are 2x animated WebP that stop within five seconds", () => {
     for (const variant of ["light", "dark"]) {
       const file = readFileSync(join(process.cwd(), "public", `about-demo-${variant}.webp`));
       // RIFF/WEBP with a VP8X header: animation flag set, canvas 1280x720 (24-bit, minus one).
@@ -724,30 +774,75 @@ describe("site shell and components", () => {
       expect(file[20] & 0x02).toBe(0x02);
       expect(file.readUIntLE(24, 3) + 1).toBe(1280);
       expect(file.readUIntLE(27, 3) + 1).toBe(720);
+      // ANIM chunk right after VP8X: background colour (4 bytes), then the loop count.
+      expect(file.toString("ascii", 30, 34)).toBe("ANIM");
+      const loops = file.readUInt16LE(42);
+      expect(loops).toBeGreaterThan(0);
+      let playMs = 0;
+      for (let offset = 44; offset + 8 <= file.length; ) {
+        const size = file.readUInt32LE(offset + 4);
+        // ANMF payload: x, y, width-1, height-1 (3 bytes each), then the frame duration.
+        if (file.toString("ascii", offset, offset + 4) === "ANMF") playMs += file.readUIntLE(offset + 20, 3);
+        offset += 8 + size + (size % 2);
+      }
+      expect(playMs * loops).toBeLessThanOrEqual(5000);
       expect(existsSync(join(process.cwd(), "public", `about-demo-${variant}.gif`))).toBe(false);
     }
   });
 
-  test("library version store validates, persists, and notifies", () => {
-    const listener = vi.fn();
-    const unsubscribe = subscribeToLibraryVersion(listener);
+  test("AboutDemoImage stills are single-frame WebP at the recording's size", () => {
+    for (const variant of ["light", "dark"]) {
+      const file = readFileSync(join(process.cwd(), "public", `about-demo-${variant}-still.webp`));
+      expect(file.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(file.toString("ascii", 8, 12)).toBe("WEBP");
+      // Lossless still: VP8L header, 14-bit width-1 and height-1 after the 0x2f signature.
+      expect(file.toString("ascii", 12, 16)).toBe("VP8L");
+      const bits = file.readUInt32LE(21);
+      expect((bits & 0x3fff) + 1).toBe(1280);
+      expect(((bits >> 14) & 0x3fff) + 1).toBe(720);
+    }
+  });
 
-    expect(isLibraryVersion("6.0.0")).toBe(true);
-    expect(isLibraryVersion("7.0.0")).toBe(false);
-    expect(getServerLibraryVersionSnapshot()).toBe("6.0.0");
+  test("the home hero opens the playground of the chosen version", () => {
+    act(() => {
+      libraryVersionStore.set("5.4.0");
+    });
+    renderWithProviders(<HomeHero media={null} />);
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/5.4.0");
+    expect(linkHref(messages.home.secondaryAction)).toBe(SITE_ROUTES.usage);
+    act(() => {
+      libraryVersionStore.set("6.0.0");
+    });
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.0.0");
+    libraryVersionStore.reset();
+  });
 
-    applyLibraryVersion("5.4.0", true);
-    expect(getLibraryVersionSnapshot()).toBe("5.4.0");
-    expect(localStorage.getItem(LIBRARY_VERSION_STORAGE_KEY)).toBe("5.4.0");
-    expect(readPreferredLibraryVersion()).toBe("5.4.0");
-    expect(listener).toHaveBeenCalledTimes(1);
+  test("the library install command follows the version chosen in the picker", () => {
+    expect(packageSpecForVersion("6.0.0")).toBe("simple-ascii-chart");
+    expect(packageSpecForVersion("5.4.0")).toBe("simple-ascii-chart@5.4.0");
 
-    applyLibraryVersion("7.0.0", true);
-    expect(getLibraryVersionSnapshot()).toBe("5.4.0");
-    expect(listener).toHaveBeenCalledTimes(1);
+    act(() => {
+      libraryVersionStore.set("5.4.0");
+    });
+    const { container } = render(<VersionedInstallCommand label="Package manager" />);
+    expect(container.querySelector("pre")?.textContent).toBe(
+      "npm install simple-ascii-chart@5.4.0",
+    );
 
-    unsubscribe();
-    applyLibraryVersion("6.0.0");
+    act(() => {
+      libraryVersionStore.set("6.0.0");
+    });
+    expect(container.querySelector("pre")?.textContent).toBe("npm install simple-ascii-chart");
+    libraryVersionStore.reset();
+  });
+
+  test("the stored library version must be a documented version", () => {
+    libraryVersionStore.set("5.4.0");
+    expect(libraryVersionStore.getSnapshot()).toBe("5.4.0");
+    localStorage.setItem(libraryVersionStore.key, "7.0.0");
+    expect(libraryVersionStore.getSnapshot()).toBe("6.0.0");
+    expect(libraryVersionStore.getServerSnapshot()).toBe("6.0.0");
+    libraryVersionStore.reset();
   });
 });
 
@@ -872,6 +967,39 @@ describe("playground components and hooks", () => {
     expect(result.current.chart).toMatch(/[┤▲▶]/);
     expect(result.current.chart).not.toBe(lastChart);
     expect(result.current.error).toBeNull();
+  });
+
+  test("hideShowKeyboardWidget keeps Monaco's touch keyboard proxy out of the tab order and the accessibility tree", async () => {
+    const root = document.createElement("div");
+    const editorInput = document.createElement("textarea");
+    root.append(editorInput);
+    let disposeListener: (() => void) | undefined;
+
+    hideShowKeyboardWidget({
+      getDomNode: () => root,
+      onDidDispose: ((listener: () => void) => {
+        disposeListener = listener;
+        return { dispose: () => undefined };
+      }) as never,
+    });
+
+    // Monaco adds the proxy textarea after mount, inside the overlay widgets.
+    const overlay = document.createElement("div");
+    overlay.className = "overlayWidgets";
+    const proxy = document.createElement("textarea");
+    proxy.className = "iPadShowKeyboard";
+    overlay.append(proxy);
+    root.append(overlay);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(proxy.getAttribute("aria-hidden")).toBe("true");
+    expect(proxy.tabIndex).toBe(-1);
+    expect(editorInput.hasAttribute("aria-hidden")).toBe(false);
+    expect(disposeListener).toBeTypeOf("function");
+    disposeListener?.();
+
+    // Without a DOM node there is nothing to do.
+    expect(() => hideShowKeyboardWidget({ getDomNode: () => null })).not.toThrow();
   });
 
   test("useEditablePlot clamps oversized runs and clears the notice afterwards", () => {

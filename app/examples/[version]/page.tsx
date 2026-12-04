@@ -16,7 +16,7 @@ import {
 } from "../../../lib/documentationVersions.mjs";
 import { formatMessage } from "../../../lib/messages.mjs";
 import { buildPlaygroundHref } from "../../../lib/optionsSerialization.mjs";
-import { buildPageMetadata } from "../../../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../../../lib/seoMetadata";
 import { examplesVersionRoute } from "../../../lib/siteConstants";
 import messages from "../../../messages/en.json";
 import ExampleSection from "../ExampleSection";
@@ -68,14 +68,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { version } = await params;
-  if (!findDocumentationVersion(version)) return {};
+  if (!findDocumentationVersion(version)) return NOT_FOUND_METADATA;
 
-  return buildPageMetadata({
+  return siteMetadata.page({
     description:
       version === LATEST_DOCUMENTATION_VERSION
         ? messages.examples.description
         : formatMessage(messages.examples.historicalDescription, { version }),
-    pathname: examplesVersionRoute(version),
+    path: examplesVersionRoute(version),
     title: formatMessage(messages.examples.versionTitle, { version }),
   });
 }

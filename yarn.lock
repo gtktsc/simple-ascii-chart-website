@@ -655,44 +655,44 @@
 
 "@pixxl-tools/canchart@file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz#d3b1f2165ad159aee0491397080f00eceec60ef8"
+  resolved "file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz#50c9bfe474d8169fb16b8281f5ad9f4aab14045e"
   dependencies:
     "@pixxl-tools/canvas" "0.3.0"
 
 "@pixxl-tools/candraw@file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz#bec938e535a1e12376791f1e4ee706bc58ebc3ec"
+  resolved "file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz#06540b0753410a3a0682760a18975a8049da40c8"
   dependencies:
     "@pixxl-tools/canvas" "0.3.0"
 
 "@pixxl-tools/cangraph@file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz#fd735afe84ba92778cec6dd954bac2cb9b3ec67c"
+  resolved "file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz#7b43c14327ed4cfbc5c0a9dc4d77becd0fc0795e"
   dependencies:
     "@pixxl-tools/canvas" "0.3.0"
 
 "@pixxl-tools/cantext@file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz#e9c09546a05e5480ce7f343f11099de8cfe9cbf3"
+  resolved "file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz#65142d33a47dfa25aba007ddc3660d9384ae42af"
   dependencies:
     "@pixxl-tools/canvas" "0.3.0"
     pdf-lib "^1.17.1"
 
 "@pixxl-tools/canvas@0.3.0", "@pixxl-tools/canvas@file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz#d2dfe86d066ce7490c0cdf6fc71d505af6d2b7bc"
+  resolved "file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz#ed3c4405fdce4acf48720f0f2ea457803da93f0c"
 
 "@pixxl-tools/compare@file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz#69ee2c7bb8df5a996b69c3ba0faca956cb75c49c"
+  resolved "file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz#a7083c0f961dc10961c226284871b707c1de9b2c"
 
 "@pixxl-tools/components@file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz#4905ef1ff9bc0baee7b638e6d6eb146135d41c09"
+  resolved "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz#3b8161c9f2a05dd463d277ec7e1f5383c0f6004b"
 
 "@pixxl-tools/docs-engine@file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz#63852555be7c567c4631811ab7162b390720b16c"
+  resolved "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz#341f0a187eabcd6a972c700a6115c44c9acce199"
 
 "@rolldown/binding-android-arm-eabi@1.3.4":
   version "1.3.4"
@@ -859,10 +859,15 @@
   dependencies:
     undici-types "~6.21.0"
 
-"@types/react@19.2.18":
-  version "19.2.18"
-  resolved "https://registry.yarnpkg.com/@types/react/-/react-19.2.18.tgz#eb0b6a1fb635d1a9692d5f84a3495bd8ad153707"
-  integrity sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w==
+"@types/react-dom@^19.3.0":
+  version "19.3.0"
+  resolved "https://registry.yarnpkg.com/@types/react-dom/-/react-dom-19.3.0.tgz#90294a9266efd928a5266f2110d60d5dba5015d2"
+  integrity sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==
+
+"@types/react@^19.3.3":
+  version "19.3.3"
+  resolved "https://registry.yarnpkg.com/@types/react/-/react-19.3.3.tgz#eba04bdeb1862d66507c2b49ee23ab71d554cb04"
+  integrity sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==
   dependencies:
     csstype "^3.2.2"
 
@@ -1596,10 +1601,10 @@ dom-accessibility-api@^0.5.9:
   resolved "https://registry.yarnpkg.com/dom-accessibility-api/-/dom-accessibility-api-0.5.16.tgz#5a7429e6066eb3664d911e33fb0e45de8eb08453"
   integrity sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==
 
-dompurify@3.4.17:
-  version "3.4.17"
-  resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.4.17.tgz#074bbb24eaa419535ac19ffe7f663104b0e1543d"
-  integrity sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==
+dompurify@3.4.17, dompurify@^3.4.18:
+  version "3.5.1"
+  resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.5.1.tgz#554f0ec067e61a0952c4d922e4a89b0809331558"
+  integrity sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==
   optionalDependencies:
     "@types/trusted-types" "^2.0.7"
 
@@ -3147,12 +3152,12 @@ queue-microtask@^1.2.2:
   resolved "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz#4929228bbc724dfac43e0efb058caf7b6cfb6243"
   integrity sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==
 
-react-dom@19.2.9:
-  version "19.2.9"
-  resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.2.9.tgz#99c35a136281f975474a8937688012cb4fa8ec86"
-  integrity sha512-YceU74W21fXEHszKBLj16MY0CmvpFKOs60iVrIyW/cCgOPsZJNaB6GVJEtIUqt6AG6EjzKLui5lPRrxAeS328Q==
+react-dom@^19.3.1:
+  version "19.3.1"
+  resolved "https://registry.yarnpkg.com/react-dom/-/react-dom-19.3.1.tgz#b384c53cfcbe9c2a5d09d863b98455de9d68afe2"
+  integrity sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==
   dependencies:
-    scheduler "^0.27.0"
+    scheduler "^0.28.0"
 
 react-is@^16.13.1:
   version "16.13.1"
@@ -3164,10 +3169,10 @@ react-is@^17.0.1:
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-17.0.2.tgz#e691d4a8e9c789365655539ab372762b0efb54f0"
   integrity sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==
 
-react@19.2.9:
-  version "19.2.9"
-  resolved "https://registry.yarnpkg.com/react/-/react-19.2.9.tgz#597a6028aab1ac257e489c472a603ddf7da80c00"
-  integrity sha512-RuLdAokXv3sRmZa2/N8QH0KmTBIgDKC+buRUikGqow31+mGSGidLCX2o4XFq8OV+xBFWfhM9DVgTq1PPHADH4w==
+react@^19.3.1:
+  version "19.3.1"
+  resolved "https://registry.yarnpkg.com/react/-/react-19.3.1.tgz#26e9523fc36ea06be5050ebb780249a133260ad7"
+  integrity sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==
 
 reflect.getprototypeof@^1.0.10:
   version "1.0.10"
@@ -3294,10 +3299,10 @@ saxes@^6.0.0:
   dependencies:
     xmlchars "^2.2.0"
 
-scheduler@^0.27.0:
-  version "0.27.0"
-  resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.27.0.tgz#0c4ef82d67d1e5c1e359e8fc76d3a87f045fe5bd"
-  integrity sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==
+scheduler@^0.28.0:
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/scheduler/-/scheduler-0.28.0.tgz#03d3ca348aeaf8b7502f64468f217b27523f9695"
+  integrity sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==
 
 semver@^6.3.1:
   version "6.3.2"

@@ -4,7 +4,7 @@ import {
   SITE_ROUTES,
   SITE_SOCIAL_IMAGE,
 } from "./siteConstants";
-import { toCanonicalAbsoluteUrl } from "./seoMetadata";
+import { siteMetadata } from "./seoMetadata";
 import messages from "../messages/en.json";
 
 const author = {
@@ -20,7 +20,7 @@ export const createWebSiteStructuredData = () => {
     description: messages.metadata.description,
     inLanguage: SITE_LOCALE,
     name: messages.metadata.applicationName,
-    url: toCanonicalAbsoluteUrl(SITE_ROUTES.home),
+    url: siteMetadata.url(SITE_ROUTES.home),
   };
 };
 
@@ -31,7 +31,7 @@ export const createSoftwareSourceCodeStructuredData = () => {
     author,
     codeRepository: EXTERNAL_LINKS.libraryRepository,
     description: messages.home.intro,
-    image: toCanonicalAbsoluteUrl(SITE_SOCIAL_IMAGE.path),
+    image: siteMetadata.url(SITE_SOCIAL_IMAGE.path),
     inLanguage: SITE_LOCALE,
     // simple-ascii-chart's default branch is master (blob/main 404s).
     license: `${EXTERNAL_LINKS.libraryRepository}/blob/master/LICENSE`,
@@ -44,6 +44,6 @@ export const createSoftwareSourceCodeStructuredData = () => {
       EXTERNAL_LINKS.cliPackage,
       EXTERNAL_LINKS.cliRepository,
     ],
-    url: toCanonicalAbsoluteUrl(SITE_ROUTES.home),
+    url: siteMetadata.url(SITE_ROUTES.home),
   };
 };

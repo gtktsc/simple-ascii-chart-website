@@ -1,15 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AppMain,
   AppShell,
-  FooterBar,
   SiteHeader,
   SitePreferencesProvider,
-  type FooterBarSource,
   type SiteHeaderLink,
 } from "@pixxl-tools/components";
 import type { ReactNode } from "react";
@@ -18,7 +15,6 @@ import {
   routeForLibraryVersion,
 } from "../lib/documentationVersions.mjs";
 import {
-  EXTERNAL_LINKS,
   PACKAGE_NAME,
   SITE_ACCENT,
   SITE_COOKIE_DOMAIN,
@@ -26,7 +22,6 @@ import {
   SITE_ROUTES,
 } from "../lib/siteConstants";
 import messages from "../messages/en.json";
-import LegacyThemeMigration from "./LegacyThemeMigration";
 import LibraryVersionPicker from "./LibraryVersionPicker";
 import { usePersistentLibraryVersion } from "./usePersistentLibraryVersion";
 
@@ -45,20 +40,6 @@ const NAV_ITEMS = [
     label: messages.nav.playground,
   },
 ] as const;
-
-/** The library and this website live in separate repositories. */
-const FOOTER_SOURCES: FooterBarSource[] = [
-  {
-    external: true,
-    href: EXTERNAL_LINKS.libraryRepository,
-    label: messages.footer.librarySource,
-  },
-  {
-    external: true,
-    href: EXTERNAL_LINKS.websiteRepository,
-    label: messages.footer.websiteSource,
-  },
-];
 
 /** Version-aware header links: versioned sections open the chosen release. */
 export function useSiteNavLinks(pathname: string): SiteHeaderLink[] {
@@ -86,8 +67,9 @@ function SiteNavigation() {
       controls={<LibraryVersionPicker />}
       currentPath={pathname}
       links={links}
-      // The app icon (public/icon.svg) in the library's 32 px logo slot.
-      logo={<Image alt="" height={32} priority src="/icon.svg" width={32} />}
+      // The app icon (public/icon.svg): the library renders it as the
+      // decorative 32 px logo.
+      logo="/icon.svg"
       renderLink={(props, link) =>
         // A new document for the playground: its CSP differs.
         link.id === "playground" ? <a {...props} /> : <Link {...props} />
@@ -97,20 +79,11 @@ function SiteNavigation() {
   );
 }
 
-function SiteFooter({ year }: { year: number }) {
-  return (
-    <FooterBar
-      author={{ href: EXTERNAL_LINKS.author, name: messages.footer.author }}
-      copyright={{ owner: messages.footer.author, year }}
-      license={{
-        href: EXTERNAL_LINKS.websiteLicense,
-        name: messages.footer.license,
-      }}
-      source={FOOTER_SOURCES}
-      support={{ href: EXTERNAL_LINKS.support }}
-    />
-  );
-}
+/**
+ * Before pixxl 0.3 the site stored the theme under `theme` (localStorage and
+ * a host-only cookie); the theme script moves it to `pixxl-theme` once.
+ */
+const LEGACY_THEME_MIGRATION = [{ key: "theme" }] as const;
 
 /**
  * Client shell around every page: theme and accent (applied before paint by
@@ -119,15 +92,14 @@ function SiteFooter({ year }: { year: number }) {
  * `.gtktsc.com` cookie), next/link for library links, the header (skip link
  * to the library's `#main`), the main landmark and the footer.
  *
- * `year`: the copyright year, read on the server by the root layout so the
- * prerendered footer and the hydrated one agree.
+ * `footer`: the site footer, rendered on the server by the root layout.
  */
 export default function SiteShell({
   children,
-  year,
+  footer,
 }: {
   children: ReactNode;
-  year: number;
+  footer: ReactNode;
 }) {
   return (
     <SitePreferencesProvider
@@ -138,13 +110,13 @@ export default function SiteShell({
       linkComponent={Link}
       locale={SITE_LOCALE}
       localeCookieName={false}
+      migrateFrom={LEGACY_THEME_MIGRATION}
       themeAttribute="data-resolved-theme"
     >
-      <LegacyThemeMigration />
       <AppShell className="site-shell">
         <SiteNavigation />
         <AppMain>{children}</AppMain>
-        <SiteFooter year={year} />
+        {footer}
       </AppShell>
     </SitePreferencesProvider>
   );

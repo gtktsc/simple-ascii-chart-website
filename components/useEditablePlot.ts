@@ -93,6 +93,40 @@ function identifyEditorInput(editor: EditorHandle, name: string) {
   textarea.name = name;
 }
 
+/**
+ * On touch devices Monaco adds an unlabelled `textarea.iPadShowKeyboard` overlay whose only job
+ * is to forward a tap or focus to the editor's own input (already named by
+ * identifyEditorInput). Keep it tappable, but out of the tab order and the accessibility tree,
+ * so assistive tech meets one named input per editor. Monaco may add it after mount (and
+ * re-adds it when the read-only option changes), hence the observer.
+ */
+export function hideShowKeyboardWidget(
+  editor: Pick<EditorHandle, "getDomNode"> & Partial<Pick<EditorHandle, "onDidDispose">>,
+) {
+  const root = editor.getDomNode();
+
+  if (!root) {
+    return;
+  }
+
+  const hide = () => {
+    root.querySelectorAll<HTMLTextAreaElement>("textarea.iPadShowKeyboard").forEach((widget) => {
+      widget.setAttribute("aria-hidden", "true");
+      widget.tabIndex = -1;
+    });
+  };
+
+  hide();
+
+  if (typeof MutationObserver === "undefined") {
+    return;
+  }
+
+  const observer = new MutationObserver(hide);
+  observer.observe(root, { childList: true, subtree: true });
+  editor.onDidDispose?.(() => observer.disconnect());
+}
+
 export function useEditablePlot({
   initiallyLimited = false,
   input,
@@ -114,6 +148,9 @@ export function useEditablePlot({
   const [output, setOutput] = useState(() =>
     initialOutput(input, options, plotRuntime, initiallyLimited),
   );
+  // Counts the reader's runs (button or Cmd/Ctrl+S), so the status next to Run
+  // speaks after every run, even when the result text repeats.
+  const [runCount, setRunCount] = useState(0);
 
   const showError = useCallback((error: string) => {
     setOutput((previous) => ({ ...previous, error }));
@@ -125,6 +162,8 @@ export function useEditablePlot({
   }, [plotRuntime]);
 
   const runCode = useCallback(() => {
+    setRunCount((count) => count + 1);
+
     try {
       const inputCode = inputEditorRef.current?.getValue() ?? "";
       const optionsCode = optionsEditorRef.current?.getValue() ?? "";
@@ -177,6 +216,7 @@ export function useEditablePlot({
     (editor: EditorHandle) => {
       inputEditorRef.current = editor;
       identifyEditorInput(editor, "playground-input-code");
+      hideShowKeyboardWidget(editor);
       addEditorCommands(editor);
     },
     [addEditorCommands],
@@ -186,6 +226,7 @@ export function useEditablePlot({
     (editor: EditorHandle) => {
       optionsEditorRef.current = editor;
       identifyEditorInput(editor, "playground-options-code");
+      hideShowKeyboardWidget(editor);
       addEditorCommands(editor);
     },
     [addEditorCommands],
@@ -220,6 +261,7 @@ export function useEditablePlot({
     mountInputEditor,
     mountOptionsEditor,
     runCode,
+    runCount,
     tabMovesFocus,
   };
 }

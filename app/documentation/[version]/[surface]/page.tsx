@@ -13,7 +13,7 @@ import {
   documentationSurfaceRoute,
 } from "../../../../lib/siteConstants";
 import { formatMessage } from "../../../../lib/messages.mjs";
-import { buildPageMetadata } from "../../../../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../../../../lib/seoMetadata";
 import messages from "../../../../messages/en.json";
 
 type PageProps = { params: Promise<{ surface: string; version: string }> };
@@ -63,12 +63,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { surface: id, version } = await params;
   const surface = findSurface(version, id);
-  if (!surface) return {};
+  if (!surface) return NOT_FOUND_METADATA;
   const copy = surfaceCopy(version, id);
 
-  return buildPageMetadata({
+  return siteMetadata.page({
     description: copy.description,
-    pathname: documentationSurfaceRoute(version, id),
+    path: documentationSurfaceRoute(version, id),
     title: formatMessage(messages.documentation.surfaceVersionTitle, {
       surface: copy.title,
       version,

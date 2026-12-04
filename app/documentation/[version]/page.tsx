@@ -20,7 +20,7 @@ import {
   documentationVersionRoute,
 } from "../../../lib/siteConstants";
 import { formatMessage } from "../../../lib/messages.mjs";
-import { buildPageMetadata } from "../../../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../../../lib/seoMetadata";
 import messages from "../../../messages/en.json";
 import UnavailableSurfaceNotice from "../../../components/UnavailableSurfaceNotice";
 import VersionBreadcrumbs from "../../../components/VersionBreadcrumbs";
@@ -35,14 +35,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { version } = await params;
-  if (!findDocumentationVersion(version)) return {};
+  if (!findDocumentationVersion(version)) return NOT_FOUND_METADATA;
 
-  return buildPageMetadata({
+  return siteMetadata.page({
     description:
       messages.documentation.versions[
         version as keyof typeof messages.documentation.versions
       ].description,
-    pathname: documentationVersionRoute(version),
+    path: documentationVersionRoute(version),
     title: formatMessage(messages.documentation.versionTitle, { version }),
   });
 }

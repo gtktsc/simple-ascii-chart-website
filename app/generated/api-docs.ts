@@ -99,9 +99,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Desired physical width-to-height ratio used when height is derived.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yRange",
@@ -109,9 +107,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "[number, number]",
               "description": "Explicit numeric Y extent as `[minimum, maximum]`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "overflow",
@@ -119,9 +115,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Overflow",
               "description": "Line behavior outside explicit domains. Defaults to `discard`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "renderer",
@@ -129,9 +123,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Renderer",
               "description": "Plot-cell backend. Defaults to `ascii`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "showTickLabel",
@@ -139,9 +131,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Reserves enough width for complete Y-axis tick labels.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideXAxis",
@@ -149,9 +139,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the X-axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideXAxisTicks",
@@ -159,9 +147,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides X-axis tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideYAxis",
@@ -169,9 +155,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the Y-axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideYAxisTicks",
@@ -179,9 +163,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides Y-axis tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "customXAxisTicks",
@@ -189,9 +171,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Explicit finite X-axis tick values.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "customYAxisTicks",
@@ -199,9 +179,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Explicit finite Y-axis tick values.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "title",
@@ -219,9 +197,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the title.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xLabel",
@@ -229,9 +205,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "X-axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yLabel",
@@ -239,9 +213,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Y-axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -249,9 +221,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Threshold[]",
               "description": "Numeric horizontal and/or vertical reference lines.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "points",
@@ -259,9 +229,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphPoint[]",
               "description": "Point overlays rendered in data coordinates.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "fillArea",
@@ -269,9 +237,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Fills the region between line series and the X-axis baseline.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "legend",
@@ -279,9 +245,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Legend",
               "description": "Legend placement, labels, and ANSI color.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "axisCenter",
@@ -289,9 +253,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "MaybePoint",
               "description": "Explicit X/Y axis intersection; `undefined` preserves an inferred coordinate.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -299,9 +261,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Formatter",
               "description": "Shared numeric axis-label formatter. Structured axis formatters take precedence.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "lineFormatter",
@@ -309,9 +269,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(args: LineFormatterArgs) => CustomSymbol | CustomSymbol[]",
               "description": "Custom glyph callback for occupied series cells.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "symbols",
@@ -319,9 +277,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Symbols",
               "description": "Per-call glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "borderColor",
@@ -329,9 +285,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the configured border glyph.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "backgroundColor",
@@ -339,9 +293,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to background glyphs.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "mode",
@@ -349,9 +301,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphMode",
               "description": "Graph primitive. Defaults to `line`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "interpolation",
@@ -369,9 +319,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Coloring | readonly (Coloring | undefined)[]",
               "description": "Shared or per-series dynamic color strategy.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "barLayout",
@@ -379,9 +327,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "BarLayout",
               "description": "Multi-series bar arrangement. Defaults to `overlap`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "valueLabels",
@@ -389,9 +335,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ChartValueLabels",
               "description": "Enables bar endpoint labels or configures their text and color.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "debugMode",
@@ -399,9 +343,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Logs out-of-bounds drawing attempts for diagnostics.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xAxis",
@@ -436,9 +378,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "LegendPosition",
               "description": "Placement relative to the plot. Defaults to `bottom`.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "series",
@@ -446,9 +386,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "One series label or labels indexed by source series.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "points",
@@ -456,9 +394,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "One point label or labels indexed by overlay point.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -466,9 +402,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "One threshold label or labels indexed by threshold.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -476,9 +410,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to legend labels.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -493,9 +425,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "X coordinate for a vertical reference line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -503,9 +433,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Y coordinate for a horizontal reference line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -513,9 +441,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the reference line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -530,9 +456,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric X coordinate.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -540,9 +464,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -550,9 +472,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the point glyph.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -567,9 +487,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XScale",
               "description": "Scale kind. Defaults to the kind inferred from X values.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "domain",
@@ -577,9 +495,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XAxisDomain<X>",
               "description": "Explicit category order or continuous scale extent.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "ticks",
@@ -607,9 +523,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "AxisFormatter<X>",
               "description": "Formatter called with native X values.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -617,9 +531,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -627,9 +539,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "labelCollision",
@@ -637,9 +547,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "LabelCollisionPolicy",
               "description": "Handling for labels that do not fit the available width.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -647,9 +555,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -674,9 +580,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number | readonly number[]",
               "description": "Exact numeric tick values or an exact tick count of at least two.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "label",
@@ -694,9 +598,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Formatter",
               "description": "Formatter called for each numeric Y-axis tick.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -704,9 +606,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -714,9 +614,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "showTickLabel",
@@ -724,9 +622,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Reserves enough width for complete Y-axis tick labels.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -734,9 +630,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -751,9 +645,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'conditional' | 'gradient'",
               "description": "Selects callback-based colors.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "getColor",
@@ -761,9 +653,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(context: ColorContext) => Color | undefined",
               "description": "Returns a color or `undefined` to use the static series fallback.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "by",
@@ -771,9 +661,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'x' | 'y'",
               "description": "Data-space axis used to select a palette band.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "colors",
@@ -781,9 +669,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly Color[]",
               "description": "Nonempty ordered ANSI color palette.",
               "required": true,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "domain",
@@ -791,9 +677,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [number, number]",
               "description": "Optional finite palette extent. Defaults to the resolved chart domain.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -808,9 +692,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ValueLabelFormatter<X>",
               "description": "Formats the rendered value; normalized layouts receive a percentage.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -818,9 +700,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to every value label.",
               "required": false,
-              "exampleIds": [
-                "plot-complete"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -832,77 +712,17 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "plot",
           "code": "plot([[0, 2], [1, 5], [2, 3], [3, 8]], {\n  width: 30,\n  height: 10,\n  title: 'Requests',\n  color: 'ansiCyan',\n  interpolation: 'linear',\n  xAxis: { ticks: 4, label: 'minute' },\n  yAxis: { domain: [0, 10], label: 'requests' },\n});",
           "covers": [
-            "Settings.color",
             "Settings.width",
             "Settings.height",
-            "Settings.aspectRatio",
-            "Settings.yRange",
-            "Settings.overflow",
-            "Settings.renderer",
-            "Settings.showTickLabel",
-            "Settings.hideXAxis",
-            "Settings.hideXAxisTicks",
-            "Settings.hideYAxis",
-            "Settings.hideYAxisTicks",
-            "Settings.customXAxisTicks",
-            "Settings.customYAxisTicks",
             "Settings.title",
-            "Settings.titleColor",
-            "Settings.xLabel",
-            "Settings.yLabel",
-            "Settings.thresholds",
-            "Settings.points",
-            "Settings.fillArea",
-            "Settings.legend",
-            "Settings.axisCenter",
-            "Settings.formatter",
-            "Settings.lineFormatter",
-            "Settings.symbols",
-            "Settings.borderColor",
-            "Settings.backgroundColor",
-            "Settings.mode",
+            "Settings.color",
             "Settings.interpolation",
-            "Settings.coloring",
-            "Settings.barLayout",
-            "Settings.valueLabels",
-            "Settings.debugMode",
             "Settings.xAxis",
             "Settings.yAxis",
-            "Legend.position",
-            "Legend.series",
-            "Legend.points",
-            "Legend.thresholds",
-            "Legend.color",
-            "Threshold.x",
-            "Threshold.y",
-            "Threshold.color",
-            "GraphPoint.x",
-            "GraphPoint.y",
-            "GraphPoint.color",
-            "XAxis.scale",
-            "XAxis.domain",
             "XAxis.ticks",
             "XAxis.label",
-            "XAxis.formatter",
-            "XAxis.hidden",
-            "XAxis.hideTicks",
-            "XAxis.labelCollision",
-            "XAxis.color",
             "YAxis.domain",
-            "YAxis.ticks",
-            "YAxis.label",
-            "YAxis.formatter",
-            "YAxis.hidden",
-            "YAxis.hideTicks",
-            "YAxis.showTickLabel",
-            "YAxis.color",
-            "Coloring.type",
-            "Coloring.getColor",
-            "Coloring.by",
-            "Coloring.colors",
-            "Coloring.domain",
-            "ChartValueLabels.formatter",
-            "ChartValueLabels.color"
+            "YAxis.label"
           ],
           "output": "\nRequests                         \n  ▲                               \n  │                               \n  │                               \nr8┤                           ┏━━ \ne │                         ┏━┛   \nq5┤         ┏┓            ┏━┛     \nu │      ┏━━┛┗━━━━┓     ┏━┛       \ne3┤  ┏━━━┛        ┗━━━━━┛         \ns2┤━━┛                            \nt │                               \ns │                               \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n"
         }
@@ -969,9 +789,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Desired physical width-to-height ratio used when height is derived.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "title",
@@ -979,9 +797,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Title rendered above the chart.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "titleColor",
@@ -989,9 +805,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the title.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "overflow",
@@ -999,9 +813,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Overflow",
               "description": "Line behavior outside explicit domains. Defaults to `discard`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "renderer",
@@ -1009,9 +821,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Renderer",
               "description": "Plot-cell backend. Defaults to `ascii`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xAxis",
@@ -1029,9 +839,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "YAxis",
               "description": "Primary numeric Y-axis configuration.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "secondaryYAxis",
@@ -1059,9 +867,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "MaybePoint",
               "description": "Explicit numeric X/Y axis intersection.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "points",
@@ -1069,9 +875,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly ChartOverlayPoint<X>[]",
               "description": "Named point overlays rendered on the primary Y-axis.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -1079,9 +883,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly ChartThreshold<X>[]",
               "description": "Named reference lines rendered on the primary Y-axis.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "annotations",
@@ -1099,9 +901,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Symbols",
               "description": "Per-call glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "borderColor",
@@ -1109,9 +909,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the configured border glyph.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "backgroundColor",
@@ -1119,9 +917,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to background glyphs.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "debugMode",
@@ -1129,9 +925,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Logs out-of-bounds drawing attempts for diagnostics.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "barLayout",
@@ -1139,9 +933,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "BarLayout",
               "description": "Shared arrangement for multi-series bars. Defaults to `overlap`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "valueLabels",
@@ -1149,9 +941,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ChartValueLabels<X>",
               "description": "Enables bar endpoint labels or configures their text and color.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1176,9 +966,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Human-readable series label. Defaults to `id`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "data",
@@ -1196,9 +984,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphMode",
               "description": "Series rendering primitive. Defaults to `line`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "interpolation",
@@ -1206,9 +992,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Interpolation",
               "description": "Line-segment interpolation. Defaults to `step`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1216,9 +1000,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "Static ANSI series color.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "coloring",
@@ -1226,9 +1008,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Coloring",
               "description": "Dynamic per-cell series-color strategy.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "fillArea",
@@ -1236,9 +1016,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Fills the region between a line and the X-axis baseline.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "lineFormatter",
@@ -1246,9 +1024,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(args: LineFormatterArgs) => CustomSymbol | CustomSymbol[]",
               "description": "Custom glyph callback for occupied series cells.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yAxis",
@@ -1293,9 +1069,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean | readonly string[]",
               "description": "`true` shows all points; an ID array selects and orders entries.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -1303,9 +1077,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean | readonly string[]",
               "description": "`true` shows all thresholds; an ID array selects and orders entries.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1313,9 +1085,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to legend labels.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1330,9 +1100,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1340,9 +1108,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the point glyph.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "id",
@@ -1350,9 +1116,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Unique point identifier used by legends.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "name",
@@ -1360,9 +1124,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Human-readable point label. Defaults to `id`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -1370,9 +1132,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "X",
               "description": "Native X coordinate.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1387,9 +1147,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Y coordinate for a horizontal reference line.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1397,9 +1155,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the reference line.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "id",
@@ -1407,9 +1163,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Unique threshold identifier used by legends.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "name",
@@ -1417,9 +1171,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Human-readable threshold label. Defaults to `id`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -1427,9 +1179,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "X",
               "description": "Optional native X coordinate for a vertical reference line.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1454,9 +1204,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XAxisDomain<X>",
               "description": "Explicit category order or continuous scale extent.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "ticks",
@@ -1464,9 +1212,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number | readonly X[]",
               "description": "Exact native tick values or an exact tick count of at least two.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "label",
@@ -1474,9 +1220,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Axis label rendered outside tick labels.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -1484,9 +1228,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "AxisFormatter<X>",
               "description": "Formatter called with native X values.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -1494,9 +1236,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -1504,9 +1244,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "labelCollision",
@@ -1514,9 +1252,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "LabelCollisionPolicy",
               "description": "Handling for labels that do not fit the available width.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1524,9 +1260,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1551,9 +1285,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number | readonly number[]",
               "description": "Exact numeric tick values or an exact tick count of at least two.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "label",
@@ -1561,9 +1293,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Axis label rendered outside tick labels.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -1571,9 +1301,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Formatter",
               "description": "Formatter called for each numeric Y-axis tick.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -1581,9 +1309,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -1591,9 +1317,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "showTickLabel",
@@ -1601,9 +1325,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Reserves enough width for complete Y-axis tick labels.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1611,9 +1333,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1628,9 +1348,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'conditional' | 'gradient'",
               "description": "Selects callback-based colors.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "getColor",
@@ -1638,9 +1356,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(context: ColorContext) => Color | undefined",
               "description": "Returns a color or `undefined` to use the static series fallback.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "by",
@@ -1648,9 +1364,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'x' | 'y'",
               "description": "Data-space axis used to select a palette band.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "colors",
@@ -1658,9 +1372,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly Color[]",
               "description": "Nonempty ordered ANSI color palette.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "domain",
@@ -1668,9 +1380,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [number, number]",
               "description": "Optional finite palette extent. Defaults to the resolved chart domain.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1685,9 +1395,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ValueLabelFormatter<X>",
               "description": "Formats the rendered value; normalized layouts receive a percentage.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1695,9 +1403,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to every value label.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1722,9 +1428,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the complete annotation.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "type",
@@ -1772,9 +1476,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column fill glyph.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1789,9 +1491,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Unique annotation identifier.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1799,9 +1499,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the complete annotation.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "type",
@@ -1809,9 +1507,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'text'",
               "description": "Text annotation discriminator.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -1819,9 +1515,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "X",
               "description": "Native X anchor.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -1829,9 +1523,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric Y anchor.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "text",
@@ -1839,9 +1531,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Display-safe terminal text.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "align",
@@ -1849,9 +1539,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'left' | 'center' | 'right'",
               "description": "Horizontal placement relative to the anchor. Defaults to `right`.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1866,9 +1554,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Unique annotation identifier.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1876,9 +1562,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the complete annotation.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "type",
@@ -1886,9 +1570,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'arrow'",
               "description": "Arrow annotation discriminator.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "from",
@@ -1896,9 +1578,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [x: X, y: number]",
               "description": "Native-X/numeric-Y path start.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "to",
@@ -1906,9 +1586,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [x: X, y: number]",
               "description": "Native-X/numeric-Y path end and arrowhead position.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "lineSymbol",
@@ -1916,9 +1594,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column path glyph.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -1933,9 +1609,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Unique annotation identifier.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -1943,9 +1617,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the complete annotation.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "type",
@@ -1953,9 +1625,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'errorBar'",
               "description": "Error-bar annotation discriminator.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -1963,9 +1633,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "X",
               "description": "Native X center.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -1973,9 +1641,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric Y center.",
               "required": true,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yError",
@@ -1983,9 +1649,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ChartErrorMagnitude",
               "description": "Symmetric or asymmetric Y-axis error magnitude.",
               "required": false,
-              "exampleIds": [
-                "structured-complete"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -1997,103 +1661,25 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "render-chart",
           "code": "renderChart({\n  width: 42,\n  height: 10,\n  series: [\n    { id: 'latency', data: [['Mon', 42], ['Tue', 68], ['Wed', 51]] },\n    { id: 'errors', data: [['Mon', 2], ['Tue', 7], ['Wed', 3]], yAxis: 'secondary' },\n  ],\n  xAxis: { scale: 'band' },\n  secondaryYAxis: { domain: [0, 10] },\n  annotations: [{ id: 'warning', type: 'span', axis: 'y', from: 60, to: 80 }],\n  legend: { position: 'bottom', series: true },\n});",
           "covers": [
-            "ChartSpec.series",
             "ChartSpec.width",
             "ChartSpec.height",
-            "ChartSpec.aspectRatio",
-            "ChartSpec.title",
-            "ChartSpec.titleColor",
-            "ChartSpec.overflow",
-            "ChartSpec.renderer",
+            "ChartSpec.series",
             "ChartSpec.xAxis",
-            "ChartSpec.yAxis",
             "ChartSpec.secondaryYAxis",
-            "ChartSpec.legend",
-            "ChartSpec.axisCenter",
-            "ChartSpec.points",
-            "ChartSpec.thresholds",
             "ChartSpec.annotations",
-            "ChartSpec.symbols",
-            "ChartSpec.borderColor",
-            "ChartSpec.backgroundColor",
-            "ChartSpec.debugMode",
-            "ChartSpec.barLayout",
-            "ChartSpec.valueLabels",
+            "ChartSpec.legend",
             "ChartSeries.id",
-            "ChartSeries.name",
             "ChartSeries.data",
-            "ChartSeries.mode",
-            "ChartSeries.interpolation",
-            "ChartSeries.color",
-            "ChartSeries.coloring",
-            "ChartSeries.fillArea",
-            "ChartSeries.lineFormatter",
             "ChartSeries.yAxis",
+            "XAxis.scale",
+            "YAxis.domain",
             "ChartLegend.position",
             "ChartLegend.series",
-            "ChartLegend.points",
-            "ChartLegend.thresholds",
-            "ChartLegend.color",
-            "ChartOverlayPoint.x",
-            "ChartOverlayPoint.y",
-            "ChartOverlayPoint.color",
-            "ChartOverlayPoint.id",
-            "ChartOverlayPoint.name",
-            "ChartThreshold.x",
-            "ChartThreshold.y",
-            "ChartThreshold.color",
-            "ChartThreshold.id",
-            "ChartThreshold.name",
-            "XAxis.scale",
-            "XAxis.domain",
-            "XAxis.ticks",
-            "XAxis.label",
-            "XAxis.formatter",
-            "XAxis.hidden",
-            "XAxis.hideTicks",
-            "XAxis.labelCollision",
-            "XAxis.color",
-            "YAxis.domain",
-            "YAxis.ticks",
-            "YAxis.label",
-            "YAxis.formatter",
-            "YAxis.hidden",
-            "YAxis.hideTicks",
-            "YAxis.showTickLabel",
-            "YAxis.color",
-            "Coloring.type",
-            "Coloring.getColor",
-            "Coloring.by",
-            "Coloring.colors",
-            "Coloring.domain",
-            "ChartValueLabels.formatter",
-            "ChartValueLabels.color",
             "ChartSpanAnnotation.id",
-            "ChartSpanAnnotation.color",
             "ChartSpanAnnotation.type",
             "ChartSpanAnnotation.axis",
             "ChartSpanAnnotation.from",
-            "ChartSpanAnnotation.to",
-            "ChartSpanAnnotation.symbol",
-            "ChartTextAnnotation.id",
-            "ChartTextAnnotation.color",
-            "ChartTextAnnotation.type",
-            "ChartTextAnnotation.x",
-            "ChartTextAnnotation.y",
-            "ChartTextAnnotation.text",
-            "ChartTextAnnotation.align",
-            "ChartArrowAnnotation.id",
-            "ChartArrowAnnotation.color",
-            "ChartArrowAnnotation.type",
-            "ChartArrowAnnotation.from",
-            "ChartArrowAnnotation.to",
-            "ChartArrowAnnotation.lineSymbol",
-            "ChartErrorBarAnnotation.id",
-            "ChartErrorBarAnnotation.color",
-            "ChartErrorBarAnnotation.type",
-            "ChartErrorBarAnnotation.x",
-            "ChartErrorBarAnnotation.y",
-            "ChartErrorBarAnnotation.yError"
+            "ChartSpanAnnotation.to"
           ],
           "output": "\n  ▲                                          ▲ \n68┤░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░├7\n  │                    ┃            ┃        │ \n  │                    ┃            ┃        │ \n51┤                    ┃            ┗━       ├3\n  │       ━━━━━━━━━━━━━┛                     ├2\n  │                    ┃                     │ \n42┤       ━━━━━━━━━━━━━┛                     │ \n  └───────┬─────────────┬────────────┬───────┘ \n        Mon           Tue          Wed         \n█ latency                                      \n█ errors                                       \n"
         }
@@ -2153,9 +1739,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Title rendered above the chart.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xAxis",
@@ -2163,9 +1747,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XAxis<number>",
               "description": "Numeric X-axis configuration.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yAxis",
@@ -2173,9 +1755,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "YAxis",
               "description": "Numeric Y-axis configuration.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "style",
@@ -2203,9 +1783,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Symbols",
               "description": "Shared symbol overrides. `style` glyphs take precedence.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "debugMode",
@@ -2213,9 +1791,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Logs out-of-bounds drawing attempts for diagnostics.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -2230,9 +1806,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column wick glyph.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "rising",
@@ -2260,9 +1834,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "CandlestickMarkStyle",
               "description": "Style used when close equals open.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -2304,9 +1876,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column wick glyph.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "rising",
@@ -2314,9 +1884,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close is greater than open.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "falling",
@@ -2324,9 +1892,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close is less than open.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "unchanged",
@@ -2334,9 +1900,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close equals open.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -2351,9 +1915,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XScale",
               "description": "Scale kind. Defaults to the kind inferred from X values.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "domain",
@@ -2361,9 +1923,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "XAxisDomain<X>",
               "description": "Explicit category order or continuous scale extent.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "ticks",
@@ -2371,9 +1931,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number | readonly X[]",
               "description": "Exact native tick values or an exact tick count of at least two.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "label",
@@ -2381,9 +1939,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Axis label rendered outside tick labels.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -2391,9 +1947,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "AxisFormatter<X>",
               "description": "Formatter called with native X values.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -2401,9 +1955,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -2411,9 +1963,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "labelCollision",
@@ -2421,9 +1971,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "LabelCollisionPolicy",
               "description": "Handling for labels that do not fit the available width.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -2431,9 +1979,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -2448,9 +1994,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [number, number]",
               "description": "Explicit numeric extent as `[minimum, maximum]`.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "ticks",
@@ -2458,9 +2002,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number | readonly number[]",
               "description": "Exact numeric tick values or an exact tick count of at least two.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "label",
@@ -2468,9 +2010,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Axis label rendered outside tick labels.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -2478,9 +2018,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Formatter",
               "description": "Formatter called for each numeric Y-axis tick.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hidden",
@@ -2488,9 +2026,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the axis line, ticks, labels, and axis label.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideTicks",
@@ -2498,9 +2034,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides tick markers and labels while retaining the axis line.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "showTickLabel",
@@ -2508,9 +2042,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Reserves enough width for complete Y-axis tick labels.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -2518,9 +2050,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
               "required": false,
-              "exampleIds": [
-                "candlestick-complete"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -2532,43 +2062,15 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "candlestick",
           "code": "candlestick({\n  width: 30,\n  height: 10,\n  data: [[0, 100, 112, 96, 108], [1, 108, 114, 102, 105]],\n  style: {\n    rising: { symbol: '+', color: 'ansiGreen' },\n    falling: { symbol: 'x', color: 'ansiRed' },\n  },\n  thresholds: [{ id: 'target', y: 110, color: 'ansiCyan' }],\n});",
           "covers": [
-            "CandlestickSpec.data",
             "CandlestickSpec.width",
             "CandlestickSpec.height",
-            "CandlestickSpec.title",
-            "CandlestickSpec.xAxis",
-            "CandlestickSpec.yAxis",
+            "CandlestickSpec.data",
             "CandlestickSpec.style",
             "CandlestickSpec.thresholds",
-            "CandlestickSpec.symbols",
-            "CandlestickSpec.debugMode",
-            "CandlestickStyle.wick",
             "CandlestickStyle.rising",
             "CandlestickStyle.falling",
-            "CandlestickStyle.unchanged",
             "CandlestickMarkStyle.symbol",
-            "CandlestickMarkStyle.color",
-            "CandlestickSymbols.wick",
-            "CandlestickSymbols.rising",
-            "CandlestickSymbols.falling",
-            "CandlestickSymbols.unchanged",
-            "XAxis.scale",
-            "XAxis.domain",
-            "XAxis.ticks",
-            "XAxis.label",
-            "XAxis.formatter",
-            "XAxis.hidden",
-            "XAxis.hideTicks",
-            "XAxis.labelCollision",
-            "XAxis.color",
-            "YAxis.domain",
-            "YAxis.ticks",
-            "YAxis.label",
-            "YAxis.formatter",
-            "YAxis.hidden",
-            "YAxis.hideTicks",
-            "YAxis.showTickLabel",
-            "YAxis.color"
+            "CandlestickMarkStyle.color"
           ],
           "output": "\n   ▲                               \n   │                             │ \n   ││                            │ \n   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n108┤+                            x \n105┤+                            x \n   │+                            │ \n   │+                            │ \n   │+                              \n   ││                              \n   ││                              \n   └┬────────────────────────────┬▶\n    0                            1 \n"
         }
@@ -2616,9 +2118,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Title rendered above the matrix.",
               "required": false,
-              "exampleIds": [
-                "heatmap-levels"
-              ]
+              "exampleIds": []
             },
             {
               "key": "legend",
@@ -2636,9 +2136,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "HeatmapSymbols",
               "description": "Per-call glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "heatmap-levels"
-              ]
+              "exampleIds": []
             },
             {
               "key": "data",
@@ -2781,9 +2279,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Legend text for values below the threshold.",
               "required": false,
-              "exampleIds": [
-                "heatmap-threshold"
-              ]
+              "exampleIds": []
             },
             {
               "key": "aboveLabel",
@@ -2791,9 +2287,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Legend text for values at or above the threshold.",
               "required": false,
-              "exampleIds": [
-                "heatmap-threshold"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -2808,9 +2302,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column categorical cell glyph.",
               "required": false,
-              "exampleIds": [
-                "heatmap-levels"
-              ]
+              "exampleIds": []
             },
             {
               "key": "belowThreshold",
@@ -2818,9 +2310,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column glyph for values below a threshold.",
               "required": false,
-              "exampleIds": [
-                "heatmap-threshold"
-              ]
+              "exampleIds": []
             },
             {
               "key": "aboveThreshold",
@@ -2828,9 +2318,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column glyph for values at or above a threshold.",
               "required": false,
-              "exampleIds": [
-                "heatmap-threshold"
-              ]
+              "exampleIds": []
             },
             {
               "key": "empty",
@@ -2838,9 +2326,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used for `null`.",
               "required": false,
-              "exampleIds": [
-                "heatmap-levels"
-              ]
+              "exampleIds": []
             },
             {
               "key": "gap",
@@ -2848,9 +2334,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Display-safe text inserted between cells.",
               "required": false,
-              "exampleIds": [
-                "heatmap-levels"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -2862,20 +2346,15 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "heatmap",
           "code": "heatmap({\n  columns: ['Linux', 'macOS', 'Windows'],\n  rows: [\"Node 22\",\"Node 24\"],\n  data: [['pass', 'pass', 'fail'], ['pass', 'pending', 'pass']],\n  levels: [\n    { value: 'pass', symbol: '●', color: 'ansiGreen', label: 'Passed' },\n    { value: 'pending', symbol: '○', color: 'ansiYellow', label: 'Pending' },\n    { value: 'fail', symbol: '×', color: 'ansiRed', label: 'Failed' },\n  ],\n  legend: true,\n});",
           "covers": [
-            "HeatmapSpec.rows",
             "HeatmapSpec.columns",
-            "HeatmapSpec.title",
-            "HeatmapSpec.legend",
-            "HeatmapSpec.symbols",
+            "HeatmapSpec.rows",
             "HeatmapSpec.data",
             "HeatmapSpec.levels",
+            "HeatmapSpec.legend",
             "HeatmapLevel.value",
             "HeatmapLevel.symbol",
             "HeatmapLevel.color",
-            "HeatmapLevel.label",
-            "HeatmapSymbols.cell",
-            "HeatmapSymbols.empty",
-            "HeatmapSymbols.gap"
+            "HeatmapLevel.label"
           ],
           "output": "         Linux  macOS  Windows\nNode 22    ●      ●       ×\nNode 24    ●      ○       ●\n\n● Passed  ○ Pending  × Failed"
         },
@@ -2890,11 +2369,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
             "HeatmapThreshold.belowColor",
             "HeatmapThreshold.aboveColor",
             "HeatmapThreshold.belowSymbol",
-            "HeatmapThreshold.aboveSymbol",
-            "HeatmapThreshold.belowLabel",
-            "HeatmapThreshold.aboveLabel",
-            "HeatmapSymbols.belowThreshold",
-            "HeatmapSymbols.aboveThreshold"
+            "HeatmapThreshold.aboveSymbol"
           ],
           "output": "·  ·  !\n·  ·"
         }
@@ -2931,9 +2406,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "SparklineColor | never",
               "description": "ANSI color applied globally or mapped one-to-one with input values.",
               "required": false,
-              "exampleIds": [
-                "sparkline-options"
-              ]
+              "exampleIds": []
             },
             {
               "key": "threshold",
@@ -2995,9 +2468,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "readonly [string, string, string, string, string, string, string, string]",
               "description": "Exactly eight one-column glyphs ordered from lowest to highest.",
               "required": false,
-              "exampleIds": [
-                "sparkline-options"
-              ]
+              "exampleIds": []
             },
             {
               "key": "empty",
@@ -3019,13 +2490,11 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "sparkline",
           "code": "sparkline([1, 3, null, 2], {\n  threshold: { value: 3, belowColor: 'ansiBlue', aboveColor: 'ansiRed' },\n  symbols: { empty: '_' },\n});",
           "covers": [
-            "SparklineOptions.symbols",
-            "SparklineOptions.color",
             "SparklineOptions.threshold",
+            "SparklineOptions.symbols",
             "SparklineThreshold.value",
             "SparklineThreshold.belowColor",
             "SparklineThreshold.aboveColor",
-            "SparklineSymbols.levels",
             "SparklineSymbols.empty"
           ],
           "output": "▁█_▅"
@@ -3124,9 +2593,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof AXIS>",
               "description": "Axis line, tick, boundary, and intersection glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "chart",
@@ -3134,9 +2601,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof CHART>",
               "description": "Line and filled-area glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "empty",
@@ -3144,9 +2609,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph for unoccupied plot cells.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "background",
@@ -3154,9 +2617,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph painted behind plot data.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "border",
@@ -3164,9 +2625,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used for the plot border.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -3174,9 +2633,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof THRESHOLDS>",
               "description": "Horizontal and vertical threshold glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "point",
@@ -3184,9 +2641,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column point glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "candlestick",
@@ -3194,9 +2649,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "CandlestickSymbols",
               "description": "Shared candlestick glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "annotations",
@@ -3204,9 +2657,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "AnnotationSymbols",
               "description": "Shared annotation glyph overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "ellipsis",
@@ -3214,9 +2665,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when labels are truncated.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3241,9 +2690,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used for `null`.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3258,9 +2705,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column categorical cell glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "belowThreshold",
@@ -3268,9 +2713,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column glyph for values below a threshold.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "aboveThreshold",
@@ -3278,9 +2721,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Default one-column glyph for values at or above a threshold.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "empty",
@@ -3288,9 +2729,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used for `null`.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "gap",
@@ -3298,9 +2737,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Display-safe text inserted between cells.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3315,9 +2752,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column wick glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "rising",
@@ -3325,9 +2760,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close is greater than open.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "falling",
@@ -3335,9 +2768,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close is less than open.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "unchanged",
@@ -3345,9 +2776,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column glyph used when close equals open.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3362,9 +2791,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column reference-span fill glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "arrowLine",
@@ -3372,9 +2799,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "One-column arrow-line glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "arrowHeads",
@@ -3382,9 +2807,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ArrowHeadSymbols",
               "description": "Direction-specific arrowhead glyphs.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "errorBar",
@@ -3392,9 +2815,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "ErrorBarSymbols",
               "description": "Error-bar glyphs.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3409,9 +2830,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Left-facing arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "right",
@@ -3419,9 +2838,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Right-facing arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "up",
@@ -3429,9 +2846,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Up-facing arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "down",
@@ -3439,9 +2854,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Down-facing arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "upLeft",
@@ -3449,9 +2862,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Up-left arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "upRight",
@@ -3459,9 +2870,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Up-right arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "downLeft",
@@ -3469,9 +2878,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Down-left arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "downRight",
@@ -3479,9 +2886,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Down-right arrowhead.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3496,9 +2901,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Horizontal whisker glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "vertical",
@@ -3506,9 +2909,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Vertical whisker glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "leftCap",
@@ -3516,9 +2917,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Left cap glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "rightCap",
@@ -3526,9 +2925,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Right cap glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "topCap",
@@ -3536,9 +2933,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Top cap glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "bottomCap",
@@ -3546,9 +2941,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Bottom cap glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "center",
@@ -3556,9 +2949,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Error-bar center glyph.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3573,9 +2964,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based source-series index.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "mode",
@@ -3583,9 +2972,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphMode",
               "description": "Rendering mode used by the occupied cell.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -3593,9 +2980,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric data-space X coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -3603,9 +2988,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric data-space Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotX",
@@ -3613,9 +2996,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based plot-column coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotY",
@@ -3623,9 +3004,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based plot-row coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3640,9 +3019,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'x' | 'y'",
               "description": "Axis currently being formatted.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xRange",
@@ -3650,9 +3027,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved numeric X extent.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yRange",
@@ -3660,9 +3035,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved numeric Y extent.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3677,9 +3050,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric data-space X coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -3687,9 +3058,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Numeric data-space Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotX",
@@ -3697,9 +3066,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based plot-column coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotY",
@@ -3707,9 +3074,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based plot-row coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "input",
@@ -3717,9 +3082,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "SingleLine",
               "description": "Complete source series.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "index",
@@ -3727,9 +3090,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based datum index in the source series.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "minY",
@@ -3737,9 +3098,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Resolved minimum Y value.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "minX",
@@ -3747,9 +3106,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Resolved minimum X value.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "expansionX",
@@ -3757,9 +3114,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Expanded numeric X coordinates used by the renderer.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "expansionY",
@@ -3767,9 +3122,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Expanded numeric Y coordinates used by the renderer.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "toPlotCoordinates",
@@ -3777,9 +3130,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(x: number, y: number) => Point",
               "description": "Converts data coordinates into plot coordinates.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -3794,9 +3145,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based source-series index.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "seriesId",
@@ -3804,9 +3153,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Structured-series identifier when available.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "seriesName",
@@ -3814,9 +3161,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Structured-series or legend name when available.",
               "required": false,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "datumIndex",
@@ -3824,9 +3169,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Zero-based index in the source series.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "x",
@@ -3834,9 +3177,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "X",
               "description": "Native source X value.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -3844,9 +3185,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Raw source Y value.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "mode",
@@ -3854,9 +3193,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "'bar' | 'horizontalBar'",
               "description": "Bar orientation.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             },
             {
               "key": "layout",
@@ -3864,9 +3201,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "BarLayout",
               "description": "Resolved multi-series bar layout.",
               "required": true,
-              "exampleIds": [
-                "public-reference"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -3981,74 +3316,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "reference",
           "code": "console.log(DEFAULT_SYMBOLS.sparkline.levels);\nconsole.log(Object.keys(ANSI_COLORS));\nconsole.log(ChartErrorCode);",
           "covers": [
-            "Symbols.axis",
-            "Symbols.chart",
-            "Symbols.empty",
-            "Symbols.background",
-            "Symbols.border",
-            "Symbols.thresholds",
-            "Symbols.point",
-            "Symbols.candlestick",
-            "Symbols.annotations",
-            "Symbols.ellipsis",
-            "SparklineSymbols.levels",
-            "SparklineSymbols.empty",
-            "HeatmapSymbols.cell",
-            "HeatmapSymbols.belowThreshold",
-            "HeatmapSymbols.aboveThreshold",
-            "HeatmapSymbols.empty",
-            "HeatmapSymbols.gap",
-            "CandlestickSymbols.wick",
-            "CandlestickSymbols.rising",
-            "CandlestickSymbols.falling",
-            "CandlestickSymbols.unchanged",
-            "AnnotationSymbols.span",
-            "AnnotationSymbols.arrowLine",
-            "AnnotationSymbols.arrowHeads",
-            "AnnotationSymbols.errorBar",
-            "ArrowHeadSymbols.left",
-            "ArrowHeadSymbols.right",
-            "ArrowHeadSymbols.up",
-            "ArrowHeadSymbols.down",
-            "ArrowHeadSymbols.upLeft",
-            "ArrowHeadSymbols.upRight",
-            "ArrowHeadSymbols.downLeft",
-            "ArrowHeadSymbols.downRight",
-            "ErrorBarSymbols.horizontal",
-            "ErrorBarSymbols.vertical",
-            "ErrorBarSymbols.leftCap",
-            "ErrorBarSymbols.rightCap",
-            "ErrorBarSymbols.topCap",
-            "ErrorBarSymbols.bottomCap",
-            "ErrorBarSymbols.center",
-            "ColorContext.series",
-            "ColorContext.mode",
-            "ColorContext.x",
-            "ColorContext.y",
-            "ColorContext.plotX",
-            "ColorContext.plotY",
-            "FormatterHelpers.axis",
-            "FormatterHelpers.xRange",
-            "FormatterHelpers.yRange",
-            "LineFormatterArgs.x",
-            "LineFormatterArgs.y",
-            "LineFormatterArgs.plotX",
-            "LineFormatterArgs.plotY",
-            "LineFormatterArgs.input",
-            "LineFormatterArgs.index",
-            "LineFormatterArgs.minY",
-            "LineFormatterArgs.minX",
-            "LineFormatterArgs.expansionX",
-            "LineFormatterArgs.expansionY",
-            "LineFormatterArgs.toPlotCoordinates",
-            "ValueLabelContext.seriesIndex",
-            "ValueLabelContext.seriesId",
-            "ValueLabelContext.seriesName",
-            "ValueLabelContext.datumIndex",
-            "ValueLabelContext.x",
-            "ValueLabelContext.y",
-            "ValueLabelContext.mode",
-            "ValueLabelContext.layout"
+            "SparklineSymbols.levels"
           ],
           "output": "▁ ▂ ▃ ▄ ▅ ▆ ▇ █\n\nansiBlack, ansiRed, ansiGreen, ansiYellow, ansiBlue, ansiMagenta, ansiCyan, ansiWhite, ansiBrightBlack, ansiBrightRed, ansiBrightGreen, ansiBrightYellow, ansiBrightBlue, ansiBrightMagenta, ansiBrightCyan, ansiBrightWhite\n\nERR_CHART_INVALID_TYPE\nERR_CHART_INVALID_VALUE\nERR_CHART_DUPLICATE_ID\nERR_CHART_OUT_OF_DOMAIN\nERR_CHART_LAYOUT"
         }
@@ -4169,9 +3437,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "[number, number]",
               "description": "Explicit Y-axis range as `[minimum, maximum]`.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "showTickLabel",
@@ -4179,9 +3445,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Reserves enough space for complete Y-axis tick labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideXAxis",
@@ -4189,9 +3453,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the X-axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideXAxisTicks",
@@ -4199,9 +3461,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides X-axis tick markers and labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideYAxis",
@@ -4209,9 +3469,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides the Y-axis line.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "hideYAxisTicks",
@@ -4219,9 +3477,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Hides Y-axis tick markers and labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "customXAxisTicks",
@@ -4229,9 +3485,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Explicit numeric X-axis tick values.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "customYAxisTicks",
@@ -4239,9 +3493,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Explicit numeric Y-axis tick values.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "title",
@@ -4279,9 +3531,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Threshold[]",
               "description": "Numeric reference lines.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "points",
@@ -4289,9 +3539,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphPoint[]",
               "description": "Point overlays.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "fillArea",
@@ -4299,9 +3547,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Fills the area between line series and the X-axis baseline.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "legend",
@@ -4309,9 +3555,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Legend",
               "description": "Legend placement and labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "axisCenter",
@@ -4319,9 +3563,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "MaybePoint",
               "description": "Explicit X-axis and Y-axis intersection.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "formatter",
@@ -4329,9 +3571,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Formatter",
               "description": "Shared numeric axis-label formatter.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "lineFormatter",
@@ -4339,9 +3579,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(args: LineFormatterArgs) => CustomSymbol | CustomSymbol[]",
               "description": "Custom renderer function for occupied series cells.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "symbols",
@@ -4349,9 +3587,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Symbols",
               "description": "Per-call symbol overrides.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "mode",
@@ -4359,9 +3595,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "GraphMode",
               "description": "Graph primitive. Defaults to `line`.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "debugMode",
@@ -4369,9 +3603,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "boolean",
               "description": "Logs out-of-bounds drawing attempts.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -4386,9 +3618,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "\"left\" | \"right\" | \"top\" | \"bottom\"",
               "description": "Legend position.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "series",
@@ -4396,9 +3626,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "Series label or labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "points",
@@ -4406,9 +3634,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "Point label or labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -4416,9 +3642,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string | string[]",
               "description": "Threshold label or labels.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -4433,9 +3657,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "X coordinate for a vertical threshold.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -4443,9 +3665,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Y coordinate for a horizontal threshold.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -4453,9 +3673,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI threshold color.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -4470,9 +3688,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "X coordinate.",
               "required": true,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -4480,9 +3696,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             },
             {
               "key": "color",
@@ -4490,9 +3704,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Color",
               "description": "ANSI point color.",
               "required": false,
-              "exampleIds": [
-                "plot-legacy-complete"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -4505,40 +3717,12 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "code": "plot([[0, 2], [1, 5], [2, 3], [3, 8]], {\n  width: 30,\n  height: 10,\n  title: 'Requests',\n  color: 'ansiCyan',\n  xLabel: 'minute',\n  yLabel: 'requests',\n});",
           "output": "\nRequests                         \n  ▲                               \n 8┤                            ┏━ \n  │                            ┃  \nr │                            ┃  \ne │                            ┃  \nq5┤         ┏━━━━━━━━┓         ┃  \nu │         ┃        ┃         ┃  \ne │         ┃        ┃         ┃  \ns3┤         ┃        ┗━━━━━━━━━┛  \nt │         ┃                     \ns2┤━━━━━━━━━┛                     \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n",
           "covers": [
-            "Settings.color",
             "Settings.width",
             "Settings.height",
-            "Settings.yRange",
-            "Settings.showTickLabel",
-            "Settings.hideXAxis",
-            "Settings.hideXAxisTicks",
-            "Settings.hideYAxis",
-            "Settings.hideYAxisTicks",
-            "Settings.customXAxisTicks",
-            "Settings.customYAxisTicks",
             "Settings.title",
+            "Settings.color",
             "Settings.xLabel",
-            "Settings.yLabel",
-            "Settings.thresholds",
-            "Settings.points",
-            "Settings.fillArea",
-            "Settings.legend",
-            "Settings.axisCenter",
-            "Settings.formatter",
-            "Settings.lineFormatter",
-            "Settings.symbols",
-            "Settings.mode",
-            "Settings.debugMode",
-            "Legend.position",
-            "Legend.series",
-            "Legend.points",
-            "Legend.thresholds",
-            "Threshold.x",
-            "Threshold.y",
-            "Threshold.color",
-            "GraphPoint.x",
-            "GraphPoint.y",
-            "GraphPoint.color"
+            "Settings.yLabel"
           ]
         }
       ],
@@ -4564,9 +3748,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof AXIS>",
               "description": "Axis-symbol overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "chart",
@@ -4574,9 +3756,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof CHART>",
               "description": "Line and area-symbol overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "empty",
@@ -4584,9 +3764,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Empty-cell symbol.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "background",
@@ -4594,9 +3772,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Background-cell symbol.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "border",
@@ -4604,9 +3780,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Border symbol.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "thresholds",
@@ -4614,9 +3788,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "Partial<typeof THRESHOLDS>",
               "description": "Threshold-symbol overrides.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "point",
@@ -4624,9 +3796,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "string",
               "description": "Point-overlay symbol.",
               "required": false,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -4641,9 +3811,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "\"x\" | \"y\"",
               "description": "Axis currently being formatted.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "xRange",
@@ -4651,9 +3819,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved numeric X range.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "yRange",
@@ -4661,9 +3827,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved numeric Y range.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             }
           ]
         },
@@ -4678,9 +3842,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Original X coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "y",
@@ -4688,9 +3850,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Original Y coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotX",
@@ -4698,9 +3858,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Resolved plot-column coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "plotY",
@@ -4708,9 +3866,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Resolved plot-row coordinate.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "input",
@@ -4718,9 +3874,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "SingleLine",
               "description": "Source data series.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "index",
@@ -4728,9 +3882,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Source datum index.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "minY",
@@ -4738,9 +3890,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Minimum resolved Y value.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "minX",
@@ -4748,9 +3898,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number",
               "description": "Minimum resolved X value.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "expansionX",
@@ -4758,9 +3906,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved X expansion table.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "expansionY",
@@ -4768,9 +3914,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "number[]",
               "description": "Resolved Y expansion table.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             },
             {
               "key": "toPlotCoordinates",
@@ -4778,9 +3922,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
               "typeSignature": "(x: number, y: number) => Point",
               "description": "Converts data coordinates to plot coordinates.",
               "required": true,
-              "exampleIds": [
-                "public-reference-legacy"
-              ]
+              "exampleIds": []
             }
           ]
         }
@@ -4829,29 +3971,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "reference",
           "code": "console.log(Object.keys(AXIS));\nconsole.log(Object.keys(CHART));\nconsole.log(LAYOUT);",
           "output": "n, ns, y, nse, x, we, e, intersectionXY, intersectionX, intersectionY\n\nwe, wns, ns, nse, wsn, sne, area\n\n{\"MIN_PLOT_HEIGHT\":3,\"DEFAULT_DECIMAL_PLACES\":3,\"K_FORMAT_THRESHOLD\":1000,\"DEFAULT_PADDING\":2,\"DEFAULT_Y_SHIFT_OFFSET\":1}",
-          "covers": [
-            "Symbols.axis",
-            "Symbols.chart",
-            "Symbols.empty",
-            "Symbols.background",
-            "Symbols.border",
-            "Symbols.thresholds",
-            "Symbols.point",
-            "FormatterHelpers.axis",
-            "FormatterHelpers.xRange",
-            "FormatterHelpers.yRange",
-            "LineFormatterArgs.x",
-            "LineFormatterArgs.y",
-            "LineFormatterArgs.plotX",
-            "LineFormatterArgs.plotY",
-            "LineFormatterArgs.input",
-            "LineFormatterArgs.index",
-            "LineFormatterArgs.minY",
-            "LineFormatterArgs.minX",
-            "LineFormatterArgs.expansionX",
-            "LineFormatterArgs.expansionY",
-            "LineFormatterArgs.toPlotCoordinates"
-          ]
+          "covers": []
         }
       ],
       "exports": [

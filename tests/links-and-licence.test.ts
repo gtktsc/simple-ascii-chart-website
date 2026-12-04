@@ -43,10 +43,8 @@ describe("links and licence", () => {
     }
   });
 
-  test("the footer licence and source point at this public repository", () => {
-    expect(EXTERNAL_LINKS.websiteLicense).toBe(
-      "https://github.com/gtktsc/simple-ascii-chart-website/blob/main/LICENSE",
-    );
+  test("the footer links the MIT text and the source points at this public repository", () => {
+    expect(EXTERNAL_LINKS.mitLicense).toBe("https://opensource.org/license/mit");
     expect(EXTERNAL_LINKS.websiteRepository).toBe(
       "https://github.com/gtktsc/simple-ascii-chart-website",
     );

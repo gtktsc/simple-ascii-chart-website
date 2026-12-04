@@ -4,7 +4,7 @@
   "packageManager": "yarn@1.22.22",
   "license": "MIT",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "next dev",
@@ -22,8 +22,8 @@
     "@pixxl-tools/components": "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz",
     "monaco-editor": "^0.58.0",
     "next": "16.4.6",
-    "react": "19.2.9",
-    "react-dom": "19.2.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "simple-ascii-chart": "6.0.0",
     "simple-ascii-chart-5-4-0": "npm:simple-ascii-chart@5.4.0"
   },
@@ -32,7 +32,8 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
-    "@types/react": "19.2.18",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
@@ -48,6 +49,7 @@
     "@pixxl-tools/canvas": "file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz",
     "@pixxl-tools/compare": "file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz",
     "@pixxl-tools/components": "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz",
-    "@pixxl-tools/docs-engine": "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz"
+    "@pixxl-tools/docs-engine": "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz",
+    "monaco-editor/dompurify": "^3.4.18"
   }
 }

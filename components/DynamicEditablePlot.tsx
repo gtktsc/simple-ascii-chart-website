@@ -12,6 +12,7 @@ import {
   Stack,
   Text,
   formatInlineCode,
+  useAnnouncement,
   useSitePreferences,
 } from "@pixxl-tools/components";
 import "./monacoSetup";
@@ -35,6 +36,8 @@ type EditablePlotProps = {
 };
 
 const copy = messages.editablePlot;
+/** Long enough for a run's state to settle, short enough to feel immediate. */
+const RUN_STATUS_DELAY_MS = 150;
 
 export default function EditablePlot({
   input,
@@ -49,8 +52,15 @@ export default function EditablePlot({
     mountInputEditor,
     mountOptionsEditor,
     runCode,
+    runCount,
     tabMovesFocus,
   } = useEditablePlot({ initiallyLimited, input, options, version });
+  // On a phone the output sits below both editors, off-screen: say next to
+  // Run what happened and where to look (politely, after every run).
+  const runStatus = useAnnouncement(
+    runCount === 0 ? null : error ? copy.runFailed : copy.runUpdated,
+    { delay: RUN_STATUS_DELAY_MS, trigger: runCount },
+  );
   const theme = editorTheme(useSitePreferences()?.resolvedTheme);
 
   return (
@@ -58,9 +68,14 @@ export default function EditablePlot({
       {/* Run sits above the editors, so phones reach it without scrolling
           past them; the keyboard hints are hidden on touch-only screens. */}
       <div className="playground-toolbar">
-        <Button leading={<PlayIcon size="sm" />} onClick={runCode} tone="primary">
-          {copy.runAction}
-        </Button>
+        <div className="playground-run">
+          <Button leading={<PlayIcon size="sm" />} onClick={runCode} tone="primary">
+            {copy.runAction}
+          </Button>
+          <Text aria-live="polite" className="playground-run-status" size="sm" tone="muted">
+            {runStatus}
+          </Text>
+        </div>
         <div className="playground-keyboard-hints">
           <Text size="sm" tone="muted">
             {copy.keyboardHint}

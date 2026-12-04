@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  ActionLink,
   BookOpenIcon,
   ChartLineIcon,
   CodeCard,
@@ -8,16 +7,20 @@ import {
   Container,
   FeatureGrid,
   GridIcon,
-  Hero,
+  InstallCommand,
   LayersIcon,
   PageSection,
   ProjectCard,
   SimpleGrid,
+  Stack,
   TerminalIcon,
+  Text,
 } from "@pixxl-tools/components";
+import { JsonLd } from "@pixxl-tools/components/server";
 import AboutDemoImage from "../components/AboutDemoImage";
-import JsonLd from "../components/JsonLd";
-import VersionedPlaygroundLink from "../components/VersionedPlaygroundLink";
+import HomeHero from "../components/HomeHero";
+import VersionedInstallCommand from "../components/VersionedInstallCommand";
+import { PACKAGE_MANAGERS } from "../lib/packageManagers";
 import {
   CLI_PACKAGE_NAME,
   CODE_SNIPPET_HEIGHTS,
@@ -25,16 +28,16 @@ import {
   PACKAGE_NAME,
   SITE_ROUTES,
 } from "../lib/siteConstants";
-import { buildPageMetadata } from "../lib/seoMetadata";
+import { siteMetadata } from "../lib/seoMetadata";
 import {
   createSoftwareSourceCodeStructuredData,
   createWebSiteStructuredData,
 } from "../lib/structuredData";
 import messages from "../messages/en.json";
 
-export const metadata: Metadata = buildPageMetadata({
+export const metadata: Metadata = siteMetadata.page({
   description: messages.home.description,
-  pathname: SITE_ROUTES.home,
+  path: SITE_ROUTES.home,
 });
 
 const { features, resources } = messages.home;
@@ -85,25 +88,26 @@ export default function Home() {
   return (
     <Container className="site-home">
       <JsonLd data={structuredData} />
-      <Hero
-        // Not `primaryAction`: the playground link follows the visitor's
-        // saved library version (client state) and must load a new document
-        // for the playground's CSP, which a HeroAction object cannot express.
-        actions={
-          <>
-            <VersionedPlaygroundLink tone="primary" variant="solid">
-              {messages.home.primaryAction}
-            </VersionedPlaygroundLink>
-            <ActionLink href={SITE_ROUTES.usage} variant="outline">
-              {messages.home.secondaryAction}
-            </ActionLink>
-          </>
-        }
-        eyebrow={messages.home.eyebrow}
-        lead={messages.home.lead}
-        media={<AboutDemoImage alt={messages.home.heroAlt} />}
-        title={messages.home.title}
-      />
+      <HomeHero media={<AboutDemoImage alt={messages.home.heroAlt} />} />
+
+      <PageSection
+        id="install"
+        padding="sm"
+        title={messages.home.install.title}
+        variant="section"
+      >
+        <Stack gap="md">
+          <Text>{messages.home.install.library}</Text>
+          <VersionedInstallCommand label={messages.usage.install.label} />
+          <Text>{messages.home.install.cli}</Text>
+          <InstallCommand
+            global
+            label={messages.usage.install.label}
+            managers={PACKAGE_MANAGERS}
+            packages={CLI_PACKAGE_NAME}
+          />
+        </Stack>
+      </PageSection>
 
       <PageSection
         padding="sm"

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { createTitleTemplate } from "@pixxl-tools/components/server";
 import { getThemeColorMeta } from "@pixxl-tools/components/tokens";
 // Documentation site = core + site (header, footer, hero, content pages) +
 // docs (DocumentationLayout, AnchorNav, CodeCard, InstallCommand, API cards,
@@ -11,14 +10,10 @@ import "@pixxl-tools/components/css/site.css";
 import "@pixxl-tools/components/css/docs.css";
 import "@pixxl-tools/components/css/document.css";
 import "./site.css";
+import SiteFooter from "../components/SiteFooter";
 import SiteShell from "../components/SiteShell";
-import { buildPageMetadata } from "../lib/seoMetadata";
-import {
-  PACKAGE_NAME,
-  SITE_ACCENT,
-  SITE_ROUTES,
-  SITE_URL,
-} from "../lib/siteConstants";
+import { siteMetadata } from "../lib/seoMetadata";
+import { SITE_ACCENT } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 
 // Self-hosted by next/font with a metric-matched fallback; pixxl's sans
@@ -30,11 +25,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  ...buildPageMetadata({
-    description: messages.metadata.description,
-    pathname: SITE_ROUTES.home,
-  }),
-  applicationName: messages.metadata.applicationName,
+  // metadataBase, the title template ("Page – {package}", the landing page
+  // "{package} – tagline"), description and the shared social image; every
+  // page adds its own title, canonical URL and cards with siteMetadata.page().
+  ...siteMetadata.root(),
   authors: [
     {
       name: messages.metadata.authorName,
@@ -54,23 +48,18 @@ export const metadata: Metadata = {
     // the .ico (16/32/48) for browsers without SVG favicons.
     icon: [
       {
-        sizes: "32x32",
+        sizes: "16x16 32x32 48x48",
         url: "/favicon.ico",
       },
       {
+        sizes: "any",
         type: "image/svg+xml",
         url: "/icon.svg",
       },
     ],
   },
   manifest: "/manifest.webmanifest",
-  metadataBase: new URL(SITE_URL),
   publisher: messages.metadata.authorName,
-  // House format: "Page – simple-ascii-chart"; the landing page is
-  // "simple-ascii-chart – tagline".
-  title: createTitleTemplate(PACKAGE_NAME, {
-    tagline: messages.metadata.tagline,
-  }),
 };
 
 export const viewport: Viewport = {
@@ -85,8 +74,8 @@ export const viewport: Viewport = {
 
 /**
  * `suppressHydrationWarning`: the ThemeScript rendered by SiteShell sets the
- * stored theme on <html> before React hydrates. The footer year is read here,
- * on the server, and handed to the client shell.
+ * stored theme on <html> before React hydrates. The footer (with the year) is
+ * rendered here, on the server, and handed to the client shell.
  */
 export default function RootLayout({
   children,
@@ -101,7 +90,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <SiteShell year={new Date().getFullYear()}>{children}</SiteShell>
+        <SiteShell footer={<SiteFooter year={new Date().getFullYear()} />}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

@@ -57,8 +57,12 @@
   align-items: start;
 }
 
-/* Theme-matched demo recording (see components/AboutDemoImage.tsx). */
+/* Theme-matched demo recording (see components/AboutDemoImage.tsx): a <picture> per theme. */
 .site-demo-image {
+  display: block;
+}
+
+.site-demo-image img {
   block-size: auto;
   border-radius: var(--pixxl-radius-2xl);
   display: block;
@@ -118,6 +122,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--pixxl-space-3) var(--pixxl-space-5);
+}
+
+/* Run and its status ("Chart updated below."), which wraps under it on phones. */
+.playground-run {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pixxl-space-2) var(--pixxl-space-3);
+  min-width: 0;
 }
 
 .playground-keyboard-hints {

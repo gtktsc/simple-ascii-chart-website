@@ -4,7 +4,7 @@ import "@pixxl-tools/components/css/core.css";
 import "@pixxl-tools/components/css/site.css";
 import "@pixxl-tools/components/css/document.css";
 import "./site.css";
-import { Container, ErrorPage } from "@pixxl-tools/components";
+import { GlobalErrorPage } from "@pixxl-tools/components/server";
 import { SITE_ACCENT } from "../lib/siteConstants";
 
 type GlobalErrorProps = {
@@ -14,18 +14,23 @@ type GlobalErrorProps = {
 
 /**
  * Last-resort boundary for errors in the root layout itself (SiteShell and its
- * header), which `app/error.tsx` cannot catch. It replaces the whole document,
- * so it renders its own <html> with the site accent and the library's English
- * texts.
+ * header), which `app/error.tsx` cannot catch. The library's GlobalErrorPage
+ * renders the whole document: the site accent, the visitor's stored theme
+ * (same ThemeScript settings as SitePreferencesProvider in SiteShell) and the
+ * library's English texts.
  */
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
   return (
-    <html data-accent={SITE_ACCENT} lang="en">
-      <body>
-        <Container className="site-status-page">
-          <ErrorPage error={error} reset={reset} />
-        </Container>
-      </body>
-    </html>
+    <GlobalErrorPage
+      error={error}
+      reset={reset}
+      // SiteShell's provider stores no accent or density (`…StorageKey={false}`).
+      themeScript={{
+        accent: SITE_ACCENT,
+        accentStorageKey: false,
+        attribute: "data-resolved-theme",
+        densityStorageKey: false,
+      }}
+    />
   );
 }

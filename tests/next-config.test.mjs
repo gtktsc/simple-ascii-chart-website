@@ -39,12 +39,12 @@ const PLAYGROUND_CSP = productionCsp({
   workerSrc: "worker-src 'self' blob:",
 });
 
-async function getHeaderMap(source = "/:path*") {
+async function getHeaderMap(source = "/(.*)") {
   const rules = await nextConfig.headers();
 
   assert.deepEqual(
     rules.map((rule) => rule.source),
-    ["/:path*", "/playground/:path*"],
+    ["/(.*)", "/playground/:path*"],
   );
   const rule = rules.find((candidate) => candidate.source === source);
 

@@ -19,6 +19,7 @@ const technicalLiteralAllowlist = new Set([
   "return options;",
   "(prefers-color-scheme: dark)",
   "(prefers-color-scheme: light)",
+  "(prefers-reduced-motion: reduce)",
   "light dark",
 ]);
 const technicalLiteralPatterns = [
@@ -34,6 +35,8 @@ const technicalLiteralPatterns = [
   /^[a-z0-9-]+$/i,
   /^\[[a-z ]+\]$/i,
   /^\([a-z-]+:\s*\d+px\)$/i,
+  // Icon `sizes`: "32x32", "16x16 32x32 48x48".
+  /^\d+x\d+(?: \d+x\d+)*$/,
 ];
 
 function readSourceFiles(root) {
