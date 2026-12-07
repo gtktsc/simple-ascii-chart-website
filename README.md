@@ -12,7 +12,7 @@ and tested with Vitest and Testing Library.
 
 ## Local development
 
-Requires Node.js 22.18 or later and Yarn 1.
+Requires Node.js 26 or later and Yarn 1.
 
 ```bash
 yarn install
