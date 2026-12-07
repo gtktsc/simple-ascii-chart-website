@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../lib/siteConstants";
-import { toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
+import { siteMetadata } from "../lib/seoMetadata";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: "/api",
       userAgent: "*",
     },
-    sitemap: toCanonicalAbsoluteUrl("/sitemap.xml"),
+    sitemap: siteMetadata.url("/sitemap.xml"),
   };
 }

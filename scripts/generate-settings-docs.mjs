@@ -4,7 +4,7 @@ import { generateApiDocs } from "../lib/apiDocsConfig.mjs";
 import {
   renderApiDocsModule,
   syncGeneratedFile,
-} from "../lib/apiDocsEngine.mjs";
+} from "@pixxl-tools/docs-engine";
 import { DOCUMENTATION_VERSIONS } from "../lib/documentationVersions.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

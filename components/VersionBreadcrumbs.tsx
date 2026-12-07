@@ -33,5 +33,5 @@ export default function VersionBreadcrumbs({
     ...(currentLabel ? [{ label: currentLabel }] : []),
   ];
 
-  return <Breadcrumbs aria-label={messages.breadcrumbs.label} items={items} />;
+  return <Breadcrumbs items={items} />;
 }

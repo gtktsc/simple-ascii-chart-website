@@ -28,9 +28,12 @@ export function playgroundVersionRoute(version: string) {
 
 export const EXTERNAL_LINKS = {
   libraryPackage: "https://www.npmjs.com/package/simple-ascii-chart",
-  libraryRepository: "https://github.com/gtktsc/ascii-chart",
+  libraryRepository: "https://github.com/gtktsc/simple-ascii-chart",
   cliPackage: "https://www.npmjs.com/package/simple-ascii-chart-cli",
   cliRepository: "https://github.com/gtktsc/simple-ascii-chart-cli",
+  websiteRepository: "https://github.com/gtktsc/simple-ascii-chart-website",
+  // Same footer licence target on every gtktsc.com site: the MIT text.
+  mitLicense: "https://opensource.org/license/mit",
   projectArticle: `${GTK_TSC_SITE_URL}/en/blog/ascii-chart-design`,
   support: "https://buymeacoffee.com/gtktsc",
   author: GTK_TSC_SITE_URL,
@@ -38,12 +41,15 @@ export const EXTERNAL_LINKS = {
 
 export const PACKAGE_NAME = "simple-ascii-chart";
 export const CLI_PACKAGE_NAME = "simple-ascii-chart-cli";
-export const PIXEL_SITE_LOCALE = "en-US";
-// Matches the original site theme store so saved preferences keep working;
-// pixxl uses the same key for the `theme` cookie.
-export const THEME_STORAGE_KEY = "theme";
-// Mirrors the pixxl `md` navbar breakpoint.
-export const MOBILE_NAV_QUERY = "(max-width: 720px)";
+export const SITE_LOCALE = "en-US";
+/** `data-accent` preset of this site; the other gtktsc.com sites use their own. */
+export const SITE_ACCENT = "green";
+/**
+ * Theme cookie shared by every gtktsc.com site: the library sets it on
+ * `.gtktsc.com` for gtktsc.com and its subdomains and keeps it host-only on
+ * localhost and preview hosts (`resolveCookieDomain`).
+ */
+export const SITE_COOKIE_DOMAIN = { shared: ".gtktsc.com" } as const;
 export const SITE_URL = "https://simple-ascii-chart.gtktsc.com";
 export const SITE_TWITTER_HANDLE = "@gtktsc";
 
@@ -53,13 +59,12 @@ export const SITE_SOCIAL_IMAGE = {
   width: 1200,
 } as const;
 
+/** Collapsed heights of long code cards; they expand with "Show more". */
 export const CODE_SNIPPET_HEIGHTS = {
   homeDemo: "22rem",
   examplesSource: "20rem",
   examplesOutput: "28rem",
   documentationSource: "22rem",
-  documentationPreview: "28rem",
-  playgroundOutput: "32rem",
 } as const;
 
 export const DEFAULT_PLAYGROUND_INPUT: Coordinates = [

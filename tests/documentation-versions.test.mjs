@@ -120,6 +120,10 @@ test("version routes are canonical and preserve API surfaces", () => {
   );
   assert.equal(
     routeForLibraryVersion("/documentation/6.0.0/render-chart", "5.4.0"),
+    "/documentation/5.4.0?unavailable=render-chart",
+  );
+  assert.equal(
+    routeForLibraryVersion("/documentation/6.0.0", "5.4.0"),
     "/documentation/5.4.0",
   );
   assert.equal(

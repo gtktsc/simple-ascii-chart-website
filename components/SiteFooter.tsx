@@ -1,27 +1,36 @@
-import { FooterBar, Link as PixxlLink } from "@pixxl-tools/components";
+import { FooterBar, type FooterBarSource } from "@pixxl-tools/components/server";
 import { EXTERNAL_LINKS } from "../lib/siteConstants";
-import { formatMessage } from "../lib/messages.mjs";
 import messages from "../messages/en.json";
 
-type SiteFooterProps = {
-  year: number;
-};
+/** The library and this website live in separate repositories. */
+const FOOTER_SOURCES: FooterBarSource[] = [
+  {
+    external: true,
+    href: EXTERNAL_LINKS.libraryRepository,
+    label: messages.footer.librarySource,
+  },
+  {
+    external: true,
+    href: EXTERNAL_LINKS.websiteRepository,
+    label: messages.footer.websiteSource,
+  },
+];
 
-export default function SiteFooter({ year }: SiteFooterProps) {
+/**
+ * The site footer (author, copyright, licence, source and support links),
+ * rendered on the server. `year`: the copyright year, read by the root layout.
+ */
+export default function SiteFooter({ year }: { year: number }) {
   return (
     <FooterBar
-      contact={{ href: EXTERNAL_LINKS.support, label: messages.footer.support }}
-      meta={formatMessage(messages.footer.copyright, { year: String(year) })}
-      separator={messages.footer.separator}
-      text={
-        <>
-          {messages.footer.credit}{" "}
-          <PixxlLink href={EXTERNAL_LINKS.author}>
-            {messages.footer.creditAuthor}
-          </PixxlLink>
-          .
-        </>
-      }
+      author={{ href: EXTERNAL_LINKS.author, name: messages.footer.author }}
+      copyright={{ owner: messages.footer.author, year }}
+      license={{
+        href: EXTERNAL_LINKS.mitLicense,
+        name: messages.footer.license,
+      }}
+      source={FOOTER_SOURCES}
+      support={{ href: EXTERNAL_LINKS.support }}
     />
   );
 }

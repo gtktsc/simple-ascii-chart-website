@@ -24,6 +24,25 @@ type UseEditablePlotOptions = {
   version?: string;
 };
 
+export type EditablePlotOutput = {
+  /** The last chart that rendered; kept (and shown dimmed) after an error. */
+  chart: string;
+  /** Why the latest run did not plot, or null when it did. */
+  error: string | null;
+  /** The latest chart was trimmed to the playground limits. */
+  limited: boolean;
+};
+
+/**
+ * Ctrl+M switches what Tab does inside the editors, on every platform.
+ * Ctrl+Shift+M is Monaco's own macOS binding for the same toggle; both are
+ * bound here so the editors and the visible hint never disagree.
+ */
+export const TAB_FOCUS_SHORTCUTS = [
+  monaco.KeyMod.WinCtrl | monaco.KeyCode.KeyM,
+  monaco.KeyMod.WinCtrl | monaco.KeyMod.Shift | monaco.KeyCode.KeyM,
+] as const;
+
 // Editor code runs in this tab, so it gets the same size limits as the API;
 // oversized charts are trimmed instead of freezing the page.
 function renderLimitedChart(
@@ -35,8 +54,32 @@ function renderLimitedChart(
 
   return {
     limited: payload.clamped,
-    result: renderEditableChart(payload.input, payload.settings, plotRuntime),
+    rendered: renderEditableChart(payload.input, payload.settings, plotRuntime),
   };
+}
+
+/** Applies a run: a chart replaces the output, an error keeps the last chart. */
+function nextOutput(
+  previous: EditablePlotOutput,
+  { limited, rendered }: ReturnType<typeof renderLimitedChart>,
+): EditablePlotOutput {
+  if (rendered.error !== undefined) {
+    return { ...previous, error: rendered.error };
+  }
+
+  return { chart: rendered.chart ?? "", error: null, limited };
+}
+
+function initialOutput(
+  input: unknown,
+  options: unknown,
+  plotRuntime: PlotRuntime,
+  initiallyLimited: boolean,
+): EditablePlotOutput {
+  const run = renderLimitedChart(input, options, plotRuntime);
+  const output = nextOutput({ chart: "", error: null, limited: false }, run);
+
+  return { ...output, limited: initiallyLimited || output.limited };
 }
 
 function identifyEditorInput(editor: EditorHandle, name: string) {
@@ -48,6 +91,40 @@ function identifyEditorInput(editor: EditorHandle, name: string) {
 
   textarea.id = name;
   textarea.name = name;
+}
+
+/**
+ * On touch devices Monaco adds an unlabelled `textarea.iPadShowKeyboard` overlay whose only job
+ * is to forward a tap or focus to the editor's own input (already named by
+ * identifyEditorInput). Keep it tappable, but out of the tab order and the accessibility tree,
+ * so assistive tech meets one named input per editor. Monaco may add it after mount (and
+ * re-adds it when the read-only option changes), hence the observer.
+ */
+export function hideShowKeyboardWidget(
+  editor: Pick<EditorHandle, "getDomNode"> & Partial<Pick<EditorHandle, "onDidDispose">>,
+) {
+  const root = editor.getDomNode();
+
+  if (!root) {
+    return;
+  }
+
+  const hide = () => {
+    root.querySelectorAll<HTMLTextAreaElement>("textarea.iPadShowKeyboard").forEach((widget) => {
+      widget.setAttribute("aria-hidden", "true");
+      widget.tabIndex = -1;
+    });
+  };
+
+  hide();
+
+  if (typeof MutationObserver === "undefined") {
+    return;
+  }
+
+  const observer = new MutationObserver(hide);
+  observer.observe(root, { childList: true, subtree: true });
+  editor.onDidDispose?.(() => observer.disconnect());
 }
 
 export function useEditablePlot({
@@ -62,22 +139,31 @@ export function useEditablePlot({
   const initialOptionsRef = useRef(options);
   const initiallyLimitedRef = useRef(initiallyLimited);
   const plotRuntime = getEditablePlotRuntime(version);
+  // WCAG 2.1.2: Tab leaves the editors by default; Ctrl+M makes it indent.
+  // Applied with `updateOptions`, never through the `options` prop, so a
+  // re-render cannot reset the reader's choice.
+  const [tabMovesFocus, setTabMovesFocus] = useState(true);
+  const tabMovesFocusRef = useRef(tabMovesFocus);
 
-  const [output, setOutput] = useState(() => {
-    const initial = renderLimitedChart(input, options, plotRuntime);
+  const [output, setOutput] = useState(() =>
+    initialOutput(input, options, plotRuntime, initiallyLimited),
+  );
+  // Counts the reader's runs (button or Cmd/Ctrl+S), so the status next to Run
+  // speaks after every run, even when the result text repeats.
+  const [runCount, setRunCount] = useState(0);
 
-    return { ...initial, limited: initiallyLimited || initial.limited };
-  });
-
-  const setResult = useCallback((result: string) => {
-    setOutput({ limited: false, result });
+  const showError = useCallback((error: string) => {
+    setOutput((previous) => ({ ...previous, error }));
   }, []);
 
   const plot = useCallback((nextInput: unknown, nextOptions: unknown) => {
-    setOutput(renderLimitedChart(nextInput, nextOptions, plotRuntime));
+    const run = renderLimitedChart(nextInput, nextOptions, plotRuntime);
+    setOutput((previous) => nextOutput(previous, run));
   }, [plotRuntime]);
 
   const runCode = useCallback(() => {
+    setRunCount((count) => count + 1);
+
     try {
       const inputCode = inputEditorRef.current?.getValue() ?? "";
       const optionsCode = optionsEditorRef.current?.getValue() ?? "";
@@ -88,16 +174,20 @@ export function useEditablePlot({
       if (isEditablePlotPayload(userInput, userOptions)) {
         plot(userInput, userOptions);
       } else {
-        setResult(getEditablePlotValidationError());
+        showError(getEditablePlotValidationError());
       }
     } catch (error) {
       const errorMessage = getEditablePlotExecutionError(error);
 
       if (errorMessage) {
-        setResult(errorMessage);
+        showError(errorMessage);
       }
     }
-  }, [plot, setResult]);
+  }, [plot, showError]);
+
+  const toggleTabFocus = useCallback(() => {
+    setTabMovesFocus((current) => !current);
+  }, []);
 
   const formatEditor = useCallback(async (editor: EditorHandle | null) => {
     if (!editor) {
@@ -108,32 +198,38 @@ export function useEditablePlot({
     await action?.run();
   }, []);
 
-  const handleSaveShortcut = useCallback(
+  const addEditorCommands = useCallback(
     (editor: EditorHandle) => {
+      editor.updateOptions({ tabFocusMode: tabMovesFocusRef.current });
       editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, async () => {
         await formatEditor(editor);
         runCode();
       });
+      TAB_FOCUS_SHORTCUTS.forEach((shortcut) => {
+        editor.addCommand(shortcut, toggleTabFocus);
+      });
     },
-    [formatEditor, runCode],
+    [formatEditor, runCode, toggleTabFocus],
   );
 
   const mountInputEditor = useCallback(
     (editor: EditorHandle) => {
       inputEditorRef.current = editor;
       identifyEditorInput(editor, "playground-input-code");
-      handleSaveShortcut(editor);
+      hideShowKeyboardWidget(editor);
+      addEditorCommands(editor);
     },
-    [handleSaveShortcut],
+    [addEditorCommands],
   );
 
   const mountOptionsEditor = useCallback(
     (editor: EditorHandle) => {
       optionsEditorRef.current = editor;
       identifyEditorInput(editor, "playground-options-code");
-      handleSaveShortcut(editor);
+      hideShowKeyboardWidget(editor);
+      addEditorCommands(editor);
     },
-    [handleSaveShortcut],
+    [addEditorCommands],
   );
 
   useEffect(() => {
@@ -142,23 +238,30 @@ export function useEditablePlot({
   }, [formatEditor]);
 
   useEffect(() => {
-    const initial = renderLimitedChart(
-      initialInputRef.current,
-      initialOptionsRef.current,
-      plotRuntime,
-    );
+    tabMovesFocusRef.current = tabMovesFocus;
+    inputEditorRef.current?.updateOptions({ tabFocusMode: tabMovesFocus });
+    optionsEditorRef.current?.updateOptions({ tabFocusMode: tabMovesFocus });
+  }, [tabMovesFocus]);
 
-    setOutput({
-      ...initial,
-      limited: initiallyLimitedRef.current || initial.limited,
-    });
+  useEffect(() => {
+    setOutput(
+      initialOutput(
+        initialInputRef.current,
+        initialOptionsRef.current,
+        plotRuntime,
+        initiallyLimitedRef.current,
+      ),
+    );
   }, [plotRuntime]);
 
   return {
+    chart: output.chart,
+    error: output.error,
     limited: output.limited,
     mountInputEditor,
     mountOptionsEditor,
-    result: output.result,
     runCode,
+    runCount,
+    tabMovesFocus,
   };
 }

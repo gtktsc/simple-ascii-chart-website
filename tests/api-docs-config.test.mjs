@@ -16,7 +16,7 @@ import {
   parsePublicValueDefinitions,
   readPackageTypeDefinitions,
   validateApiDocs,
-} from "../lib/apiDocsEngine.mjs";
+} from "@pixxl-tools/docs-engine";
 import {
   DOCUMENTATION_VERSIONS,
   LATEST_DOCUMENTATION_VERSION,
@@ -98,7 +98,7 @@ test("5.4.0 snapshot preserves its smaller historical API", () => {
   assert.match(docs[0].examples[0].output, /Requests/);
 });
 
-test("every configurable property has declaration copy and an executable surface example", () => {
+test("every configurable property has declaration copy; examples link only the options they set", () => {
   const docs = generateApiDocs({ dtsContent });
 
   docs.forEach((surface) => {
@@ -113,7 +113,11 @@ test("every configurable property has declaration copy and an executable surface
           `${group.name}.${option.key}`,
         );
         assert.ok(option.description.length > 0, `${group.name}.${option.key}`);
-        assert.ok(option.exampleIds.length > 0, `${group.name}.${option.key}`);
+        // An example is linked only when its code really sets the option.
+        option.exampleIds.forEach((id) => {
+          const example = surface.examples.find((candidate) => candidate.id === id);
+          assert.match(example.code, new RegExp(`\\b${option.key}\\b`), `${group.name}.${option.key} in ${id}`);
+        });
       });
     });
     surface.examples.forEach((example) => {
@@ -140,6 +144,40 @@ test("coverage validation rejects unknown and missing option paths", () => {
     () => validateApiDocs(withMissing, API_DOC_SURFACES),
     /Settings.width/,
   );
+});
+
+test("options no example sets get no example link", () => {
+  for (const { id: version } of DOCUMENTATION_VERSIONS) {
+    const surfaces = generateApiDocs({ version });
+    const options = surfaces.flatMap(({ optionGroups }) =>
+      optionGroups.flatMap(({ name, options: groupOptions }) =>
+        groupOptions.map((option) => [`${name}.${option.key}`, option.exampleIds]),
+      ),
+    );
+    const linked = Object.fromEntries(options);
+
+    // Covered by the example's own settings...
+    assert.ok(linked["Settings.width"].length > 0, version);
+    assert.ok(linked["Settings.title"].length > 0, version);
+    // ...and nothing for options it does not use.
+    assert.deepEqual(linked["Settings.yRange"], [], version);
+    assert.deepEqual(linked["Settings.thresholds"], [], version);
+    assert.ok(options.some(([, ids]) => ids.length === 0), version);
+  }
+});
+
+test("every coverage path names an option its example's code sets", () => {
+  for (const { id: version } of DOCUMENTATION_VERSIONS) {
+    const { coverage, examples } = getApiDocsConfig(version);
+    for (const [id, paths] of Object.entries(coverage)) {
+      const example = examples.find((candidate) => candidate.id === id);
+      assert.ok(example, `${version} ${id}`);
+      for (const coveredPath of paths) {
+        const key = coveredPath.split(".")[1];
+        assert.match(example.code, new RegExp(`\\b${key}\\b`), `${version} ${id} ${coveredPath}`);
+      }
+    }
+  }
 });
 
 test("AST parsing exposes required, optional, nested, and union properties", () => {

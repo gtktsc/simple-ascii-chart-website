@@ -1,4 +1,6 @@
 import React from "react";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   act,
   cleanup,
@@ -7,10 +9,20 @@ import {
   renderHook,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
+import {
+  SitePreferencesProvider,
+  apiExampleAnchor,
+  apiGroupAnchor,
+} from "@pixxl-tools/components";
+import { en } from "@pixxl-tools/components/locales/en";
+import { getThemeColorMeta, getThemeColors } from "@pixxl-tools/components/tokens";
 import Home from "../app/page";
-import RootLayout from "../app/layout";
+import RootLayout, { viewport } from "../app/layout";
+import NotFound, { metadata as notFoundMetadata } from "../app/not-found";
+import ErrorBoundary from "../app/error";
 import Usage from "../app/usage/page";
 import Examples from "../app/examples/page";
 import VersionedExamples, {
@@ -44,54 +56,41 @@ import robots from "../app/robots";
 import manifest from "../app/manifest";
 import { GET, POST } from "../app/api/route";
 import AboutDemoImage from "../components/AboutDemoImage";
-import ApiDocumentationPage from "../components/ApiDocumentationPage";
-import CodeCard from "../components/CodeCard";
-import CodeSnippet from "../components/CodeSnippet";
-import DocumentationAnchorNav from "../components/DocumentationAnchorNav";
+import HomeHero from "../components/HomeHero";
+import VersionedInstallCommand, { packageSpecForVersion } from "../components/VersionedInstallCommand";
 import DynamicEditablePlot from "../components/DynamicEditablePlot";
 import EditablePlot from "../components/EditablePlot";
-import JsonLd from "../components/JsonLd";
-import NavControls from "../components/NavControls";
 import SiteFooter from "../components/SiteFooter";
-import SiteNavbar from "../components/SiteNavbar";
-import { SiteProviders, useSitePreferences } from "../components/SiteProviders";
-import {
-  applyLibraryVersion,
-  getLibraryVersionSnapshot,
-  getServerLibraryVersionSnapshot,
-  isLibraryVersion,
-  LIBRARY_VERSION_STORAGE_KEY,
-  readPreferredLibraryVersion,
-  subscribeToLibraryVersion,
-} from "../components/libraryVersionStore";
-import { useEditablePlot } from "../components/useEditablePlot";
+import SiteShell from "../components/SiteShell";
+import { libraryVersionStore } from "../components/usePersistentLibraryVersion";
+import { editorTheme } from "../components/editablePlotConstants";
+import { hideShowKeyboardWidget, useEditablePlot } from "../components/useEditablePlot";
 import { configureMonaco, createMonacoWorker } from "../components/monacoSetup";
 import { loader } from "@monaco-editor/react";
-import { buildPageMetadata, toCanonicalAbsoluteUrl } from "../lib/seoMetadata";
+import { NOT_FOUND_METADATA, siteMetadata } from "../lib/seoMetadata";
 import {
   DEFAULT_PLAYGROUND_INPUT,
   DEFAULT_PLAYGROUND_OPTIONS,
   EXTERNAL_LINKS,
-  MOBILE_NAV_QUERY,
   PACKAGE_NAME,
+  SITE_ACCENT,
   SITE_ROUTES,
   SITE_URL,
-  THEME_STORAGE_KEY,
 } from "../lib/siteConstants";
+const THEME_KEY = "pixxl-theme";
 import messages from "../messages/en.json";
 import { API_DOCS_BY_VERSION } from "../app/generated/api-docs";
 
 function renderWithProviders(ui: React.ReactNode) {
-  return render(<SiteProviders>{ui}</SiteProviders>);
+  return render(
+    <SitePreferencesProvider accent={SITE_ACCENT}>
+      {ui}
+    </SitePreferencesProvider>,
+  );
 }
 
-function installMatchMedia(matches: boolean) {
-  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-    addEventListener: vi.fn(),
-    matches,
-    media: query,
-    removeEventListener: vi.fn(),
-  }));
+function linkHref(name: string | RegExp) {
+  return screen.getByRole("link", { name }).getAttribute("href");
 }
 
 describe("pages and routes", () => {
@@ -142,24 +141,45 @@ describe("pages and routes", () => {
     },
   );
 
-  test("renders primary pages with shared providers", async () => {
+
+  test("renders primary pages", async () => {
     renderWithProviders(<Home />);
-    expect(screen.getAllByText(PACKAGE_NAME).length).toBeGreaterThan(0);
-    expect(screen.getByText(messages.home.primaryAction)).toBeTruthy();
     expect(
-      screen.getByText(messages.home.primaryAction).closest("a")?.getAttribute("href")
-    ).toBe("/playground/6.0.0");
+      screen.getByRole("heading", { level: 1, name: messages.home.title }),
+    ).toBeTruthy();
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.0.0");
+    expect(linkHref(messages.home.secondaryAction)).toBe(SITE_ROUTES.usage);
+    expect(linkHref(new RegExp(messages.home.projectArticle.link))).toBe(
+      EXTERNAL_LINKS.projectArticle,
+    );
+    expect(screen.getAllByAltText(messages.home.heroAlt)).toHaveLength(2);
+    // The sibling sites open with the same "Install" block right after the hero.
+    expect(document.querySelector("h2")?.textContent).toBe(messages.home.install.title);
     expect(
-      screen
-        .getByText(messages.home.projectArticle.link)
-        .closest("a")
-        ?.getAttribute("href")
-    ).toBe(EXTERNAL_LINKS.projectArticle);
+      [...(document.getElementById("install")?.querySelectorAll("pre") ?? [])].map(
+        (pre) => pre.textContent,
+      ),
+    ).toEqual(["npm install simple-ascii-chart", "npm install --global simple-ascii-chart-cli"]);
+    expect(
+      screen.getByRole("heading", { name: messages.home.features.charts.title }),
+    ).toBeTruthy();
     cleanup();
 
     renderWithProviders(<Usage />);
-    expect(screen.getAllByText(messages.usage.title).length).toBeGreaterThan(0);
-    expect(screen.getByText(messages.usage.library.title)).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 1, name: messages.usage.title }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.usage.install.title }),
+    ).toBeTruthy();
+    expect(
+      screen.getAllByRole("tab").map((tab) => tab.textContent),
+    ).toEqual(["npm", "yarn", "pnpm", "npm", "yarn", "pnpm"]);
+    // Project install: pixxl's InstallCommand (npm first, like the CLI tabs).
+    expect(screen.getByText("npm install simple-ascii-chart")).toBeTruthy();
+    expect(
+      screen.getByText("npm install --global simple-ascii-chart-cli"),
+    ).toBeTruthy();
     expect(screen.getByText(messages.usage.api.limitsTitle)).toBeTruthy();
     expect(
       screen.getByText(/up to 300 columns wide and 150 rows tall/)
@@ -172,9 +192,23 @@ describe("pages and routes", () => {
       await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) })
     );
     expect(screen.getByText("Examples for 6.0.0")).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
     expect(
-      screen.getByRole("navigation", { name: messages.breadcrumbs.label }),
-    ).toBeTruthy();
+      within(
+        screen.getByRole("navigation", {
+          name: messages.documentation.surfaceIndex,
+        }),
+      )
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual([
+      "#plot-examples",
+      "#renderchart-examples",
+      "#candlestick-examples",
+      "#heatmap-examples",
+      "#sparkline-examples",
+      "#histogram-examples",
+    ]);
     expect(
       screen.getAllByText(messages.examples.openInPlayground).length
     ).toBeGreaterThan(0);
@@ -187,13 +221,11 @@ describe("pages and routes", () => {
       })
     );
     expect(screen.getByText("Documentation for 6.0.0")).toBeTruthy();
-    expect(
-      screen.getByRole("navigation", { name: messages.breadcrumbs.label }),
-    ).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
     expect(screen.getByText(messages.documentation.intro)).toBeTruthy();
-    expect(
-      screen.getByText(messages.documentation.surfaces.plot.title)
-    ).toBeTruthy();
+    expect(linkHref(messages.documentation.surfaces.plot.title)).toBe(
+      "/documentation/6.0.0/plot",
+    );
     cleanup();
 
     renderWithProviders(
@@ -202,13 +234,55 @@ describe("pages and routes", () => {
       })
     );
     await waitFor(() => {
-      expect(screen.getByText("Playground — 6.0.0")).toBeTruthy();
+      expect(screen.getByText("Playground for 6.0.0")).toBeTruthy();
     });
   });
 
-  test("renders layout shell and static metadata routes", async () => {
+  test("renders layout shell, status pages, and static metadata routes", async () => {
     const layout = RootLayout({ children: <div>content</div> });
     expect(layout.type).toBe("html");
+    expect(layout.props["data-accent"]).toBe("green");
+    expect(layout.props.children.props.children.props.footer.props.year).toBe(new Date().getFullYear());
+    // Each scheme's page background for the site preset (library tokens).
+    expect(viewport.themeColor).toEqual(getThemeColorMeta("green"));
+    expect(viewport.themeColor).toEqual([
+      { color: getThemeColors("light", "green").background, media: "(prefers-color-scheme: light)" },
+      { color: getThemeColors("dark", "green").background, media: "(prefers-color-scheme: dark)" },
+    ]);
+
+    render(<NotFound />);
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeTruthy();
+    expect(linkHref("Back to home")).toBe("/");
+    // One site-specific secondary action (house 404 recipe).
+    expect(linkHref(messages.notFound.secondaryAction)).toBe(
+      SITE_ROUTES.documentation,
+    );
+    expect(notFoundMetadata).toMatchObject({
+      robots: { index: false },
+      title: { absolute: `${en.notFoundPage.title} – ${PACKAGE_NAME}` },
+    });
+    // Its own social cards, nothing inherited from the home page.
+    expect(notFoundMetadata.alternates?.canonical).toBeUndefined();
+    expect(notFoundMetadata.openGraph).toMatchObject({
+      title: `${en.notFoundPage.title} – ${PACKAGE_NAME}`,
+    });
+    expect(notFoundMetadata.openGraph).not.toHaveProperty("url");
+    expect(notFoundMetadata.twitter).toMatchObject({
+      title: `${en.notFoundPage.title} – ${PACKAGE_NAME}`,
+    });
+    cleanup();
+
+    const reset = vi.fn();
+    render(
+      <ErrorBoundary
+        error={Object.assign(new Error("boom"), { digest: "abc123" })}
+        reset={reset}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/abc123/)).toBeTruthy();
+    cleanup();
 
     expect(sitemap().map((entry) => entry.url)).toContain(`${SITE_URL}/usage`);
     expect(sitemap().map((entry) => entry.url)).toContain(
@@ -221,13 +295,14 @@ describe("pages and routes", () => {
     expect(manifest()).toMatchObject({
       display: "standalone",
       name: messages.metadata.applicationName,
+      start_url: "/",
     });
-    expect(toCanonicalAbsoluteUrl("usage")).toBe(`${SITE_URL}/usage`);
+    expect(siteMetadata.url("usage")).toBe(`${SITE_URL}/usage`);
     expect(
-      buildPageMetadata({
+      siteMetadata.page({
         description: "No index",
         index: false,
-        pathname: "private",
+        path: "private",
         title: "Private",
       }).robots
     ).toMatchObject({ follow: true, index: false });
@@ -277,63 +352,63 @@ describe("pages and routes", () => {
         params: Promise.resolve({ version: "6.0.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/documentation/6.0.0" },
-      title: "Documentation for 6.0.0",
+      alternates: { canonical: `${SITE_URL}/documentation/6.0.0` },
+      title: { absolute: `Documentation for 6.0.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generateDocumentationVersionMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "reference", version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/documentation/5.4.0/reference" },
-      title: "Shared reference — 5.4.0",
+      alternates: { canonical: `${SITE_URL}/documentation/5.4.0/reference` },
+      title: { absolute: `Shared reference (5.4.0) – ${PACKAGE_NAME}` },
     });
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
       }),
-    ).resolves.toMatchObject({ title: "plot — 6.0.0" });
+    ).resolves.toMatchObject({ title: { absolute: `plot (6.0.0) – ${PACKAGE_NAME}` } });
     await expect(
       generateDocumentationSurfaceMetadata({
         params: Promise.resolve({ surface: "missing", version: "6.0.0" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/examples/5.4.0" },
-      title: "Examples for 5.4.0",
+      alternates: { canonical: `${SITE_URL}/examples/5.4.0` },
+      title: { absolute: `Examples for 5.4.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "6.0.0" }),
       }),
-    ).resolves.toMatchObject({ title: "Examples for 6.0.0" });
+    ).resolves.toMatchObject({ title: { absolute: `Examples for 6.0.0 – ${PACKAGE_NAME}` } });
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
       generatePlaygroundMetadata({
         params: Promise.resolve({ version: "5.4.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: "/playground/5.4.0" },
-      title: "Playground — 5.4.0",
+      alternates: { canonical: `${SITE_URL}/playground/5.4.0` },
+      title: { absolute: `Playground for 5.4.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generatePlaygroundMetadata({
         params: Promise.resolve({ version: "invalid" }),
       }),
-    ).resolves.toEqual({});
+    ).resolves.toEqual(NOT_FOUND_METADATA);
 
     expect(() => Documentation()).toThrow(
       "NEXT_REDIRECT:/documentation/6.0.0",
@@ -391,7 +466,7 @@ describe("pages and routes", () => {
         params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
       }),
     );
-    expect(screen.getByText("plot — 6.0.0")).toBeTruthy();
+    expect(screen.getByText("plot (6.0.0)")).toBeTruthy();
     cleanup();
 
     renderWithProviders(
@@ -399,65 +474,90 @@ describe("pages and routes", () => {
         params: Promise.resolve({ surface: "reference", version: "5.4.0" }),
       }),
     );
-    expect(screen.getByText("Shared reference — 5.4.0")).toBeTruthy();
+    expect(screen.getByText("Shared reference (5.4.0)")).toBeTruthy();
     cleanup();
   });
 
-  test("renders complete generated API documentation surfaces", () => {
+
+  test("renders complete generated API documentation surfaces", async () => {
     const plot = API_DOCS_BY_VERSION["6.0.0"].find(
       (surface) => surface.id === "plot",
     );
-    const reference = API_DOCS_BY_VERSION["6.0.0"].find(
-      (surface) => surface.id === "reference",
-    );
     expect(plot).toBeTruthy();
-    expect(reference).toBeTruthy();
-    const requiredPlot = structuredClone(plot!);
-    requiredPlot.optionGroups[0].description = "`Settings`";
-    requiredPlot.optionGroups[0].options[0].description = "`Color`";
-    requiredPlot.optionGroups[0].options[0].required = true;
-    requiredPlot.optionGroups[0].options[0].exampleIds = [
-      "plot-complete",
-      "renderer-ascii",
-    ];
+    const [firstGroup] = plot!.optionGroups;
+    const [firstOption] = firstGroup.options;
+    const linkedExample = plot!.optionGroups
+      .flatMap((group) => group.options)
+      .flatMap((option) => option.exampleIds)[0];
 
-    render(
-      <ApiDocumentationPage
-        copy={messages.documentation.surfaces.plot}
-        currentVersion="6.0.0"
-        surface={requiredPlot}
-      />,
+    // The library's ApiSurfaceReference with the site's catalog wording.
+    renderWithProviders(
+      await DocumentationSurface({
+        params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
+      }),
     );
-    expect(screen.getByText("plot — 6.0.0")).toBeTruthy();
-    expect(screen.getAllByText("Settings").length).toBeGreaterThan(0);
+    const sections = within(
+      screen.getByRole("navigation", {
+        name: messages.documentation.surfaceIndex,
+      }),
+    ).getAllByRole("link");
+    expect(sections.map((link) => link.getAttribute("href")).slice(0, 3)).toEqual([
+      "#signature",
+      "#examples",
+      `#${apiGroupAnchor(firstGroup.name)}`,
+    ]);
+    expect(firstGroup.name).toBe("Settings");
+    expect(document.getElementById("settings")).toBeTruthy();
+    expect(document.getElementById(`settings-${firstOption.anchor}`)).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.signature }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.examples }),
+    ).toBeTruthy();
+    for (const example of plot!.examples) {
+      const section = document.getElementById(apiExampleAnchor(example.id));
+      expect(section).toBeTruthy();
+      expect(within(section!).getByRole("heading").textContent).toBe(
+        messages.documentation.exampleTitles[
+          example.id as keyof typeof messages.documentation.exampleTitles
+        ],
+      );
+      expect(within(section!).getByText(messages.documentation.source)).toBeTruthy();
+      expect(within(section!).getByText(messages.documentation.output)).toBeTruthy();
+    }
     expect(screen.getAllByText("width").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Optional").length).toBeGreaterThan(0);
+    expect(linkedExample).toBeTruthy();
     expect(
-      screen.getAllByText(messages.documentation.optional).length,
-    ).toBeGreaterThan(0);
+      screen
+        .getAllByRole("link", {
+          name: messages.documentation.exampleTitles[
+            linkedExample as keyof typeof messages.documentation.exampleTitles
+          ],
+        })[0]
+        .getAttribute("href"),
+    ).toBe(`#${apiExampleAnchor(linkedExample)}`);
     expect(
-      screen.getAllByText(messages.documentation.required).length,
+      screen.getAllByText(new RegExp(`^${messages.documentation.relatedExamples}`)).length,
     ).toBeGreaterThan(0);
-    expect(screen.getByText(messages.documentation.exampleTitles["renderer-ascii"])).toBeTruthy();
     cleanup();
 
-    render(
-      <ApiDocumentationPage
-        copy={messages.documentation.surfaces.reference}
-        currentVersion="6.0.0"
-        surface={reference!}
-      />,
+    renderWithProviders(
+      await DocumentationSurface({
+        params: Promise.resolve({ surface: "reference", version: "6.0.0" }),
+      }),
     );
-    expect(screen.getByText(messages.documentation.publicExports)).toBeTruthy();
-    expect(screen.getByText("ChartErrorCode")).toBeTruthy();
-    expect(screen.getByText(messages.documentation.publicTypes)).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.publicExports }),
+    ).toBeTruthy();
+    expect(screen.getAllByText("ChartErrorCode").length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { name: messages.documentation.publicTypes }),
+    ).toBeTruthy();
   });
 
   test("renders non-shareable example section without playground action", () => {
-    const example = EXAMPLE_DEFINITIONS.find(
-      (item) => item.id === "customFormatter"
-    );
-    expect(example).toBeTruthy();
-
     renderWithProviders(
       <ExampleSection
         inputSource="[[0, 1]]"
@@ -469,6 +569,8 @@ describe("pages and routes", () => {
     );
 
     expect(screen.getByText(messages.examples.notShareable)).toBeTruthy();
+    expect(screen.queryByText(messages.examples.openInPlayground)).toBeNull();
+    expect(screen.getByText("terminal output")).toBeTruthy();
   });
 
   test("historical examples link shareable data to their matching playground", async () => {
@@ -492,330 +594,255 @@ describe("pages and routes", () => {
   });
 });
 
-describe("presentational components", () => {
-  test("JsonLd escapes unsafe script payloads", () => {
-    const { container } = render(<JsonLd data={{ name: "<script>" }} />);
-    const script = container.querySelector("script");
-
-    expect(script?.type).toBe("application/ld+json");
-    expect(script?.innerHTML).toContain("\\u003cscript>");
-    expect(script?.innerHTML).not.toContain("<script>");
-  });
-
-  test("CodeSnippet renders copy action and code text", () => {
-    render(<CodeSnippet language="javascript">console.log(1);</CodeSnippet>);
-
-    expect(screen.getByText(messages.common.copy)).toBeTruthy();
-    expect(
-      screen.getByText("console.log(1);").getAttribute("data-language")
-    ).toBe("javascript");
-  });
-
-  test("CodeSnippet falls back to empty string for null children", () => {
-    const { container } = render(<CodeSnippet>{null}</CodeSnippet>);
-
-    expect(container.querySelector("code")?.textContent).toBe("");
-  });
-
-  test("CodeCard toggles collapsed state", () => {
+describe("examples page", () => {
+  test("every copy button on the examples page has its own name", async () => {
     render(
-      <CodeCard expandable title="Example">
-        const value = 1;
-      </CodeCard>
+      await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) }),
+    );
+    const names = screen
+      .getAllByRole("button", { name: /^Copy / })
+      .map((button) => button.getAttribute("aria-label") ?? button.textContent);
+
+    expect(names.length).toBeGreaterThan(1);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
+
+describe("site shell and components", () => {
+  test("SiteShell renders the header, skip link, main landmark, and footer", async () => {
+    window.history.pushState({}, "", "/documentation/5.4.0/plot");
+
+    render(
+      <SiteShell footer={<SiteFooter year={2026} />}>
+        <p>Page body</p>
+      </SiteShell>,
     );
 
-    const card = screen.getByText("Example").closest("section");
-    expect(card?.getAttribute("data-collapsed")).toBe("true");
-
-    fireEvent.click(screen.getByLabelText(messages.common.expand));
-    expect(card?.hasAttribute("data-collapsed")).toBe(false);
-
-    fireEvent.click(screen.getByLabelText(messages.common.collapse));
-    expect(card?.getAttribute("data-collapsed")).toBe("true");
-  });
-
-  test("SiteFooter renders year and support link", () => {
-    render(<SiteFooter year={2030} />);
-
-    expect(screen.getByText(messages.footer.support)).toBeTruthy();
-    expect(screen.getByText(/2030/)).toBeTruthy();
+    // The library's main landmark (APP_MAIN_ID, focusable by the skip link).
+    expect(screen.getByRole("main").id).toBe("main");
+    expect(screen.getByRole("main").getAttribute("tabindex")).toBe("-1");
+    expect(linkHref("Skip to content")).toBe("#main");
+    // SiteHeader `logo`: the app icon, decorative, inside the brand link.
+    const brand = screen.getByRole("link", { name: PACKAGE_NAME });
+    expect(brand.getAttribute("href")).toBe(SITE_ROUTES.home);
+    expect(brand.querySelector('[aria-hidden="true"] img')?.getAttribute("src")).toContain(
+      "icon.svg",
+    );
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    await waitFor(() => {
+      expect(
+        within(nav)
+          .getByRole("link", { name: messages.nav.documentation })
+          .getAttribute("aria-current"),
+      ).toBe("page");
+    });
     expect(
-      screen
-        .getByRole("link", { name: messages.footer.creditAuthor })
-        .getAttribute("href")
+      within(nav).getByRole("link", { name: messages.nav.examples }).getAttribute("href"),
+    ).toBe("/examples/5.4.0");
+    expect(
+      within(nav).getByRole("link", { name: messages.nav.about }).getAttribute("aria-current"),
+    ).toBeNull();
+    expect(
+      (screen.getByLabelText(messages.documentation.versionLabel) as HTMLSelectElement).value,
+    ).toBe("5.4.0");
+
+    const footer = screen.getByRole("contentinfo");
+    // The family footer: the author linked to gtktsc.com, the MIT licence, public sources.
+    expect(
+      within(footer).getByRole("link", { name: messages.footer.author }).getAttribute("href"),
     ).toBe("https://gtktsc.com");
     expect(
-      screen
-        .getByRole("link", { name: messages.footer.support })
-        .getAttribute("href")
+      within(footer)
+        .getByRole("link", { name: messages.footer.license })
+        .getAttribute("href"),
+    ).toBe(EXTERNAL_LINKS.mitLicense);
+    expect(
+      within(footer)
+        .getByRole("link", { name: /Support this project/ })
+        .getAttribute("href"),
     ).toBe(EXTERNAL_LINKS.support);
-  });
-});
+    // The year comes from the server (RootLayout), not the client clock.
+    expect(within(footer).getByText(/© 2026 Bartosz Gryta\./)).toBeTruthy();
+    // FooterBar `source`: both public repositories, then support; no extra link row.
+    expect(
+      within(footer)
+        .getAllByRole("link")
+        .map((link) => link.textContent?.replace(/\(opens in a new tab\)/, "").trim())
+        .filter((label) => label !== messages.footer.author && label !== messages.footer.license),
+    ).toEqual([
+      messages.footer.librarySource,
+      messages.footer.websiteSource,
+      expect.stringMatching(/Support this project/),
+    ]);
+    // The one house theme control, rendered by SiteHeader.
+    expect(
+      screen.getByRole("radiogroup", { name: "Theme" }).querySelectorAll('[role="radio"]'),
+    ).toHaveLength(3);
 
-describe("theme and preferences", () => {
-  test("library version store validates, persists, and notifies", () => {
-    const listener = vi.fn();
-    const unsubscribe = subscribeToLibraryVersion(listener);
-
-    expect(isLibraryVersion("6.0.0")).toBe(true);
-    expect(isLibraryVersion("7.0.0")).toBe(false);
-    expect(getServerLibraryVersionSnapshot()).toBe("6.0.0");
-
-    applyLibraryVersion("5.4.0", true);
-    expect(getLibraryVersionSnapshot()).toBe("5.4.0");
-    expect(localStorage.getItem(LIBRARY_VERSION_STORAGE_KEY)).toBe("5.4.0");
-    expect(readPreferredLibraryVersion()).toBe("5.4.0");
-    expect(listener).toHaveBeenCalledTimes(1);
-
-    applyLibraryVersion("7.0.0", true);
-    expect(getLibraryVersionSnapshot()).toBe("5.4.0");
-    expect(listener).toHaveBeenCalledTimes(1);
-
-    unsubscribe();
-    applyLibraryVersion("6.0.0");
+    libraryVersionStore.reset();
   });
 
-  test("SiteProviders restores theme from storage, cookie, and system preference", async () => {
-    function ThemeProbe() {
-      return <span data-testid="theme">{useSitePreferences().theme}</span>;
-    }
-    const renderTheme = async (expected: string) => {
-      renderWithProviders(<ThemeProbe />);
-      await waitFor(() => {
-        expect(screen.getByTestId("theme").textContent).toBe(expected);
-      });
-      cleanup();
-    };
+  test("SiteShell's theme script moves a theme stored under the old key once", () => {
+    render(
+      <SiteShell footer={<SiteFooter year={2026} />}>
+        <p>Page</p>
+      </SiteShell>,
+    );
+    const script = document.getElementById("pixxl-theme-script")?.textContent ?? "";
 
-    installMatchMedia(false);
-    await renderTheme("light");
+    localStorage.setItem("theme", "dark");
+    window.eval(script);
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    expect(localStorage.getItem("theme")).toBeNull();
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
 
-    document.cookie = `${THEME_STORAGE_KEY}=dark; path=/`;
-    await renderTheme("dark");
-
-    localStorage.setItem(THEME_STORAGE_KEY, "light");
-    await renderTheme("light");
-
-    localStorage.removeItem(THEME_STORAGE_KEY);
-    document.cookie = `${THEME_STORAGE_KEY}=sepia; path=/`;
-    installMatchMedia(true);
-    await renderTheme("dark");
+    // A newer choice wins over the old key.
+    localStorage.setItem("theme", "light");
+    window.eval(script);
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    expect(localStorage.getItem("theme")).toBeNull();
   });
 
-  test("useSitePreferences requires provider and NavControls toggles theme", () => {
-    function Consumer() {
-      useSitePreferences();
-      return null;
-    }
-
-    expect(() => render(<Consumer />)).toThrow(
-      messages.sitePreferences.errors.missingProvider
+  test("SiteShell theme switcher persists light, dark, and system", () => {
+    render(
+      <SiteShell footer={<SiteFooter year={2026} />}>
+        <p>Page body</p>
+      </SiteShell>,
     );
 
-    installMatchMedia(false);
-    renderWithProviders(<NavControls />);
-    fireEvent.click(screen.getByLabelText(messages.theme.switchToDark));
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
-    expect(document.cookie).toContain(`${THEME_STORAGE_KEY}=dark`);
-    expect(screen.getByLabelText(messages.theme.switchToLight)).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(localStorage.getItem(THEME_KEY)).toBe("dark");
+    expect(document.cookie).toContain(`${THEME_KEY}=dark`);
+
+    fireEvent.click(screen.getByRole("radio", { name: "System" }));
+    expect(localStorage.getItem(THEME_KEY)).toBe("system");
   });
 
-  test("AboutDemoImage follows active theme", async () => {
-    localStorage.setItem(THEME_STORAGE_KEY, "dark");
-
-    renderWithProviders(<AboutDemoImage alt="demo" />);
-
-    await waitFor(() => {
-      expect(screen.getByAltText("demo").getAttribute("src")).toBe(
-        "/about-demo-dark.gif"
-      );
-    });
-  });
-});
-
-describe("navigation and browser hooks", () => {
-  test("SiteNavbar follows the mobile navigation media query", async () => {
-    let listener: (() => void) | undefined;
-    const media = {
-      addEventListener: vi.fn((_event: string, callback: () => void) => {
-        listener = callback;
-      }),
-      matches: false,
-      media: MOBILE_NAV_QUERY,
-      removeEventListener: vi.fn(),
-    };
-    window.matchMedia = vi.fn().mockReturnValue(media);
-
-    const { unmount } = renderWithProviders(<SiteNavbar />);
-
-    expect(window.matchMedia).toHaveBeenCalledWith(MOBILE_NAV_QUERY);
-    expect(screen.getByText(messages.nav.usage)).toBeTruthy();
-    expect(screen.queryByLabelText(messages.nav.openMenuLabel)).toBeNull();
-
-    act(() => {
-      media.matches = true;
-      listener?.();
-    });
-    expect(screen.getByLabelText(messages.nav.openMenuLabel)).toBeTruthy();
-    expect(screen.queryByText(messages.nav.usage)).toBeNull();
-
-    unmount();
-    expect(media.removeEventListener).toHaveBeenCalledWith("change", listener);
-  });
-
-  test("SiteNavbar marks active desktop link", async () => {
-    installMatchMedia(false);
-    window.history.pushState({}, "", SITE_ROUTES.documentation);
-    localStorage.setItem(LIBRARY_VERSION_STORAGE_KEY, "5.4.0");
-    applyLibraryVersion("5.4.0");
-
-    renderWithProviders(<SiteNavbar />);
-
-    await waitFor(() => {
-      expect(
-        screen
-          .getByText(messages.nav.documentation)
-          .closest("a")
-          ?.getAttribute("aria-current")
-      ).toBe("page");
-    });
-    expect(screen.getByText(PACKAGE_NAME)).toBeTruthy();
-    expect(
-      screen
-        .getByText(messages.nav.documentation)
-        .closest("a")
-        ?.getAttribute("href")
-    ).toBe("/documentation/5.4.0");
-    expect(
-      screen.getByText(messages.nav.examples).closest("a")?.getAttribute("href")
-    ).toBe("/examples/5.4.0");
-
-    applyLibraryVersion("6.0.0");
-    localStorage.removeItem(LIBRARY_VERSION_STORAGE_KEY);
-  });
-
-  test("SiteNavbar opens and closes mobile menu", async () => {
-    installMatchMedia(true);
-    window.history.pushState({}, "", SITE_ROUTES.examples);
-
-    renderWithProviders(<SiteNavbar />);
-
-    const menuButton = await screen.findByLabelText(messages.nav.openMenuLabel);
-    fireEvent.click(menuButton);
-    expect(
-      screen
-        .getByLabelText(messages.nav.closeMenuLabel)
-        .getAttribute("aria-expanded")
-    ).toBe("true");
-
-    fireEvent.click(screen.getByText(messages.nav.usage));
-    await waitFor(() => {
-      expect(
-        screen
-          .getByLabelText(messages.nav.openMenuLabel)
-          .getAttribute("aria-expanded")
-      ).toBe("false");
-    });
-  });
-
-  test("SiteNavbar marks home link active at root path", async () => {
-    installMatchMedia(false);
+  test("home link is active only on the home page", () => {
     window.history.pushState({}, "", SITE_ROUTES.home);
 
-    renderWithProviders(<SiteNavbar />);
-
-    await waitFor(() => {
-      expect(
-        screen
-          .getByText(messages.nav.about)
-          .closest("a")
-          ?.getAttribute("aria-current")
-      ).toBe("page");
-    });
-  });
-
-  test("DocumentationAnchorNav responds to hash, click, and selected item scroll", async () => {
-    const items = [
-      { href: "#alpha", id: "alpha", label: "Alpha" },
-      { href: "#beta", id: "beta", label: "Beta" },
-    ];
-
-    document.body.innerHTML =
-      '<section id="alpha"></section><section id="beta"></section>';
-    window.history.pushState({}, "", "#beta");
-    vi.spyOn(window, "getComputedStyle").mockReturnValue({
-      overflowY: "auto",
-    } as CSSStyleDeclaration);
-
-    const { container } = render(
-      <div className="documentation-index">
-        <div className="pixxl-card">
-          <DocumentationAnchorNav items={items} />
-        </div>
-      </div>
-    );
-    const card = container.querySelector(".pixxl-card") as HTMLElement;
-    Object.defineProperties(card, {
-      clientHeight: { value: 100 },
-      scrollHeight: { value: 220 },
-    });
-    card.getBoundingClientRect = () => ({ bottom: 100, top: 0 } as DOMRect);
-
-    await waitFor(() => {
-      expect(screen.getByText("Beta").getAttribute("data-state")).toBe(
-        "selected"
-      );
-    });
-
-    const alpha = screen.getByText("Alpha");
-    alpha.getBoundingClientRect = () => ({ bottom: 140, top: 120 } as DOMRect);
-    fireEvent.click(alpha);
-    expect(screen.getByText("Alpha").getAttribute("data-state")).toBe(
-      "selected"
-    );
-
-    await waitFor(() => {
-      expect(card.scrollTop).toBeGreaterThan(0);
-    });
-  });
-
-  test("DocumentationAnchorNav handles invalid hashes and empty values", async () => {
-    window.history.pushState({}, "", "#%E0%A4%A");
-
     render(
-      <DocumentationAnchorNav
-        items={[
-          { href: "#%E0%A4%A", id: "encoded", label: "Encoded" },
-          { href: "/plain", id: "plain", label: "Plain" },
-        ]}
-      />
+      <SiteShell footer={<SiteFooter year={2026} />}>
+        <p>Home</p>
+      </SiteShell>,
     );
 
-    await waitFor(() => {
-      expect(screen.getByText("Encoded").getAttribute("data-state")).toBe(
-        "selected"
-      );
-    });
-    fireEvent.scroll(window);
-    fireEvent.scroll(window);
-    cleanup();
-
-    render(<DocumentationAnchorNav items={[]} />);
-    expect(screen.queryByText("Encoded")).toBeNull();
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(
+      within(nav).getByRole("link", { name: messages.nav.about }).getAttribute("aria-current"),
+    ).toBe("page");
+    expect(
+      within(nav).getByRole("link", { name: messages.nav.usage }).getAttribute("aria-current"),
+    ).toBeNull();
   });
 
-  test("DocumentationAnchorNav skips selected item scrolling without card", async () => {
-    render(
-      <DocumentationAnchorNav
-        items={[{ href: "#alpha", id: "alpha", label: "Alpha" }]}
-      />
+  test("AboutDemoImage renders both theme variants for CSS to pick, lazily", () => {
+    render(<AboutDemoImage alt="demo" />);
+
+    expect(
+      screen.getAllByAltText("demo").map((image) => [
+        image.closest("picture")?.getAttribute("data-theme-variant"),
+        image.getAttribute("src"),
+        image.getAttribute("loading"),
+      ]),
+    ).toEqual([
+      ["light", "/about-demo-light.webp", "lazy"],
+      ["dark", "/about-demo-dark.webp", "lazy"],
+    ]);
+  });
+
+  test("AboutDemoImage shows a still frame to visitors who prefer reduced motion", () => {
+    const { container } = render(<AboutDemoImage alt="demo" />);
+
+    expect(
+      [...container.querySelectorAll("picture source")].map((source) => [
+        source.getAttribute("media"),
+        source.getAttribute("srcset"),
+      ]),
+    ).toEqual([
+      ["(prefers-reduced-motion: reduce)", "/about-demo-light-still.webp"],
+      ["(prefers-reduced-motion: reduce)", "/about-demo-dark-still.webp"],
+    ]);
+  });
+
+  test("AboutDemoImage recordings are 2x animated WebP that stop within five seconds", () => {
+    for (const variant of ["light", "dark"]) {
+      const file = readFileSync(join(process.cwd(), "public", `about-demo-${variant}.webp`));
+      // RIFF/WEBP with a VP8X header: animation flag set, canvas 1280x720 (24-bit, minus one).
+      expect(file.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(file.toString("ascii", 8, 16)).toBe("WEBPVP8X");
+      expect(file[20] & 0x02).toBe(0x02);
+      expect(file.readUIntLE(24, 3) + 1).toBe(1280);
+      expect(file.readUIntLE(27, 3) + 1).toBe(720);
+      // ANIM chunk right after VP8X: background colour (4 bytes), then the loop count.
+      expect(file.toString("ascii", 30, 34)).toBe("ANIM");
+      const loops = file.readUInt16LE(42);
+      expect(loops).toBeGreaterThan(0);
+      let playMs = 0;
+      for (let offset = 44; offset + 8 <= file.length; ) {
+        const size = file.readUInt32LE(offset + 4);
+        // ANMF payload: x, y, width-1, height-1 (3 bytes each), then the frame duration.
+        if (file.toString("ascii", offset, offset + 4) === "ANMF") playMs += file.readUIntLE(offset + 20, 3);
+        offset += 8 + size + (size % 2);
+      }
+      expect(playMs * loops).toBeLessThanOrEqual(5000);
+      expect(existsSync(join(process.cwd(), "public", `about-demo-${variant}.gif`))).toBe(false);
+    }
+  });
+
+  test("AboutDemoImage stills are single-frame WebP at the recording's size", () => {
+    for (const variant of ["light", "dark"]) {
+      const file = readFileSync(join(process.cwd(), "public", `about-demo-${variant}-still.webp`));
+      expect(file.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(file.toString("ascii", 8, 12)).toBe("WEBP");
+      // Lossless still: VP8L header, 14-bit width-1 and height-1 after the 0x2f signature.
+      expect(file.toString("ascii", 12, 16)).toBe("VP8L");
+      const bits = file.readUInt32LE(21);
+      expect((bits & 0x3fff) + 1).toBe(1280);
+      expect(((bits >> 14) & 0x3fff) + 1).toBe(720);
+    }
+  });
+
+  test("the home hero opens the playground of the chosen version", () => {
+    act(() => {
+      libraryVersionStore.set("5.4.0");
+    });
+    renderWithProviders(<HomeHero media={null} />);
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/5.4.0");
+    expect(linkHref(messages.home.secondaryAction)).toBe(SITE_ROUTES.usage);
+    act(() => {
+      libraryVersionStore.set("6.0.0");
+    });
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.0.0");
+    libraryVersionStore.reset();
+  });
+
+  test("the library install command follows the version chosen in the picker", () => {
+    expect(packageSpecForVersion("6.0.0")).toBe("simple-ascii-chart");
+    expect(packageSpecForVersion("5.4.0")).toBe("simple-ascii-chart@5.4.0");
+
+    act(() => {
+      libraryVersionStore.set("5.4.0");
+    });
+    const { container } = render(<VersionedInstallCommand label="Package manager" />);
+    expect(container.querySelector("pre")?.textContent).toBe(
+      "npm install simple-ascii-chart@5.4.0",
     );
 
-    await waitFor(() => {
-      expect(screen.getByText("Alpha").getAttribute("data-state")).toBe(
-        "selected"
-      );
+    act(() => {
+      libraryVersionStore.set("6.0.0");
     });
+    expect(container.querySelector("pre")?.textContent).toBe("npm install simple-ascii-chart");
+    libraryVersionStore.reset();
+  });
+
+  test("the stored library version must be a documented version", () => {
+    libraryVersionStore.set("5.4.0");
+    expect(libraryVersionStore.getSnapshot()).toBe("5.4.0");
+    localStorage.setItem(libraryVersionStore.key, "7.0.0");
+    expect(libraryVersionStore.getSnapshot()).toBe("6.0.0");
+    expect(libraryVersionStore.getServerSnapshot()).toBe("6.0.0");
+    libraryVersionStore.reset();
   });
 });
 
@@ -888,12 +915,14 @@ describe("playground components and hooks", () => {
       getAction: () => ({ run: vi.fn(async () => undefined) }),
       getDomNode: () => inputEditorDomNode,
       getValue: vi.fn(() => "const input = [[1, 2], [2, 4]]"),
+      updateOptions: vi.fn(),
     };
     const optionsEditor = {
       addCommand: vi.fn(),
       getAction: () => ({ run: vi.fn(async () => undefined) }),
       getDomNode: () => optionsEditorDomNode,
       getValue: vi.fn(() => "const options = { width: 16, height: 6 }"),
+      updateOptions: vi.fn(),
     };
 
     act(() => {
@@ -905,28 +934,72 @@ describe("playground components and hooks", () => {
     expect(inputEditorTextarea.name).toBe("playground-input-code");
     expect(optionsEditorTextarea.id).toBe("playground-options-code");
     expect(optionsEditorTextarea.name).toBe("playground-options-code");
-    expect(result.current.result).toMatch(/[┤▲▶]/);
+    expect(result.current.chart).toMatch(/[┤▲▶]/);
+    expect(result.current.error).toBeNull();
+    const lastChart = result.current.chart;
 
+    // Errors never replace the chart text: the last chart stays.
     inputEditor.getValue.mockReturnValue("const input = 1");
     act(() => {
       result.current.runCode();
     });
-    expect(result.current.result).toBe(messages.editablePlot.validationError);
+    expect(result.current.error).toBe(messages.editablePlot.validationError);
+    expect(result.current.chart).toBe(lastChart);
 
     inputEditor.getValue.mockReturnValue("const input = [");
     act(() => {
       result.current.runCode();
     });
-    expect(result.current.result).toMatch(/^Error:/);
+    expect(result.current.error).toMatch(/^Error:/);
+    expect(result.current.chart).toBe(lastChart);
 
     inputEditor.getValue.mockReturnValue("const input = [[2, 2]]");
     optionsEditor.getValue.mockReturnValue(
       "const options = { width: 12, height: 4 }"
     );
+    const saveShortcut = inputEditor.addCommand.mock.calls.find(
+      ([shortcut]) => shortcut === (2048 | 83),
+    )?.[1];
+    shortcutHandler = saveShortcut;
     await act(async () => {
       await shortcutHandler?.();
     });
-    expect(result.current.result).toMatch(/[┤▲▶]/);
+    expect(result.current.chart).toMatch(/[┤▲▶]/);
+    expect(result.current.chart).not.toBe(lastChart);
+    expect(result.current.error).toBeNull();
+  });
+
+  test("hideShowKeyboardWidget keeps Monaco's touch keyboard proxy out of the tab order and the accessibility tree", async () => {
+    const root = document.createElement("div");
+    const editorInput = document.createElement("textarea");
+    root.append(editorInput);
+    let disposeListener: (() => void) | undefined;
+
+    hideShowKeyboardWidget({
+      getDomNode: () => root,
+      onDidDispose: ((listener: () => void) => {
+        disposeListener = listener;
+        return { dispose: () => undefined };
+      }) as never,
+    });
+
+    // Monaco adds the proxy textarea after mount, inside the overlay widgets.
+    const overlay = document.createElement("div");
+    overlay.className = "overlayWidgets";
+    const proxy = document.createElement("textarea");
+    proxy.className = "iPadShowKeyboard";
+    overlay.append(proxy);
+    root.append(overlay);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(proxy.getAttribute("aria-hidden")).toBe("true");
+    expect(proxy.tabIndex).toBe(-1);
+    expect(editorInput.hasAttribute("aria-hidden")).toBe(false);
+    expect(disposeListener).toBeTypeOf("function");
+    disposeListener?.();
+
+    // Without a DOM node there is nothing to do.
+    expect(() => hideShowKeyboardWidget({ getDomNode: () => null })).not.toThrow();
   });
 
   test("useEditablePlot clamps oversized runs and clears the notice afterwards", () => {
@@ -941,12 +1014,14 @@ describe("playground components and hooks", () => {
       getAction: () => ({ run: vi.fn(async () => undefined) }),
       getDomNode: () => null,
       getValue: vi.fn(() => "const input = [[0, 0], [1, 100000000]]"),
+      updateOptions: vi.fn(),
     };
     const optionsEditor = {
       addCommand: vi.fn(),
       getAction: () => ({ run: vi.fn(async () => undefined) }),
       getDomNode: () => null,
       getValue: vi.fn(() => "const options = { width: 20000 }"),
+      updateOptions: vi.fn(),
     };
 
     expect(result.current.limited).toBe(false);
@@ -957,15 +1032,14 @@ describe("playground components and hooks", () => {
       result.current.runCode();
     });
     expect(result.current.limited).toBe(true);
-    expect(result.current.result).toMatch(/[┤▲▶]/);
-    expect(result.current.result.split("\n").length).toBeLessThan(160);
+    expect(result.current.chart).toMatch(/[┤▲▶]/);
+    expect(result.current.chart.split("\n").length).toBeLessThan(160);
 
     optionsEditor.getValue.mockReturnValue("const options = 1");
     act(() => {
       result.current.runCode();
     });
-    expect(result.current.limited).toBe(false);
-    expect(result.current.result).toBe(messages.editablePlot.validationError);
+    expect(result.current.error).toBe(messages.editablePlot.validationError);
 
     inputEditor.getValue.mockReturnValue("const input = [[1, 2], [2, 4]]");
     optionsEditor.getValue.mockReturnValue("const options = { width: 16, height: 6 }");
@@ -985,7 +1059,7 @@ describe("playground components and hooks", () => {
       />
     );
 
-    expect(screen.getByRole("status").textContent).toBe(
+    expect(screen.getByRole("status").textContent).toContain(
       "Chart reduced to fit the playground limits: up to 300 columns, 150 rows, 20 series, and 10,000 points."
     );
   });
@@ -1025,7 +1099,9 @@ describe("playground components and hooks", () => {
     configureMonaco(scope);
     expect(scope.MonacoEnvironment?.getWorker).toBe(createMonacoWorker);
     expect(loader.config).toHaveBeenCalledWith({
-      monaco: expect.objectContaining({ KeyMod: { CtrlCmd: 2048 } }),
+      monaco: expect.objectContaining({
+        KeyMod: { CtrlCmd: 2048, Shift: 1024, WinCtrl: 256 },
+      }),
     });
   });
 
@@ -1039,8 +1115,10 @@ describe("playground components and hooks", () => {
     );
 
     expect(screen.getByText(messages.editablePlot.runAction)).toBeTruthy();
-    const editors = screen.getAllByLabelText("Monaco editor");
-    expect(editors).toHaveLength(2);
+    const editors = [
+      screen.getByLabelText(messages.editablePlot.inputEditorLabel),
+      screen.getByLabelText(messages.editablePlot.optionsEditorLabel),
+    ];
     expect(editors[0]?.id).toBe("playground-input-code");
     expect(editors[0]?.getAttribute("name")).toBe("playground-input-code");
     expect(editors[1]?.id).toBe("playground-options-code");
@@ -1066,13 +1144,20 @@ describe("playground components and hooks", () => {
     });
   });
 
+  test("editor theme follows the resolved site theme", () => {
+    expect(editorTheme("dark")).toBe("vs-dark");
+    expect(editorTheme("light")).toBe("light");
+    expect(editorTheme(undefined)).toBe("light");
+  });
+
   test("PlaygroundClient renders selected version and editable plot", async () => {
     renderWithProviders(<PlaygroundClient version="5.4.0" />);
 
     await waitFor(() => {
-      expect(screen.getByText("Playground — 5.4.0")).toBeTruthy();
-      expect(screen.getByText(messages.playground.shortcutHint)).toBeTruthy();
+      expect(screen.getByText("Playground for 5.4.0")).toBeTruthy();
+      expect(screen.getByText(messages.editablePlot.keyboardHint)).toBeTruthy();
       expect(screen.getByText(messages.editablePlot.runAction)).toBeTruthy();
     });
   });
 });
+

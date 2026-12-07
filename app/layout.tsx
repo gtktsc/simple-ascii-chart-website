@@ -1,21 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { AppMain, AppShell } from "@pixxl-tools/components";
-import "@pixxl-tools/components/styles.css";
+import { Inter } from "next/font/google";
+import { getThemeColorMeta } from "@pixxl-tools/components/tokens";
+// Documentation site = core + site (header, footer, hero, content pages) +
+// docs (DocumentationLayout, AnchorNav, CodeCard, InstallCommand, API cards,
+// VersionPicker); document.css paints <html> and gives <body> the body font
+// and no margin.
+import "@pixxl-tools/components/css/core.css";
+import "@pixxl-tools/components/css/site.css";
+import "@pixxl-tools/components/css/docs.css";
+import "@pixxl-tools/components/css/document.css";
 import "./site.css";
 import SiteFooter from "../components/SiteFooter";
-import SiteNavbar from "../components/SiteNavbar";
-import { SiteProviders } from "../components/SiteProviders";
-import { buildPageMetadata } from "../lib/seoMetadata";
-import { SITE_ROUTES, SITE_URL } from "../lib/siteConstants";
+import SiteShell from "../components/SiteShell";
+import { siteMetadata } from "../lib/seoMetadata";
+import { SITE_ACCENT } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 
+// Self-hosted by next/font with a metric-matched fallback; pixxl's sans
+// stack reads it through `--pixxl-font-sans-brand` (see site.css).
+const inter = Inter({
+  display: "swap",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
-  ...buildPageMetadata({
-    description: messages.metadata.description,
-    pathname: SITE_ROUTES.home,
-    title: messages.metadata.homeTitle,
-  }),
-  applicationName: messages.metadata.applicationName,
+  // metadataBase, the title template ("Page – {package}", the landing page
+  // "{package} – tagline"), description and the shared social image; every
+  // page adds its own title, canonical URL and cards with siteMetadata.page().
+  ...siteMetadata.root(),
   authors: [
     {
       name: messages.metadata.authorName,
@@ -31,56 +44,55 @@ export const metadata: Metadata = {
         url: "/apple-touch-icon.png",
       },
     ],
+    // The *.gtktsc.com icon family: accent tile + white mark (public/icon.svg);
+    // the .ico (16/32/48) for browsers without SVG favicons.
     icon: [
       {
-        sizes: "any",
+        sizes: "16x16 32x32 48x48",
         url: "/favicon.ico",
       },
       {
-        sizes: "16x16",
-        type: "image/png",
-        url: "/favicon-16x16.png",
-      },
-      {
-        sizes: "32x32",
-        type: "image/png",
-        url: "/favicon-32x32.png",
+        sizes: "any",
+        type: "image/svg+xml",
+        url: "/icon.svg",
       },
     ],
   },
   manifest: "/manifest.webmanifest",
-  metadataBase: new URL(SITE_URL),
   publisher: messages.metadata.authorName,
-  title: {
-    default: messages.metadata.homeTitle,
-    template: messages.metadata.titleTemplate,
-  },
 };
 
 export const viewport: Viewport = {
+  colorScheme: "light dark",
   initialScale: 1,
-  themeColor: "#111923",
+  // The page background of each scheme; an explicit theme choice updates the
+  // meta at runtime (the library's ThemeScript and provider).
+  themeColor: getThemeColorMeta(SITE_ACCENT),
   viewportFit: "cover",
   width: "device-width",
 };
 
+/**
+ * `suppressHydrationWarning`: the ThemeScript rendered by SiteShell sets the
+ * stored theme on <html> before React hydrates. The footer (with the year) is
+ * rendered here, on the server, and handed to the client shell.
+ */
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body style={{ font: "var(--pixxl-font-body)", margin: 0 }}>
-        <SiteProviders>
-          <AppShell density="comfortable">
-            <SiteNavbar />
-            <AppMain>{children}</AppMain>
-            <SiteFooter year={currentYear} />
-          </AppShell>
-        </SiteProviders>
+    <html
+      className={inter.variable}
+      data-accent={SITE_ACCENT}
+      lang="en"
+      suppressHydrationWarning
+    >
+      <body>
+        <SiteShell footer={<SiteFooter year={new Date().getFullYear()} />}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

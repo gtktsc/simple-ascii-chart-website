@@ -15,8 +15,8 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: state.push }),
 }));
 
-vi.mock("../components/SiteProviders", () => ({
-  useSitePreferences: () => ({
+vi.mock("../components/usePersistentLibraryVersion", () => ({
+  usePersistentLibraryVersion: () => ({
     libraryVersion: state.libraryVersion,
     setLibraryVersion: state.setLibraryVersion,
   }),
@@ -24,8 +24,18 @@ vi.mock("../components/SiteProviders", () => ({
 
 beforeEach(() => {
   state.pathname = "/documentation/6.0.0/plot";
+  window.history.pushState({}, "", "/");
   state.push.mockClear();
   state.setLibraryVersion.mockClear();
+});
+
+test("version picker marks the latest release", () => {
+  render(<LibraryVersionPicker />);
+
+  expect(
+    screen.getByRole("option", { name: "6.0.0 (latest)" }),
+  ).toBeTruthy();
+  expect(screen.getByRole("option", { name: "5.4.0" })).toBeTruthy();
 });
 
 test("version picker navigates to the selected canonical route", () => {
@@ -63,4 +73,38 @@ test("version picker preserves playground query values", () => {
   expect(state.push).toHaveBeenCalledWith(
     "/playground/5.4.0?input=%5B%5B1%2C2%5D%5D&options=%7B%7D",
   );
+});
+
+test("a guide the version lacks opens its index with a note", () => {
+  state.pathname = "/documentation/6.0.0/heatmap";
+  render(<LibraryVersionPicker />);
+
+  fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
+    target: { value: "5.4.0" },
+  });
+
+  expect(state.push).toHaveBeenCalledWith("/documentation/5.4.0?unavailable=heatmap");
+});
+
+test("version picker keeps the reader's place on the same page", () => {
+  window.history.pushState({}, "", "/documentation/6.0.0/plot#settings-width");
+  render(<LibraryVersionPicker />);
+
+  fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
+    target: { value: "5.4.0" },
+  });
+
+  expect(state.push).toHaveBeenCalledWith("/documentation/5.4.0/plot#settings-width");
+});
+
+test("a guide the version lacks drops the fragment with the page", () => {
+  state.pathname = "/documentation/6.0.0/heatmap";
+  window.history.pushState({}, "", "/documentation/6.0.0/heatmap#heatmap-spec-rows");
+  render(<LibraryVersionPicker />);
+
+  fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
+    target: { value: "5.4.0" },
+  });
+
+  expect(state.push).toHaveBeenCalledWith("/documentation/5.4.0?unavailable=heatmap");
 });

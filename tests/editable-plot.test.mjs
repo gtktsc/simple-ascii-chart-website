@@ -17,7 +17,7 @@ test("renderEditableChart returns plotting error message for thrown errors", () 
     throw new Error("Bad chart data");
   });
 
-  assert.equal(result, "Plotting error: Bad chart data");
+  assert.deepEqual(result, { error: "Plotting error: Bad chart data" });
 });
 
 test("renderEditableChart returns unknown message for non-error throws", () => {
@@ -25,7 +25,7 @@ test("renderEditableChart returns unknown message for non-error throws", () => {
     throw "Bad chart data";
   });
 
-  assert.equal(result, "Plotting error: Unknown error.");
+  assert.deepEqual(result, { error: "Plotting error: Unknown error." });
 });
 
 test("renderEditableChart returns chart output for valid input", () => {
@@ -37,7 +37,8 @@ test("renderEditableChart returns chart output for valid input", () => {
     { height: 8, width: 20 },
   );
 
-  assert.match(result, /[┤▲▶]/);
+  assert.equal(result.error, undefined);
+  assert.match(result.chart, /[┤▲▶]/);
 });
 
 test("playground runtime matches the selected library version", () => {
