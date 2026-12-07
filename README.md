@@ -20,12 +20,6 @@ yarn docs:generate
 yarn dev
 ```
 
-<!-- pixxl-local-install:start -->
-Until `@pixxl-tools/*` 0.3.0 is published to npm, `package.json` installs it
-from local tarballs in `../pixxl/.release` (a checkout of the pixxl repository
-next to this one).
-<!-- pixxl-local-install:end -->
-
 ## Quality checks
 
 ```bash

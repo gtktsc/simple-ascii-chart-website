@@ -639,60 +639,15 @@
   resolved "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.160.0.tgz#2cfb6c348a9c6b34b426da155d037260affb9710"
   integrity sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==
 
-"@pdf-lib/standard-fonts@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@pdf-lib/standard-fonts/-/standard-fonts-1.0.0.tgz#8ba691c4421f71662ed07c9a0294b44528af2d7f"
-  integrity sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==
-  dependencies:
-    pako "^1.0.6"
-
-"@pdf-lib/upng@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/@pdf-lib/upng/-/upng-1.0.1.tgz#7dc9c636271aca007a9df4deaf2dd7e7960280cb"
-  integrity sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==
-  dependencies:
-    pako "^1.0.10"
-
-"@pixxl-tools/canchart@file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz":
+"@pixxl-tools/components@^0.3.0":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-canchart-0.3.0.tgz#50c9bfe474d8169fb16b8281f5ad9f4aab14045e"
-  dependencies:
-    "@pixxl-tools/canvas" "0.3.0"
+  resolved "https://registry.yarnpkg.com/@pixxl-tools/components/-/components-0.3.0.tgz#ef1f6ed89f4efd14a7864870b171272132271753"
+  integrity sha512-Q1/c38TSnSTqf1A7bOzTY76RTSw1ZWXN380OayjTcGmtPFUbRZBJsMCh6X3n/nJuOhbuqEQ1un6vzGFjdnhLnQ==
 
-"@pixxl-tools/candraw@file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz":
+"@pixxl-tools/docs-engine@^0.3.0":
   version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-candraw-0.3.0.tgz#06540b0753410a3a0682760a18975a8049da40c8"
-  dependencies:
-    "@pixxl-tools/canvas" "0.3.0"
-
-"@pixxl-tools/cangraph@file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-cangraph-0.3.0.tgz#7b43c14327ed4cfbc5c0a9dc4d77becd0fc0795e"
-  dependencies:
-    "@pixxl-tools/canvas" "0.3.0"
-
-"@pixxl-tools/cantext@file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-cantext-0.3.0.tgz#65142d33a47dfa25aba007ddc3660d9384ae42af"
-  dependencies:
-    "@pixxl-tools/canvas" "0.3.0"
-    pdf-lib "^1.17.1"
-
-"@pixxl-tools/canvas@0.3.0", "@pixxl-tools/canvas@file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-canvas-0.3.0.tgz#ed3c4405fdce4acf48720f0f2ea457803da93f0c"
-
-"@pixxl-tools/compare@file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-compare-0.3.0.tgz#a7083c0f961dc10961c226284871b707c1de9b2c"
-
-"@pixxl-tools/components@file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-components-0.3.0.tgz#3b8161c9f2a05dd463d277ec7e1f5383c0f6004b"
-
-"@pixxl-tools/docs-engine@file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz":
-  version "0.3.0"
-  resolved "file:../pixxl/.release/pixxl-tools-docs-engine-0.3.0.tgz#341f0a187eabcd6a972c700a6115c44c9acce199"
+  resolved "https://registry.yarnpkg.com/@pixxl-tools/docs-engine/-/docs-engine-0.3.0.tgz#c0a0fbdfb1978e8529322013688730099b6a807f"
+  integrity sha512-vpkM4zHSaVxwIZTerMkjPhzHujwMQUBoat82vqVWD+8VWIm3PN75upmbgzsSpz5qacX/xT4jent12dUYUvP2kQ==
 
 "@rolldown/binding-android-arm-eabi@1.3.4":
   version "1.3.4"
@@ -3032,11 +2987,6 @@ p-locate@^5.0.0:
   dependencies:
     p-limit "^3.0.2"
 
-pako@^1.0.10, pako@^1.0.11, pako@^1.0.6:
-  version "1.0.11"
-  resolved "https://registry.yarnpkg.com/pako/-/pako-1.0.11.tgz#6c9599d340d54dfd3946380252a35705a6b992bf"
-  integrity sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==
-
 parent-module@^1.0.0:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/parent-module/-/parent-module-1.0.1.tgz#691d2709e78c79fae3a156622452d00762caaaa2"
@@ -3070,16 +3020,6 @@ pathe@^2.0.3:
   version "2.0.3"
   resolved "https://registry.yarnpkg.com/pathe/-/pathe-2.0.3.tgz#3ecbec55421685b70a9da872b2cff3e1cbed1716"
   integrity sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==
-
-pdf-lib@^1.17.1:
-  version "1.17.1"
-  resolved "https://registry.yarnpkg.com/pdf-lib/-/pdf-lib-1.17.1.tgz#9e7dd21261a0c1fb17992580885b39e7d08f451f"
-  integrity sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==
-  dependencies:
-    "@pdf-lib/standard-fonts" "^1.0.0"
-    "@pdf-lib/upng" "^1.0.1"
-    pako "^1.0.11"
-    tslib "^1.11.1"
 
 picocolors@1.1.1, picocolors@^1.1.1:
   version "1.1.1"
@@ -3653,11 +3593,6 @@ tsconfig-paths@^3.15.0:
     json5 "^1.0.2"
     minimist "^1.2.6"
     strip-bom "^3.0.0"
-
-tslib@^1.11.1:
-  version "1.14.1"
-  resolved "https://registry.yarnpkg.com/tslib/-/tslib-1.14.1.tgz#cf2d38bdc34a134bcaf1091c41f6619e2f672d00"
-  integrity sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==
 
 tslib@^2.4.0, tslib@^2.8.0:
   version "2.9.1"
