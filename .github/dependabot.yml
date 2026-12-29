@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # Bumped by hand: a new version needs a new docs label and snapshot
+      # (docs/versioned-documentation.md).
+      - dependency-name: "simple-ascii-chart"
     groups:
       pixxl:
         patterns:
