@@ -94,6 +94,15 @@ The playground trims shared and typed charts to the limits in
 enormous chart: 300 columns, 150 rows, 20 series, 10,000 points in total and
 300 ticks per axis.
 
+## Deploy
+
+`yarn build` writes a static export to `out/`, and `yarn deploy` puts it on
+Cloudflare Workers as static files (`wrangler.jsonc`, no Worker script).
+`yarn preview` serves `out/` in the local Cloudflare runtime.
+`scripts/write-cloudflare-files.mjs` turns the headers of `next.config.mjs`
+into `out/_headers` and makes `/documentation`, `/examples` and `/playground`
+open the latest version (`out/_redirects`).
+
 ## Updating simple-ascii-chart
 
 When `simple-ascii-chart` changes:

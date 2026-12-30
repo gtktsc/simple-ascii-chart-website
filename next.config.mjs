@@ -21,6 +21,9 @@ const PLAYGROUND_CSP_SOURCES = {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static files only (`out/`); scripts/write-cloudflare-files.mjs turns the headers
+  // below into the `_headers` file Cloudflare reads.
+  output: "export",
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
@@ -44,22 +47,6 @@ const nextConfig = {
         source: "/playground/:path*",
       },
     ];
-  },
-  async redirects() {
-    return [
-      "plot",
-      "render-chart",
-      "candlestick",
-      "heatmap",
-      "sparkline",
-      "histogram",
-      "renderers",
-      "reference",
-    ].map((surface) => ({
-      destination: `/documentation/6.0.0/${surface}`,
-      permanent: true,
-      source: `/documentation/${surface}`,
-    }));
   },
 };
 

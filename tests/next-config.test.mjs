@@ -113,15 +113,6 @@ test("development CSP allows the HMR websocket and plain http", async () => {
   );
 });
 
-test("no CORS headers are added and documentation redirects remain", async () => {
-  const headers = await getHeaderMap();
-  const redirects = await nextConfig.redirects();
-
-  assert.equal("Access-Control-Allow-Origin" in headers, false);
-  assert.equal(redirects.length, 8);
-  assert.deepEqual(redirects[0], {
-    destination: "/documentation/6.0.0/plot",
-    permanent: true,
-    source: "/documentation/plot",
-  });
+test("no CORS headers are added", async () => {
+  assert.equal("Access-Control-Allow-Origin" in (await getHeaderMap()), false);
 });

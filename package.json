@@ -13,8 +13,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/write-cloudflare-files.mjs",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
     "lint": "eslint . --max-warnings=0"
   },
   "dependencies": {
@@ -41,7 +42,8 @@
     "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
   },
   "resolutions": {
     "monaco-editor/dompurify": "^3.5.2"
