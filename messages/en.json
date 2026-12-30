@@ -65,8 +65,8 @@
         "description": "Every chart is returned as a string, and the library has no runtime dependencies."
       },
       "cli": {
-        "title": "CLI and HTTP API",
-        "description": "Render charts from a shell with simple-ascii-chart-cli, or over HTTP with the hosted API."
+        "title": "Command line",
+        "description": "Render charts from a shell with simple-ascii-chart-cli."
       },
       "versions": {
         "title": "Versioned documentation",
@@ -105,8 +105,8 @@
   },
   "usage": {
     "title": "Usage",
-    "description": "Install simple-ascii-chart, render charts from TypeScript, use the CLI, or call the HTTP API.",
-    "intro": "Render charts from TypeScript code with the library, from a shell with the CLI, or over HTTP with the hosted API.",
+    "description": "Install simple-ascii-chart, render charts from TypeScript, or use the CLI.",
+    "intro": "Render charts from TypeScript code with the library, or from a shell with the CLI.",
     "install": {
       "title": "Installation",
       "intro": "Add the library to your project:",
@@ -123,33 +123,9 @@
       "install": "Install the CLI globally:",
       "render": "Then render a chart in the terminal:"
     },
-    "api": {
-      "title": "HTTP API",
-      "intro": "The hosted API renders charts with `plot`. It accepts GET requests with query parameters and POST requests with a JSON body. Both use the same fields:",
-      "fields": [
-        "`input` (required): chart data as JSON, either an array of `[x, y]` points or an array of such arrays, one per series.",
-        "`settings` (optional): a JSON object of `plot` settings, such as `width` and `height`."
-      ],
-      "getTitle": "GET request",
-      "postTitle": "POST request",
-      "response": "Example response",
-      "responseIntro": "A successful request returns the chart as plain text:",
-      "errorResponse": "Errors return JSON shaped like `{ error: { code, message, details? } }`.",
-      "limitsTitle": "Limits",
-      "limits": [
-        "Charts can be up to {maxWidth} columns wide and {maxHeight} rows tall. If you omit width or height, the size derived from your data must fit as well.",
-        "Input can contain up to {maxSeries} series and {maxPoints} points in total. Each axis can have up to {maxAxisTicks} ticks.",
-        "POST bodies can be up to {maxBodyKilobytes} KB and GET query strings up to {maxQueryLength} characters, so send larger charts with POST.",
-        "A request over a limit gets a JSON error with status 400, or 413 when the body is too large.",
-        "Successful GET responses can be cached by CDNs for one day."
-      ]
-    },
     "snippets": {
       "libraryExample": "import plot from 'simple-ascii-chart';\n\nconst input = [\n  [1, 1],\n  [2, 4],\n  [3, 8],\n  [4, 16],\n];\n\nconst settings = { width: 20, height: 10 };\nconsole.log(plot(input, settings));\n",
-      "cliExample": "simple-ascii-chart \"[[1, 1], [2, 4], [3, 8]]\" --width 20 --height 10",
-      "apiGet": "curl -G https://simple-ascii-chart.gtktsc.com/api \\\n  --data-urlencode 'input=[[1,2],[2,3],[3,4]]' \\\n  --data-urlencode 'settings={\"width\":50,\"height\":10}'\n",
-      "apiPost": "curl -X POST https://simple-ascii-chart.gtktsc.com/api \\\n  -H 'content-type: application/json' \\\n  -d '{\"input\":[[1,2],[2,3],[3,4]],\"settings\":{\"width\":50,\"height\":10}}'\n",
-      "apiResponse": "  ▲\n 4┤   ┏━━\n  │   ┃\n 2┤ ┏━┛\n 1┤━┛\n  └┬─┬─┬▶\n   1 2 3"
+      "cliExample": "simple-ascii-chart \"[[1, 1], [2, 4], [3, 8]]\" --width 20 --height 10"
     }
   },
   "examples": {
@@ -403,25 +379,6 @@
     "templates": {
       "input": "const input = {input};",
       "options": "const options = {options};"
-    }
-  },
-  "api": {
-    "errors": {
-      "INVALID_INPUT_JSON": "Invalid input JSON.",
-      "INVALID_SETTINGS_JSON": "Invalid settings JSON.",
-      "MISSING_INPUT_QUERY": "Missing required query parameter: input.",
-      "INVALID_BODY_JSON": "Request body must be valid JSON.",
-      "INVALID_BODY": "Request body must be a JSON object.",
-      "MISSING_INPUT_BODY": "Missing required body field: input.",
-      "INVALID_CHART_DATA": "Unable to render a chart from the given input and settings.",
-      "CHART_ERROR_DETAILS": "{message}",
-      "PAYLOAD_TOO_LARGE": "Request body is larger than {maxBodyKilobytes} KB.",
-      "QUERY_TOO_LONG": "Query string is longer than {maxQueryLength} characters. Send larger charts with POST.",
-      "TOO_MANY_SERIES": "Input has {value} series; the limit is {max}.",
-      "TOO_MANY_POINTS": "Input has {value} points; the limit is {max}.",
-      "TOO_MANY_TICKS": "An axis asks for {value} ticks; the limit is {max}.",
-      "CHART_TOO_WIDE": "Chart would be {value} columns wide; the limit is {max}. Set settings.width to {max} or less.",
-      "CHART_TOO_TALL": "Chart would be {value} rows tall; the limit is {max}. Set settings.height to {max} or less."
     }
   },
   "generator": {

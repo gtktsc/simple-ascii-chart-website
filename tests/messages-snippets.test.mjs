@@ -12,9 +12,6 @@ test("home and usage snippets live in locale messages", () => {
     messages.usage.snippets.libraryExample,
     /import plot from 'simple-ascii-chart'/
   );
-  assert.match(messages.usage.snippets.apiGet, /curl -G/);
-  assert.match(messages.usage.snippets.apiPost, /content-type/);
-  assert.match(messages.usage.snippets.apiResponse, /┏━━/);
 });
 
 test("documentation navigation copy lives in locale messages", () => {

@@ -1,8 +1,8 @@
 # simple-ascii-chart website
 
 Source code for the [`simple-ascii-chart`](https://www.npmjs.com/package/simple-ascii-chart)
-website: the usage guide, versioned documentation, examples, playground, and
-HTTP API. The site is a Next.js app written in TypeScript, built with
+website: the usage guide, versioned documentation, examples, and playground.
+The site is a Next.js app written in TypeScript, built with
 [pixxl](https://www.npmjs.com/package/@pixxl-tools/components) components (`@pixxl-tools/components`),
 and tested with Vitest and Testing Library.
 
@@ -87,79 +87,12 @@ dependencies of this site; its header explains how to run it.
   (`app/og/simple-ascii-chart.png/route.ts`) with the library's bundled
   Geist font (`loadOgCardFonts` from `@pixxl-tools/components/og`).
 
-## HTTP API
+## Playground limits
 
-Endpoint: `https://simple-ascii-chart.gtktsc.com/api`
-
-The endpoint renders charts with `plot` from the installed `simple-ascii-chart`
-package.
-
-### GET (query parameters)
-
-- `input` (required): chart data as JSON, `[x, y]` points or an array of series
-- `settings` (optional): `plot` settings as JSON
-
-Example:
-
-```bash
-curl -G https://simple-ascii-chart.gtktsc.com/api \
-  --data-urlencode 'input=[[1,2],[2,3],[3,4]]' \
-  --data-urlencode 'settings={"width":50,"height":10}'
-```
-
-### POST (JSON body)
-
-Body:
-
-```json
-{
-  "input": [
-    [1, 2],
-    [2, 3],
-    [3, 4]
-  ],
-  "settings": { "width": 50, "height": 10 }
-}
-```
-
-Example:
-
-```bash
-curl -X POST https://simple-ascii-chart.gtktsc.com/api \
-  -H 'content-type: application/json' \
-  -d '{"input":[[1,2],[2,3],[3,4]],"settings":{"width":50,"height":10}}'
-```
-
-A successful request returns the chart as plain text. Errors return JSON:
-
-```json
-{
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Human-readable message",
-    "details": "Optional details"
-  }
-}
-```
-
-### Limits
-
-Requests are checked against these limits before rendering. The constants live
-in `lib/apiConstants.mjs` and are shared with the playground, which trims the
-chart to fit instead of rejecting it.
-
-| Limit | Value | Error |
-| --- | --- | --- |
-| Chart width (explicit or derived from the input) | 300 columns | 400 `CHART_TOO_WIDE` |
-| Chart height (explicit, derived from the input or `aspectRatio`) | 150 rows | 400 `CHART_TOO_TALL` |
-| Series | 20 | 400 `TOO_MANY_SERIES` |
-| Points across all series | 10,000 | 400 `TOO_MANY_POINTS` |
-| Axis tick count | 300 | 400 `TOO_MANY_TICKS` |
-| GET query string | 8,192 characters | 400 `QUERY_TOO_LONG` |
-| POST body | 256 KB | 413 `PAYLOAD_TOO_LARGE` |
-
-Successful GET responses send
-`Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800`.
+The playground trims shared and typed charts to the limits in
+`CHART_LIMITS` (`lib/chartLimits.mjs`), so a link cannot make the tab render an
+enormous chart: 300 columns, 150 rows, 20 series, 10,000 points in total and
+300 ticks per axis.
 
 ## Updating simple-ascii-chart
 

@@ -1,11 +1,10 @@
 import { describe, test } from "vitest";
 import assert from "node:assert/strict";
 import plot from "simple-ascii-chart";
-import { CHART_LIMITS } from "../lib/apiConstants.mjs";
 import {
+  CHART_LIMITS,
   clampChartPayload,
   getChartLimitMessageValues,
-  getChartLimitViolation,
   getTerminalColumns,
   resolveChartSize,
   splitChartSeries,
@@ -96,65 +95,12 @@ describe("chart size resolution", () => {
   });
 });
 
-describe("API limit violations", () => {
-  test("accepts charts inside every limit", () => {
-    assert.equal(getChartLimitViolation(line(100), { height: 20, width: 60 }), null);
-    assert.equal(getChartLimitViolation("bad", "settings"), null);
-  });
-
-  test("rejects too many series, points, and ticks", () => {
-    assert.deepEqual(
-      getChartLimitViolation(Array.from({ length: 21 }, () => [[0, 0]])),
-      {
-        code: "TOO_MANY_SERIES",
-        message: "Input has 21 series; the limit is 20.",
-      },
-    );
-    assert.deepEqual(getChartLimitViolation(line(10_001), { width: 50 }), {
-      code: "TOO_MANY_POINTS",
-      message: "Input has 10,001 points; the limit is 10,000.",
-    });
-    assert.equal(
-      getChartLimitViolation(line(3), { xAxis: { ticks: 1e9 } })?.code,
-      "TOO_MANY_TICKS",
-    );
-    assert.equal(
-      getChartLimitViolation(line(3), {
-        customYAxisTicks: Array.from({ length: 301 }, (_, index) => index),
-      })?.code,
-      "TOO_MANY_TICKS",
-    );
-    assert.equal(getChartLimitViolation(line(3), { yAxis: "bad" }), null);
-  });
-
-  test("rejects explicit and derived oversize dimensions", () => {
-    assert.deepEqual(getChartLimitViolation(line(2), { height: 20, width: 20000 }), {
-      code: "CHART_TOO_WIDE",
-      message:
-        "Chart would be 20,000 columns wide; the limit is 300. Set settings.width to 300 or less.",
-    });
-    assert.equal(getChartLimitViolation(line(400))?.code, "CHART_TOO_WIDE");
-    assert.equal(
-      getChartLimitViolation([[0, 0], [1, 1e8]])?.code,
-      "CHART_TOO_TALL",
-    );
-    assert.equal(
-      getChartLimitViolation(line(2), { aspectRatio: 0.001, width: 30 })?.code,
-      "CHART_TOO_TALL",
-    );
-    assert.equal(
-      getChartLimitViolation(line(2), { width: "auto" }, 600)?.code,
-      "CHART_TOO_WIDE",
-    );
-  });
-
+describe("limit copy", () => {
   test("formats limit values for copy", () => {
     assert.deepEqual(getChartLimitMessageValues(), {
       maxAxisTicks: "300",
-      maxBodyKilobytes: "256",
       maxHeight: "150",
       maxPoints: "10,000",
-      maxQueryLength: "8,192",
       maxSeries: "20",
       maxWidth: "300",
     });

@@ -54,7 +54,6 @@ import { usePlaygroundState } from "../app/playground/usePlaygroundState";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 import manifest from "../app/manifest";
-import { GET, POST } from "../app/api/route";
 import AboutDemoImage from "../components/AboutDemoImage";
 import HomeHero from "../components/HomeHero";
 import VersionedInstallCommand, { packageSpecForVersion } from "../components/VersionedInstallCommand";
@@ -180,12 +179,6 @@ describe("pages and routes", () => {
     expect(
       screen.getByText("npm install --global simple-ascii-chart-cli"),
     ).toBeTruthy();
-    expect(screen.getByText(messages.usage.api.limitsTitle)).toBeTruthy();
-    expect(
-      screen.getByText(/up to 300 columns wide and 150 rows tall/)
-    ).toBeTruthy();
-    expect(screen.getByText(/20 series and 10,000 points/)).toBeTruthy();
-    expect(screen.getByText(/256 KB and GET query strings up to 8,192/)).toBeTruthy();
     cleanup();
 
     renderWithProviders(
@@ -290,7 +283,7 @@ describe("pages and routes", () => {
     );
     expect(robots()).toMatchObject({
       host: SITE_URL,
-      rules: { allow: "/", disallow: "/api", userAgent: "*" },
+      rules: { allow: "/", userAgent: "*" },
     });
     expect(manifest()).toMatchObject({
       display: "standalone",
@@ -306,23 +299,6 @@ describe("pages and routes", () => {
         title: "Private",
       }).robots
     ).toMatchObject({ follow: true, index: false });
-
-    const getResponse = await GET(
-      new Request(
-        `http://localhost/api?input=${encodeURIComponent(
-          JSON.stringify([[1, 1]])
-        )}`
-      )
-    );
-    expect(getResponse.status).toBe(200);
-
-    const postResponse = await POST(
-      new Request("http://localhost/api", {
-        body: JSON.stringify({ input: [[1, 1]], settings: { width: 20 } }),
-        method: "POST",
-      })
-    );
-    expect(postResponse.status).toBe(200);
   });
 
   test("versioned routes expose static params, metadata, redirects, and not-found behavior", async () => {

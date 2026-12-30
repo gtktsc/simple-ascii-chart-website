@@ -15,8 +15,6 @@ import {
   EXTERNAL_LINKS,
   SITE_ROUTES,
 } from "../../lib/siteConstants";
-import { getChartLimitMessageValues } from "../../lib/chartLimits.mjs";
-import { formatMessage } from "../../lib/messages.mjs";
 import { PACKAGE_MANAGERS } from "../../lib/packageManagers";
 import VersionedInstallCommand from "../../components/VersionedInstallCommand";
 import { siteMetadata } from "../../lib/seoMetadata";
@@ -28,11 +26,9 @@ export const metadata: Metadata = siteMetadata.page({
   title: messages.usage.title,
 });
 
-const { api, cli, install, library, snippets } = messages.usage;
+const { cli, install, library, snippets } = messages.usage;
 
 export default function Usage() {
-  const limitValues = getChartLimitMessageValues();
-
   return (
     <PublicPage
       description={messages.usage.description}
@@ -84,44 +80,6 @@ export default function Usage() {
               label={`${cli.title}: ${messages.common.source}`}
               language="bash"
             />
-          </Stack>
-        </PageSection>
-
-        <PageSection id="http-api" padding="sm" title={api.title} variant="section">
-          <Stack gap="md">
-            <Prose>
-              <p>{formatInlineCode(api.intro)}</p>
-              <ul>
-                {api.fields.map((field) => (
-                  <li key={field}>{formatInlineCode(field)}</li>
-                ))}
-              </ul>
-            </Prose>
-            <CodeCard
-              code={snippets.apiGet}
-              language="bash"
-              title={api.getTitle}
-            />
-            <CodeCard
-              code={snippets.apiPost}
-              language="bash"
-              title={api.postTitle}
-            />
-            <Text>{api.responseIntro}</Text>
-            <CodeCard
-              code={snippets.apiResponse}
-              title={api.response}
-              variant="terminal"
-            />
-            <Text>{formatInlineCode(api.errorResponse)}</Text>
-            <Prose>
-              <h3>{api.limitsTitle}</h3>
-              <ul>
-                {api.limits.map((limit) => (
-                  <li key={limit}>{formatMessage(limit, limitValues)}</li>
-                ))}
-              </ul>
-            </Prose>
           </Stack>
         </PageSection>
       </Stack>
