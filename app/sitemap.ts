@@ -16,6 +16,8 @@ const routes = [
   { path: SITE_ROUTES.usage, priority: 0.8 },
 ] as const;
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...routes.map((route) => ({

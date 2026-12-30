@@ -15,9 +15,8 @@ Canonical routes:
 - `/playground/{version}`
 
 `/documentation`, `/examples`, and `/playground` redirect to the latest
-version. Older unversioned surface URLs, such as `/documentation/plot`,
-redirect permanently to the `6.0.0` page; these redirects live in
-`next.config.mjs`. URLs are shareable and version-specific.
+version and keep the query string; `scripts/write-cloudflare-files.mjs` writes
+these redirects to `out/_redirects`. URLs are shareable and version-specific.
 
 ## Files
 

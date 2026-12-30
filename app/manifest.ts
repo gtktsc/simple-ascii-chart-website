@@ -3,6 +3,8 @@ import { getThemeColors } from "@pixxl-tools/components/tokens";
 import { SITE_ACCENT } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   const { background } = getThemeColors("light", SITE_ACCENT);
 

@@ -390,21 +390,7 @@ describe("pages and routes", () => {
       "NEXT_REDIRECT:/documentation/6.0.0",
     );
     expect(() => Examples()).toThrow("NEXT_REDIRECT:/examples/6.0.0");
-    await expect(
-      Playground({
-        searchParams: Promise.resolve({
-          input: "[[1,2]]",
-          option: ["one", "two"],
-        }),
-      }),
-    ).rejects.toThrow(
-      "NEXT_REDIRECT:/playground/6.0.0?input=%5B%5B1%2C2%5D%5D&option=one&option=two",
-    );
-    await expect(
-      Playground({
-        searchParams: Promise.resolve({ omitted: undefined }),
-      }),
-    ).rejects.toThrow("NEXT_REDIRECT:/playground/6.0.0");
+    expect(() => Playground()).toThrow("NEXT_REDIRECT:/playground/6.0.0");
 
     await expect(
       DocumentationVersion({
