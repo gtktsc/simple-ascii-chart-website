@@ -23,10 +23,10 @@ import packageMetadata from "../package.json" with { type: "json" };
 import { EDITABLE_PLOT_RUNTIME_VERSIONS } from "../lib/editablePlot.mjs";
 
 test("version registry keeps latest and historical documentation explicit", () => {
-  assert.equal(LATEST_DOCUMENTATION_VERSION, "6.0.0");
+  assert.equal(LATEST_DOCUMENTATION_VERSION, "6.1.0");
   assert.deepEqual(
     DOCUMENTATION_VERSIONS.map(({ id }) => id),
-    ["6.0.0", "5.4.0"],
+    ["6.1.0", "6.0.0", "5.4.0"],
   );
   assert.deepEqual(
     Object.keys(messages.documentation.versions),
@@ -46,7 +46,8 @@ test("registry kind marks exactly one latest version and the historical snapshot
   assert.deepEqual(
     DOCUMENTATION_VERSIONS.map(({ id, kind }) => [id, kind]),
     [
-      ["6.0.0", "latest"],
+      ["6.1.0", "latest"],
+      ["6.0.0", "historical"],
       ["5.4.0", "historical"],
     ],
   );
@@ -55,12 +56,13 @@ test("registry kind marks exactly one latest version and the historical snapshot
     LATEST_DOCUMENTATION_VERSION,
   );
   assert.equal(isHistoricalDocumentationVersion("5.4.0"), true);
-  assert.equal(isHistoricalDocumentationVersion("6.0.0"), false);
+  assert.equal(isHistoricalDocumentationVersion("6.0.0"), true);
+  assert.equal(isHistoricalDocumentationVersion("6.1.0"), false);
   assert.equal(isHistoricalDocumentationVersion("invalid"), false);
 });
 
 test("generated documentation snapshots exist for every registered version", () => {
-  assert.deepEqual(Object.keys(API_DOCS_BY_VERSION), ["6.0.0", "5.4.0"]);
+  assert.deepEqual(Object.keys(API_DOCS_BY_VERSION), ["6.1.0", "6.0.0", "5.4.0"]);
   DOCUMENTATION_VERSIONS.forEach(({ id, surfaces }) => {
     assert.deepEqual(
       API_DOCS_BY_VERSION[id].map((surface) => surface.id),
@@ -98,7 +100,7 @@ test("every registered version is installed as an exact library dependency", () 
 });
 
 test("version routes are canonical and preserve API surfaces", () => {
-  assert.equal(documentationVersionRoute("6.0.0"), "/documentation/6.0.0");
+  assert.equal(documentationVersionRoute("6.1.0"), "/documentation/6.1.0");
   assert.equal(
     documentationSurfaceRoute("5.4.0", "plot"),
     "/documentation/5.4.0/plot",
@@ -115,23 +117,23 @@ test("version routes are canonical and preserve API surfaces", () => {
     "5.4.0",
   );
   assert.equal(
-    routeForLibraryVersion("/documentation/6.0.0/plot", "5.4.0"),
+    routeForLibraryVersion("/documentation/6.1.0/plot", "5.4.0"),
     "/documentation/5.4.0/plot",
   );
   assert.equal(
-    routeForLibraryVersion("/documentation/6.0.0/render-chart", "5.4.0"),
+    routeForLibraryVersion("/documentation/6.1.0/render-chart", "5.4.0"),
     "/documentation/5.4.0?unavailable=render-chart",
   );
   assert.equal(
-    routeForLibraryVersion("/documentation/6.0.0", "5.4.0"),
+    routeForLibraryVersion("/documentation/6.1.0", "5.4.0"),
     "/documentation/5.4.0",
   );
   assert.equal(
-    routeForLibraryVersion("/examples/6.0.0", "5.4.0"),
+    routeForLibraryVersion("/examples/6.1.0", "5.4.0"),
     "/examples/5.4.0",
   );
   assert.equal(
-    routeForLibraryVersion("/playground/6.0.0", "5.4.0"),
+    routeForLibraryVersion("/playground/6.1.0", "5.4.0"),
     "/playground/5.4.0",
   );
   assert.equal(routeForLibraryVersion("/usage", "5.4.0"), "/usage");

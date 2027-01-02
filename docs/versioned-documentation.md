@@ -28,6 +28,9 @@ these redirects to `out/_redirects`. URLs are shareable and version-specific.
   coverage, and per-version declaration sources.
 - `app/generated/api-docs.ts`: generated, immutable documentation snapshots
   keyed by version.
+- `app/examples/historicalExampleData.ts`: recorded examples of the historical
+  versions.
+- `lib/surfaceCopy.ts`: title and description of a guide in a given version.
 - `app/documentation/[version]`: version overview.
 - `app/documentation/[version]/[surface]`: one API surface of a version.
 - `app/examples/[version]`: examples and output for a version.
@@ -54,9 +57,13 @@ type DocumentationVersion = {
 A `latest` version is generated from the installed package. A `historical`
 version is read from the immutable snapshot in `docs/versions/{id}` and uses
 the historical copy in `messages/en.json` where its pages differ. Version
-`5.4.0` shows only its own public surface and output.
+`5.4.0` shows only its own public surface and output. Version `6.0.0` has the
+same API as `6.1.0`, so it shares the surfaces and the option coverage, and its
+snapshot keeps the example code and the output.
 
-The registry currently holds `6.0.0` (`latest`) and `5.4.0` (`historical`).
+The registry currently holds `6.1.0` (`latest`), `6.0.0` and `5.4.0`
+(`historical`). Version `6.0.1` changed no API and no output, so it has no pages
+of its own.
 The picker, canonical routes, sitemap, static parameters, and navigation links
 all derive from it.
 
@@ -89,9 +96,10 @@ menu on small screens).
    `DOCUMENTATION_VERSIONS`, and mark the previous release `kind: "historical"`.
 2. Add a description of the new release under `documentation.versions` in
    `messages/en.json`.
-3. Add or generate the declaration and example snapshots of the previous
-   release in `docs/versions/{id}`, and update the surfaces in
-   `lib/apiDocsConfig.mjs`.
+3. Save the declarations, example sources and outputs of the previous release
+   in `docs/versions/{id}` while that release is still installed. Register them
+   in `lib/apiDocsConfig.mjs` and `app/examples/historicalExampleData.ts`. When
+   the API has changed, give the old version its own surfaces and coverage.
 4. Add the previous release as an exact npm alias in `package.json` and
    register its package import in `lib/editablePlot.mjs`.
 5. Run `yarn docs:generate` and every check below.

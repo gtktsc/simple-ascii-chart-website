@@ -3929,10 +3929,15 @@ side-channel@^1.1.0, side-channel@^1.1.1:
   resolved "https://registry.yarnpkg.com/simple-ascii-chart/-/simple-ascii-chart-5.4.0.tgz#0013b2e9f03438f874013e7709e6dcf9f8e70ffc"
   integrity sha512-nxHDxkHxQGuhQMhPkpSQ6Ell9uIOwxMV3cypMJBFbsArNX06w3HjH2ZFTG6S7kJjEe/YUzE9E5pK/GDRKKabVQ==
 
-simple-ascii-chart@6.0.0:
+"simple-ascii-chart-6-0-0@npm:simple-ascii-chart@6.0.0":
   version "6.0.0"
   resolved "https://registry.yarnpkg.com/simple-ascii-chart/-/simple-ascii-chart-6.0.0.tgz#fd6ff6dbeece7976bb62b52e06f8d1f06482add7"
   integrity sha512-LzmWIhivYjwpjx7ArpWpYZgccQclKbiPO1mDwwFMb9Us8fMTfFiiqtk7cmCIfA6AdvJ8epOYtokUa3EtxVuxmA==
+
+simple-ascii-chart@6.1.0:
+  version "6.1.0"
+  resolved "https://registry.yarnpkg.com/simple-ascii-chart/-/simple-ascii-chart-6.1.0.tgz#c5b7381a1d148b60f29b3e3db53e98486476cee9"
+  integrity sha512-9rU5SUP0GmwLDq2mQne681NxEW8VbhWmaOP9lvjujFvY+ECmmcSsX+BK3E2PeuV/uNFVEYInmrzF9tT00N92ow==
 
 source-map-js@^1.2.1:
   version "1.2.4"

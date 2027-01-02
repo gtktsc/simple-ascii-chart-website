@@ -48,7 +48,7 @@ test("playground runtime matches the selected library version", () => {
   ];
   const options = { height: 4, renderer: "braille", width: 12 };
   const historicalOutput = getEditablePlotRuntime("5.4.0")(input, options);
-  const latestOutput = getEditablePlotRuntime("6.0.0")(input, options);
+  const latestOutput = getEditablePlotRuntime("6.1.0")(input, options);
 
   assert.equal(getEditablePlotRuntime("5.4.0"), historicalChart);
   assert.doesNotMatch(historicalOutput, /[\u2800-\u28ff]/u);

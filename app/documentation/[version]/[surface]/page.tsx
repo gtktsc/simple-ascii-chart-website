@@ -6,7 +6,6 @@ import { API_DOCS_BY_VERSION } from "../../../generated/api-docs";
 import {
   DOCUMENTATION_VERSIONS,
   findDocumentationVersion,
-  isHistoricalDocumentationVersion,
 } from "../../../../lib/documentationVersions.mjs";
 import {
   CODE_SNIPPET_HEIGHTS,
@@ -14,11 +13,11 @@ import {
 } from "../../../../lib/siteConstants";
 import { formatMessage } from "../../../../lib/messages.mjs";
 import { NOT_FOUND_METADATA, siteMetadata } from "../../../../lib/seoMetadata";
+import { surfaceCopy } from "../../../../lib/surfaceCopy";
 import messages from "../../../../messages/en.json";
 
 type PageProps = { params: Promise<{ surface: string; version: string }> };
 
-const surfaceMessages = messages.documentation.surfaces;
 const documentation = messages.documentation;
 
 /** The site's catalog wording for the library's section headings. */
@@ -46,12 +45,6 @@ function exampleTitle(exampleId: string) {
 
 function findSurface(version: string, id: string) {
   return API_DOCS_BY_VERSION[version]?.find((surface) => surface.id === id);
-}
-
-function surfaceCopy(version: string, id: string) {
-  return isHistoricalDocumentationVersion(version) && id === "reference"
-    ? messages.documentation.historicalSurfaces.reference
-    : surfaceMessages[id as keyof typeof surfaceMessages];
 }
 
 export function generateStaticParams() {

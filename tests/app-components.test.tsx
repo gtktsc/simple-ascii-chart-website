@@ -66,6 +66,7 @@ import { editorTheme } from "../components/editablePlotConstants";
 import { hideShowKeyboardWidget, useEditablePlot } from "../components/useEditablePlot";
 import { configureMonaco, createMonacoWorker } from "../components/monacoSetup";
 import { loader } from "@monaco-editor/react";
+import { formatMessage } from "../lib/messages.mjs";
 import { NOT_FOUND_METADATA, siteMetadata } from "../lib/seoMetadata";
 import {
   DEFAULT_PLAYGROUND_INPUT,
@@ -146,7 +147,7 @@ describe("pages and routes", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: messages.home.title }),
     ).toBeTruthy();
-    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.0.0");
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.1.0");
     expect(linkHref(messages.home.secondaryAction)).toBe(SITE_ROUTES.usage);
     expect(linkHref(new RegExp(messages.home.projectArticle.link))).toBe(
       EXTERNAL_LINKS.projectArticle,
@@ -182,9 +183,9 @@ describe("pages and routes", () => {
     cleanup();
 
     renderWithProviders(
-      await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) })
+      await VersionedExamples({ params: Promise.resolve({ version: "6.1.0" }) })
     );
-    expect(screen.getByText("Examples for 6.0.0")).toBeTruthy();
+    expect(screen.getByText("Examples for 6.1.0")).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
     expect(
       within(
@@ -210,24 +211,24 @@ describe("pages and routes", () => {
 
     renderWithProviders(
       await DocumentationVersion({
-        params: Promise.resolve({ version: "6.0.0" }),
+        params: Promise.resolve({ version: "6.1.0" }),
       })
     );
-    expect(screen.getByText("Documentation for 6.0.0")).toBeTruthy();
+    expect(screen.getByText("Documentation for 6.1.0")).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
     expect(screen.getByText(messages.documentation.intro)).toBeTruthy();
     expect(linkHref(messages.documentation.surfaces.plot.title)).toBe(
-      "/documentation/6.0.0/plot",
+      "/documentation/6.1.0/plot",
     );
     cleanup();
 
     renderWithProviders(
       await VersionedPlayground({
-        params: Promise.resolve({ version: "6.0.0" }),
+        params: Promise.resolve({ version: "6.1.0" }),
       })
     );
     await waitFor(() => {
-      expect(screen.getByText("Playground for 6.0.0")).toBeTruthy();
+      expect(screen.getByText("Playground for 6.1.0")).toBeTruthy();
     });
   });
 
@@ -279,7 +280,7 @@ describe("pages and routes", () => {
 
     expect(sitemap().map((entry) => entry.url)).toContain(`${SITE_URL}/usage`);
     expect(sitemap().map((entry) => entry.url)).toContain(
-      `${SITE_URL}/documentation/6.0.0/render-chart`
+      `${SITE_URL}/documentation/6.1.0/render-chart`
     );
     expect(robots()).toMatchObject({
       host: SITE_URL,
@@ -303,20 +304,23 @@ describe("pages and routes", () => {
 
   test("versioned routes expose static params, metadata, redirects, and not-found behavior", async () => {
     expect(generateDocumentationVersionStaticParams()).toEqual([
+      { version: "6.1.0" },
       { version: "6.0.0" },
       { version: "5.4.0" },
     ]);
     expect(generateExamplesStaticParams()).toEqual([
+      { version: "6.1.0" },
       { version: "6.0.0" },
       { version: "5.4.0" },
     ]);
     expect(generatePlaygroundStaticParams()).toEqual([
+      { version: "6.1.0" },
       { version: "6.0.0" },
       { version: "5.4.0" },
     ]);
     expect(generateDocumentationSurfaceStaticParams()).toContainEqual({
       surface: "render-chart",
-      version: "6.0.0",
+      version: "6.1.0",
     });
     expect(generateDocumentationSurfaceStaticParams()).toContainEqual({
       surface: "reference",
@@ -325,11 +329,11 @@ describe("pages and routes", () => {
 
     await expect(
       generateDocumentationVersionMetadata({
-        params: Promise.resolve({ version: "6.0.0" }),
+        params: Promise.resolve({ version: "6.1.0" }),
       }),
     ).resolves.toMatchObject({
-      alternates: { canonical: `${SITE_URL}/documentation/6.0.0` },
-      title: { absolute: `Documentation for 6.0.0 – ${PACKAGE_NAME}` },
+      alternates: { canonical: `${SITE_URL}/documentation/6.1.0` },
+      title: { absolute: `Documentation for 6.1.0 – ${PACKAGE_NAME}` },
     });
     await expect(
       generateDocumentationVersionMetadata({
@@ -346,12 +350,12 @@ describe("pages and routes", () => {
     });
     await expect(
       generateDocumentationSurfaceMetadata({
-        params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "plot", version: "6.1.0" }),
       }),
-    ).resolves.toMatchObject({ title: { absolute: `plot (6.0.0) – ${PACKAGE_NAME}` } });
+    ).resolves.toMatchObject({ title: { absolute: `plot (6.1.0) – ${PACKAGE_NAME}` } });
     await expect(
       generateDocumentationSurfaceMetadata({
-        params: Promise.resolve({ surface: "missing", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "missing", version: "6.1.0" }),
       }),
     ).resolves.toEqual(NOT_FOUND_METADATA);
     await expect(
@@ -364,9 +368,9 @@ describe("pages and routes", () => {
     });
     await expect(
       generateExamplesMetadata({
-        params: Promise.resolve({ version: "6.0.0" }),
+        params: Promise.resolve({ version: "6.1.0" }),
       }),
-    ).resolves.toMatchObject({ title: { absolute: `Examples for 6.0.0 – ${PACKAGE_NAME}` } });
+    ).resolves.toMatchObject({ title: { absolute: `Examples for 6.1.0 – ${PACKAGE_NAME}` } });
     await expect(
       generateExamplesMetadata({
         params: Promise.resolve({ version: "invalid" }),
@@ -387,10 +391,10 @@ describe("pages and routes", () => {
     ).resolves.toEqual(NOT_FOUND_METADATA);
 
     expect(() => Documentation()).toThrow(
-      "NEXT_REDIRECT:/documentation/6.0.0",
+      "NEXT_REDIRECT:/documentation/6.1.0",
     );
-    expect(() => Examples()).toThrow("NEXT_REDIRECT:/examples/6.0.0");
-    expect(() => Playground()).toThrow("NEXT_REDIRECT:/playground/6.0.0");
+    expect(() => Examples()).toThrow("NEXT_REDIRECT:/examples/6.1.0");
+    expect(() => Playground()).toThrow("NEXT_REDIRECT:/playground/6.1.0");
 
     await expect(
       DocumentationVersion({
@@ -399,7 +403,7 @@ describe("pages and routes", () => {
     ).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(
       DocumentationSurface({
-        params: Promise.resolve({ surface: "missing", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "missing", version: "6.1.0" }),
       }),
     ).rejects.toThrow("NEXT_NOT_FOUND");
     await expect(
@@ -419,16 +423,20 @@ describe("pages and routes", () => {
       }),
     );
     expect(
-      screen.getByText(messages.documentation.historicalGeneratedNotice),
+      screen.getByText(
+        formatMessage(messages.documentation.historicalGeneratedNotice, {
+          version: "5.4.0",
+        }),
+      ),
     ).toBeTruthy();
     cleanup();
 
     renderWithProviders(
       await DocumentationSurface({
-        params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "plot", version: "6.1.0" }),
       }),
     );
-    expect(screen.getByText("plot (6.0.0)")).toBeTruthy();
+    expect(screen.getByText("plot (6.1.0)")).toBeTruthy();
     cleanup();
 
     renderWithProviders(
@@ -442,7 +450,7 @@ describe("pages and routes", () => {
 
 
   test("renders complete generated API documentation surfaces", async () => {
-    const plot = API_DOCS_BY_VERSION["6.0.0"].find(
+    const plot = API_DOCS_BY_VERSION["6.1.0"].find(
       (surface) => surface.id === "plot",
     );
     expect(plot).toBeTruthy();
@@ -455,7 +463,7 @@ describe("pages and routes", () => {
     // The library's ApiSurfaceReference with the site's catalog wording.
     renderWithProviders(
       await DocumentationSurface({
-        params: Promise.resolve({ surface: "plot", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "plot", version: "6.1.0" }),
       }),
     );
     const sections = within(
@@ -507,7 +515,7 @@ describe("pages and routes", () => {
 
     renderWithProviders(
       await DocumentationSurface({
-        params: Promise.resolve({ surface: "reference", version: "6.0.0" }),
+        params: Promise.resolve({ surface: "reference", version: "6.1.0" }),
       }),
     );
     expect(
@@ -556,10 +564,36 @@ describe("pages and routes", () => {
   });
 });
 
+describe("archived 6.0.0 pages", () => {
+  test("examples show every method with the output recorded from 6.0.0", async () => {
+    renderWithProviders(
+      await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) })
+    );
+
+    expect(screen.getByText("Examples for 6.0.0")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "heatmap" })).toBeTruthy();
+    screen.getAllByText(messages.examples.openInPlayground).forEach((label) => {
+      expect(label.closest("a")?.getAttribute("href")).toMatch(
+        /^\/playground\/6\.0\.0\?input=/
+      );
+    });
+  });
+
+  test("the reference guide keeps the wording of the full API", async () => {
+    await expect(
+      generateDocumentationSurfaceMetadata({
+        params: Promise.resolve({ surface: "reference", version: "6.0.0" }),
+      }),
+    ).resolves.toMatchObject({
+      description: messages.documentation.surfaces.reference.description,
+    });
+  });
+});
+
 describe("examples page", () => {
   test("every copy button on the examples page has its own name", async () => {
     render(
-      await VersionedExamples({ params: Promise.resolve({ version: "6.0.0" }) }),
+      await VersionedExamples({ params: Promise.resolve({ version: "6.1.0" }) }),
     );
     const names = screen
       .getAllByRole("button", { name: /^Copy / })
@@ -773,14 +807,14 @@ describe("site shell and components", () => {
     expect(linkHref(messages.home.primaryAction)).toBe("/playground/5.4.0");
     expect(linkHref(messages.home.secondaryAction)).toBe(SITE_ROUTES.usage);
     act(() => {
-      libraryVersionStore.set("6.0.0");
+      libraryVersionStore.set("6.1.0");
     });
-    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.0.0");
+    expect(linkHref(messages.home.primaryAction)).toBe("/playground/6.1.0");
     libraryVersionStore.reset();
   });
 
   test("the library install command follows the version chosen in the picker", () => {
-    expect(packageSpecForVersion("6.0.0")).toBe("simple-ascii-chart");
+    expect(packageSpecForVersion("6.1.0")).toBe("simple-ascii-chart");
     expect(packageSpecForVersion("5.4.0")).toBe("simple-ascii-chart@5.4.0");
 
     act(() => {
@@ -792,7 +826,7 @@ describe("site shell and components", () => {
     );
 
     act(() => {
-      libraryVersionStore.set("6.0.0");
+      libraryVersionStore.set("6.1.0");
     });
     expect(container.querySelector("pre")?.textContent).toBe("npm install simple-ascii-chart");
     libraryVersionStore.reset();
@@ -802,8 +836,8 @@ describe("site shell and components", () => {
     libraryVersionStore.set("5.4.0");
     expect(libraryVersionStore.getSnapshot()).toBe("5.4.0");
     localStorage.setItem(libraryVersionStore.key, "7.0.0");
-    expect(libraryVersionStore.getSnapshot()).toBe("6.0.0");
-    expect(libraryVersionStore.getServerSnapshot()).toBe("6.0.0");
+    expect(libraryVersionStore.getSnapshot()).toBe("6.1.0");
+    expect(libraryVersionStore.getServerSnapshot()).toBe("6.1.0");
     libraryVersionStore.reset();
   });
 });
@@ -1017,7 +1051,7 @@ describe("playground components and hooks", () => {
         input={[[1, 1]]}
         limited
         options={{ height: 4, width: 12 }}
-        version="6.0.0"
+        version="6.1.0"
       />
     );
 
@@ -1072,7 +1106,7 @@ describe("playground components and hooks", () => {
       <DynamicEditablePlot
         input={[[1, 1]]}
         options={{ height: 4, width: 12 }}
-        version="6.0.0"
+        version="6.1.0"
       />
     );
 
@@ -1097,7 +1131,7 @@ describe("playground components and hooks", () => {
       <EditablePlot
         input={[[1, 1]]}
         options={{ height: 4, width: 12 }}
-        version="6.0.0"
+        version="6.1.0"
       />
     );
 

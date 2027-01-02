@@ -5,7 +5,14 @@ import nextTypescript from "eslint-config-next/typescript";
 // hooks, a11y, import, @next/next) plus the TypeScript rules.
 const config = [
   {
-    ignores: [".next/**", "node_modules/**", "app/generated/**", "coverage/**"],
+    ignores: [
+      ".next/**",
+      "node_modules/**",
+      "app/generated/**",
+      "coverage/**",
+      // Published declarations of old releases, kept as they are.
+      "docs/versions/**",
+    ],
   },
   ...nextVitals,
   ...nextTypescript,
