@@ -54,10 +54,12 @@ test("latest declarations come from the installed package and historical ones fr
     getApiDocsConfig("5.4.0").surfaces.map(({ id }) => id),
     ["plot", "reference"],
   );
-  assert.deepEqual(
-    getApiDocsConfig(LATEST_DOCUMENTATION_VERSION).surfaces.map(({ id }) => id),
-    API_DOC_SURFACES,
-  );
+  ["6.0.0", LATEST_DOCUMENTATION_VERSION].forEach((version) => {
+    assert.deepEqual(
+      getApiDocsConfig(version).surfaces.map(({ id }) => id),
+      API_DOC_SURFACES,
+    );
+  });
 });
 
 test("generateApiDocs covers every task-first documentation surface", () => {
@@ -78,6 +80,15 @@ test("generateApiDocs covers every task-first documentation surface", () => {
       "histogram",
     ],
   );
+});
+
+test("6.0.0 snapshot keeps its own terminal output", () => {
+  const outputOf = (version) =>
+    generateApiDocs({ version }).find(({ id }) => id === "plot").examples[0]
+      .output;
+
+  assert.ok(outputOf("6.0.0").length > 0);
+  assert.notEqual(outputOf("6.0.0"), outputOf(LATEST_DOCUMENTATION_VERSION));
 });
 
 test("5.4.0 snapshot preserves its smaller historical API", () => {

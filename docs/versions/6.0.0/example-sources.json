@@ -1,0 +1,434 @@
+{
+  "basicWidthHeight": {
+    "method": "plot",
+    "source": "plot([\n  [1, 2],\n  [2, 4],\n  [3, 6],\n  [4, 8]\n], { width: 30, height: 15 });"
+  },
+  "logarithmicScale": {
+    "method": "plot",
+    "source": "plot([\n  [0, 0],\n  [1, 0.6931471805599453],\n  [2, 1.0986122886681096],\n  [3, 1.3862943611198906],\n  [4, 1.6094379124341003],\n  [5, 1.791759469228055],\n  [6, 1.9459101490553132],\n  [7, 2.0794415416798357],\n  [8, 2.1972245773362196],\n  [9, 2.302585092994046],\n  [10, 2.3978952727983707],\n  [11, 2.4849066497880004],\n  [12, 2.5649493574615367],\n  [13, 2.639057329615259],\n  [14, 2.70805020110221]\n], { width: 35, height: 15 });"
+  },
+  "exponentialGrowth": {
+    "method": "plot",
+    "source": "plot([\n  [0, 1],\n  [1, 1.4142135623730951],\n  [2, 2],\n  [3, 2.8284271247461903],\n  [4, 4],\n  [5, 5.656854249492381],\n  [6, 8],\n  [7, 11.313708498984761],\n  [8, 16],\n  [9, 22.627416997969522],\n  [10, 32],\n  [11, 45.254833995939045],\n  [12, 64],\n  [13, 90.50966799187809],\n  [14, 128]\n], { width: 35, height: 15 });"
+  },
+  "areaFill": {
+    "method": "plot",
+    "source": "plot([\n  [0, 1],\n  [1, 1.5],\n  [2, 2],\n  [3, 2.5],\n  [4, 3],\n  [5, 3.5]\n], { width: 20, height: 10, fillArea: true });"
+  },
+  "customThresholds": {
+    "method": "plot",
+    "source": "plot([\n  [1, 2],\n  [2, 5],\n  [3, 8],\n  [4, 3],\n  [5, 7],\n  [6, 1]\n], {\n  width: 30,\n  height: 10,\n  thresholds: [\n    { y: 5 },\n    { x: 3 }\n  ]\n});"
+  },
+  "withPoints": {
+    "method": "plot",
+    "source": "plot([\n  [1, 2],\n  [2, 5],\n  [3, 8],\n  [4, 3],\n  [5, 7],\n  [6, 1]\n], {\n  width: 30,\n  height: 10,\n  points: [\n    { y: 5, x: 2 },\n    { x: 3, y: 2 }\n  ]\n});"
+  },
+  "customAxisCenter": {
+    "method": "plot",
+    "source": "plot([\n  [-3, -1],\n  [-2, 0],\n  [-1, 1],\n  [0, 2],\n  [1, 3],\n  [2, 5],\n  [3, 7]\n], {\n  width: 30,\n  height: 10,\n  axisCenter: [0, 0]\n});"
+  },
+  "barChart": {
+    "method": "plot",
+    "source": "plot([\n  [-3, -1],\n  [-2, 0],\n  [-1, 1],\n  [0, 2],\n  [1, 3],\n  [2, 5],\n  [3, -7]\n], {\n  mode: \"bar\",\n  width: 30,\n  height: 20,\n  axisCenter: [0, 0]\n});"
+  },
+  "horizontalBarChart": {
+    "method": "plot",
+    "source": "plot([\n  [-3, -1],\n  [-2, 0],\n  [-1, 1],\n  [0, 2],\n  [1, 3],\n  [2, 5]\n], {\n  mode: \"horizontalBar\",\n  width: 30,\n  height: 20,\n  axisCenter: [0, 0]\n});"
+  },
+  "titleAndLabels": {
+    "method": "plot",
+    "source": "plot([\n  [0, 1],\n  [1, 2],\n  [2, 4],\n  [3, 9],\n  [4, 16],\n  [5, 25]\n], {\n  width: 30,\n  height: 10,\n  title: \"Sample Plot\",\n  xLabel: \"X-Axis\",\n  yLabel: \"Y-Axis\"\n});"
+  },
+  "legend": {
+    "method": "plot",
+    "source": "plot([\n  [\n    [0, 1],\n    [1, 2],\n    [2, 4]\n  ],\n  [\n    [0, 1],\n    [1, 3],\n    [2, 6]\n  ]\n], {\n  width: 30,\n  height: 10,\n  legend: {\n    position: \"bottom\",\n    series: [\"Series 1\", \"Series 2\"]\n  }\n});"
+  },
+  "complexLegend": {
+    "method": "plot",
+    "source": "plot([\n  [\n    [0, 1],\n    [1, 2],\n    [2, 4]\n  ],\n  [\n    [0, 1],\n    [1, 3],\n    [2, 6]\n  ]\n], {\n  title: \"Legend\",\n  width: 30,\n  points: [\n    { x: 1, y: 2 },\n    { x: 2, y: 4 }\n  ],\n  thresholds: [\n    { x: 1, y: 2 }\n  ],\n  height: 10,\n  legend: {\n    position: \"right\",\n    series: [\"S1\", \"S2\"],\n    thresholds: [\"T1\"],\n    points: [\"P1\", \"P2\"]\n  }\n});"
+  },
+  "singleSeriesBarChart": {
+    "method": "plot",
+    "source": "plot([\n  [\n    [0, 1],\n    [1, 2],\n    [2, 4]\n  ]\n], { width: 30, mode: \"bar\", height: 10 });"
+  },
+  "negativeBarChart": {
+    "method": "plot",
+    "source": "plot([\n  [\n    [0, 1],\n    [1, 2],\n    [2, 4],\n    [3, -4],\n    [4, -2]\n  ]\n], {\n  width: 30,\n  mode: \"bar\",\n  height: 10,\n  axisCenter: [0, 0]\n});"
+  },
+  "singleSeriesHorizontalBarChart": {
+    "method": "plot",
+    "source": "plot([\n  [\n    [0, 1],\n    [1, 2],\n    [2, 4]\n  ]\n], { width: 30, mode: \"horizontalBar\", height: 10 });"
+  },
+  "customFormatter": {
+    "method": "plot",
+    "source": "plot([\n  [0, 1],\n  [1, 4],\n  [2, 9],\n  [3, 16],\n  [4, 25]\n], {\n  width: 30,\n  height: 10,\n  formatter: (value, { axis }) => axis === \"x\" ? String.fromCharCode(65 + value) : value\n});"
+  },
+  "structuredLine": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 9,\n  series: [\n    {\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"requests\",\n      name: \"Requests\"\n    }\n  ],\n  title: \"Request volume\",\n  width: 34\n});"
+  },
+  "structuredCategories": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 9,\n  series: [\n    {\n      data: [\n        [\"Mon\", 4],\n        [\"Tue\", 7],\n        [\"Wed\", 5],\n        [\"Thu\", 9]\n      ],\n      id: \"deployments\"\n    }\n  ],\n  width: 36,\n  xAxis: { label: \"weekday\", scale: \"band\" },\n  yAxis: { label: \"deployments\" }\n});"
+  },
+  "structuredMixedSeries": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 10,\n  legend: { position: \"bottom\", series: true },\n  series: [\n    {\n      data: [\n        [\"Mon\", 4],\n        [\"Tue\", 7],\n        [\"Wed\", 5],\n        [\"Thu\", 9]\n      ],\n      id: \"actual\",\n      mode: \"bar\"\n    },\n    {\n      data: [\n        [\"Mon\", 5],\n        [\"Tue\", 6],\n        [\"Wed\", 7],\n        [\"Thu\", 8]\n      ],\n      id: \"target\",\n      interpolation: \"linear\"\n    }\n  ],\n  width: 40,\n  xAxis: { scale: \"band\" }\n});"
+  },
+  "structuredGroupedBars": {
+    "method": "renderChart",
+    "source": "renderChart({\n  barLayout: \"grouped\",\n  height: 10,\n  series: [\n    {\n      data: [\n        [\"Mon\", 4],\n        [\"Tue\", 7],\n        [\"Wed\", 5],\n        [\"Thu\", 9]\n      ],\n      id: \"web\",\n      mode: \"bar\"\n    },\n    {\n      data: [\n        [\"Mon\", 3],\n        [\"Tue\", 5],\n        [\"Wed\", 6],\n        [\"Thu\", 4]\n      ],\n      id: \"mobile\",\n      mode: \"bar\"\n    }\n  ],\n  valueLabels: true,\n  width: 42,\n  xAxis: { scale: \"band\" }\n});"
+  },
+  "structuredStackedBars": {
+    "method": "renderChart",
+    "source": "renderChart({\n  barLayout: \"stacked\",\n  height: 10,\n  legend: { position: \"bottom\", series: true },\n  series: [\n    {\n      data: [\n        [\"Mon\", 4],\n        [\"Tue\", 7],\n        [\"Wed\", 5],\n        [\"Thu\", 9]\n      ],\n      id: \"cached\",\n      mode: \"bar\"\n    },\n    {\n      data: [\n        [\"Mon\", 2],\n        [\"Tue\", 3],\n        [\"Wed\", 2],\n        [\"Thu\", 4]\n      ],\n      id: \"uncached\",\n      mode: \"bar\"\n    }\n  ],\n  width: 42,\n  xAxis: { scale: \"band\" }\n});"
+  },
+  "structuredSecondaryAxis": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 10,\n  legend: { position: \"bottom\", series: true },\n  secondaryYAxis: {\n    domain: [0, 10],\n    label: \"errors\"\n  },\n  series: [\n    {\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"latency\",\n      name: \"Latency\"\n    },\n    {\n      data: [\n        [0, 1],\n        [1, 4],\n        [2, 2],\n        [3, 6]\n      ],\n      id: \"errors\",\n      name: \"Errors\",\n      yAxis: \"secondary\"\n    }\n  ],\n  width: 42,\n  yAxis: {\n    domain: [0, 10],\n    label: \"milliseconds\"\n  }\n});"
+  },
+  "structuredAnnotations": {
+    "method": "renderChart",
+    "source": "renderChart({\n  annotations: [\n    { axis: \"y\", from: 6, id: \"warning-zone\", to: 8, type: \"span\" },\n    { id: \"peak\", text: \"peak\", type: \"text\", x: 3, y: 8 },\n    {\n      from: [0, 2],\n      id: \"trend\",\n      to: [3, 8],\n      type: \"arrow\"\n    },\n    { id: \"variance\", type: \"errorBar\", x: 1, y: 5, yError: 1 }\n  ],\n  height: 11,\n  series: [\n    {\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"requests\"\n    }\n  ],\n  width: 42,\n  yAxis: {\n    domain: [0, 10]\n  }\n});"
+  },
+  "structuredThresholdsPoints": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 10,\n  legend: {\n    points: true,\n    position: \"bottom\",\n    series: true,\n    thresholds: true\n  },\n  points: [\n    { id: \"release\", name: \"Release\", x: 2, y: 3 }\n  ],\n  series: [\n    {\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"requests\"\n    }\n  ],\n  thresholds: [\n    { id: \"limit\", name: \"Limit\", y: 6 }\n  ],\n  width: 40\n});"
+  },
+  "structuredBraille": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 8,\n  renderer: \"braille\",\n  series: [\n    {\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"smooth\",\n      interpolation: \"linear\"\n    }\n  ],\n  width: 32\n});"
+  },
+  "structuredGradient": {
+    "method": "renderChart",
+    "source": "renderChart({\n  height: 9,\n  series: [\n    {\n      coloring: {\n        by: \"y\",\n        colors: [\"ansiBlue\", \"ansiCyan\", \"ansiGreen\"],\n        domain: [0, 8],\n        type: \"gradient\"\n      },\n      data: [\n        [0, 2],\n        [1, 5],\n        [2, 3],\n        [3, 8]\n      ],\n      id: \"gradient\"\n    }\n  ],\n  width: 34\n});"
+  },
+  "candlestickBasic": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ]\n});"
+  },
+  "candlestickTitle": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  title: \"Daily OHLC\",\n  width: 34\n});"
+  },
+  "candlestickColors": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  style: {\n    falling: { color: \"ansiRed\" },\n    rising: { color: \"ansiGreen\" }\n  },\n  width: 34\n});"
+  },
+  "candlestickSymbols": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  style: {\n    falling: { symbol: \"▼\" },\n    rising: { symbol: \"▲\" },\n    wick: \"│\"\n  },\n  width: 34\n});"
+  },
+  "candlestickThresholds": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  thresholds: [\n    { id: \"target\", name: \"Target\", y: 110 },\n    { id: \"midpoint\", name: \"Midpoint\", x: 2 }\n  ],\n  width: 36\n});"
+  },
+  "candlestickAxes": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  width: 38,\n  xAxis: { label: \"session\", ticks: 4 },\n  yAxis: {\n    domain: [90, 120],\n    label: \"price\",\n    ticks: 4\n  }\n});"
+  },
+  "candlestickUnchanged": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 108, 96, 100],\n    [1, 100, 112, 98, 107],\n    [2, 107, 109, 101, 103]\n  ],\n  height: 10,\n  style: {\n    unchanged: { symbol: \"═\" }\n  },\n  width: 32\n});"
+  },
+  "candlestickCompact": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 6,\n  width: 24\n});"
+  },
+  "candlestickWide": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 52\n});"
+  },
+  "candlestickTall": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 16,\n  width: 32\n});"
+  },
+  "candlestickRisingRun": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 10, 13, 9, 12],\n    [1, 12, 16, 11, 15],\n    [2, 15, 19, 14, 18],\n    [3, 18, 22, 17, 21]\n  ],\n  height: 9,\n  width: 32\n});"
+  },
+  "candlestickFallingRun": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 21, 22, 17, 18],\n    [1, 18, 19, 14, 15],\n    [2, 15, 16, 11, 12],\n    [3, 12, 13, 8, 9]\n  ],\n  height: 9,\n  width: 32\n});"
+  },
+  "candlestickMonochrome": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  style: {\n    falling: { color: \"ansiWhite\", symbol: \"█\" },\n    rising: { color: \"ansiWhite\", symbol: \"░\" },\n    unchanged: { color: \"ansiWhite\", symbol: \"─\" }\n  },\n  width: 34\n});"
+  },
+  "candlestickBrightColors": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  style: {\n    falling: { color: \"ansiBrightRed\" },\n    rising: { color: \"ansiBrightGreen\" },\n    unchanged: { color: \"ansiBrightYellow\" }\n  },\n  width: 34\n});"
+  },
+  "candlestickSharedSymbols": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  symbols: {\n    candlestick: {\n      falling: \"F\",\n      rising: \"R\",\n      unchanged: \"U\",\n      wick: \"|\"\n    }\n  },\n  width: 34\n});"
+  },
+  "candlestickHiddenXAxis": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 34,\n  xAxis: { hidden: true }\n});"
+  },
+  "candlestickHiddenYAxis": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 34,\n  yAxis: { hidden: true }\n});"
+  },
+  "candlestickHiddenXTicks": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 34,\n  xAxis: { hideTicks: true, label: \"session\" }\n});"
+  },
+  "candlestickShownYLabels": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 38,\n  yAxis: { showTickLabel: true, ticks: 5 }\n});"
+  },
+  "candlestickExactXTicks": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 34,\n  xAxis: {\n    ticks: [0, 2, 3]\n  }\n});"
+  },
+  "candlestickExactYTicks": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 36,\n  yAxis: {\n    domain: [90, 120],\n    ticks: [90, 100, 110, 120]\n  }\n});"
+  },
+  "candlestickColoredXAxis": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 34,\n  xAxis: { color: \"ansiCyan\", label: \"session\" }\n});"
+  },
+  "candlestickColoredYAxis": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 9,\n  width: 36,\n  yAxis: { color: \"ansiMagenta\", label: \"price\" }\n});"
+  },
+  "candlestickColoredThresholds": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 100, 112, 96, 108],\n    [1, 108, 114, 102, 105],\n    [2, 105, 117, 101, 115],\n    [3, 115, 118, 107, 110]\n  ],\n  height: 10,\n  thresholds: [\n    { color: \"ansiGreen\", id: \"support\", y: 100 },\n    { color: \"ansiRed\", id: \"resistance\", y: 115 },\n    { color: \"ansiCyan\", id: \"event\", x: 2 }\n  ],\n  width: 40\n});"
+  },
+  "candlestickNarrowRange": {
+    "method": "candlestick",
+    "source": "candlestick({\n  data: [\n    [0, 10.2, 10.8, 10.1, 10.6],\n    [1, 10.6, 11.1, 10.4, 10.9],\n    [2, 10.9, 11.2, 10.5, 10.7],\n    [3, 10.7, 11.4, 10.6, 11.3]\n  ],\n  height: 10,\n  width: 38,\n  yAxis: {\n    domain: [10, 11.5],\n    showTickLabel: true\n  }\n});"
+  },
+  "heatmapStatus": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pass\", \"fail\"],\n    [\"pass\", \"pending\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ]\n});"
+  },
+  "heatmapLabels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"Linux\", \"macOS\", \"Windows\"],\n  data: [\n    [\"pass\", \"pass\", \"fail\"],\n    [\"pass\", \"pending\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ],\n  rows: [\"Node 22\", \"Node 24\"],\n  title: \"Build matrix\"\n});"
+  },
+  "heatmapLegend": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"ready\", \"busy\", \"offline\"]\n  ],\n  legend: true,\n  levels: [\n    { color: \"ansiGreen\", label: \"Ready\", value: \"ready\" },\n    { color: \"ansiYellow\", label: \"Busy\", value: \"busy\" },\n    { color: \"ansiRed\", label: \"Offline\", value: \"offline\" }\n  ]\n});"
+  },
+  "heatmapMissingValues": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [1, null, 2],\n    [2, 1, null]\n  ],\n  levels: [\n    { symbol: \"·\", value: 1 },\n    { symbol: \"#\", value: 2 }\n  ],\n  symbols: { empty: \"?\", gap: \" | \" }\n});"
+  },
+  "heatmapNumericLevels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"P50\", \"P95\", \"P99\"],\n  data: [\n    [1, 2, 3],\n    [2, 3, 3]\n  ],\n  levels: [\n    { label: \"Low\", symbol: \"░\", value: 1 },\n    { label: \"Medium\", symbol: \"▒\", value: 2 },\n    { label: \"High\", symbol: \"▓\", value: 3 }\n  ],\n  rows: [\"API\", \"Worker\"]\n});"
+  },
+  "heatmapThreshold": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [42, 68, 83],\n    [35, 79, null]\n  ],\n  threshold: {\n    aboveColor: \"ansiBrightRed\",\n    belowColor: \"ansiCyan\",\n    value: 80\n  }\n});"
+  },
+  "heatmapThresholdLegend": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"CPU\", \"RAM\", \"Disk\"],\n  data: [\n    [45, 72, 91],\n    [63, 88, 54]\n  ],\n  legend: true,\n  rows: [\"web\", \"worker\"],\n  threshold: {\n    aboveColor: \"ansiRed\",\n    aboveLabel: \"Alert\",\n    aboveSymbol: \"!\",\n    belowColor: \"ansiGreen\",\n    belowLabel: \"Healthy\",\n    belowSymbol: \"·\",\n    value: 80\n  },\n  title: \"Resource health\"\n});"
+  },
+  "heatmapTitleOnly": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ],\n  title: \"CI status\"\n});"
+  },
+  "heatmapColumnsOnly": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"Linux\", \"macOS\", \"Windows\"],\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ]\n});"
+  },
+  "heatmapRowsOnly": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ],\n  rows: [\"stable\", \"canary\"]\n});"
+  },
+  "heatmapCustomCell": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [1, 2, 1],\n    [2, 2, 1]\n  ],\n  levels: [\n    { value: 1 },\n    { value: 2 }\n  ],\n  symbols: { cell: \"◆\" }\n});"
+  },
+  "heatmapCustomEmpty": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"on\", null, \"off\"],\n    [null, \"on\", \"on\"]\n  ],\n  levels: [\n    { symbol: \"+\", value: \"on\" },\n    { symbol: \"-\", value: \"off\" }\n  ],\n  symbols: { empty: \"?\" }\n});"
+  },
+  "heatmapTightGap": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ],\n  symbols: { gap: \"\" }\n});"
+  },
+  "heatmapWideGap": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { symbol: \"●\", value: \"pass\" },\n    { symbol: \"○\", value: \"pending\" },\n    { symbol: \"×\", value: \"fail\" }\n  ],\n  symbols: { gap: \" | \" }\n});"
+  },
+  "heatmapCategoricalColors": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  levels: [\n    { color: \"ansiGreen\", symbol: \"●\", value: \"pass\" },\n    { color: \"ansiYellow\", symbol: \"○\", value: \"pending\" },\n    { color: \"ansiRed\", symbol: \"×\", value: \"fail\" }\n  ]\n});"
+  },
+  "heatmapCategoricalLabels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [\"pass\", \"pending\", \"fail\"],\n    [\"pending\", \"pass\", \"pass\"]\n  ],\n  legend: true,\n  levels: [\n    { label: \"Passed\", symbol: \"●\", value: \"pass\" },\n    { label: \"Pending\", symbol: \"○\", value: \"pending\" },\n    { label: \"Failed\", symbol: \"×\", value: \"fail\" }\n  ]\n});"
+  },
+  "heatmapSingleRow": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"API\", \"Web\", \"Worker\", \"Queue\"],\n  data: [\n    [\"up\", \"up\", \"down\", \"up\"]\n  ],\n  levels: [\n    { symbol: \"▲\", value: \"up\" },\n    { symbol: \"▼\", value: \"down\" }\n  ],\n  rows: [\"prod\"]\n});"
+  },
+  "heatmapSingleColumn": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"Status\"],\n  data: [\n    [\"up\"],\n    [\"down\"],\n    [\"up\"]\n  ],\n  levels: [\n    { symbol: \"▲\", value: \"up\" },\n    { symbol: \"▼\", value: \"down\" }\n  ],\n  rows: [\"API\", \"Web\", \"Worker\"]\n});"
+  },
+  "heatmapBinaryLevels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [0, 1, 0, 1],\n    [1, 1, 0, 0]\n  ],\n  levels: [\n    { label: \"Off\", symbol: \"·\", value: 0 },\n    { label: \"On\", symbol: \"█\", value: 1 }\n  ],\n  legend: true\n});"
+  },
+  "heatmapColoredNumericLevels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [1, 2, 3, 4],\n    [4, 3, 2, 1]\n  ],\n  levels: [\n    { color: \"ansiBlue\", symbol: \"░\", value: 1 },\n    { color: \"ansiCyan\", symbol: \"▒\", value: 2 },\n    { color: \"ansiYellow\", symbol: \"▓\", value: 3 },\n    { color: \"ansiRed\", symbol: \"█\", value: 4 }\n  ]\n});"
+  },
+  "heatmapThresholdSymbols": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [12, 55, 87],\n    [91, 38, 64]\n  ],\n  threshold: {\n    aboveColor: \"ansiRed\",\n    aboveSymbol: \"!\",\n    belowColor: \"ansiGreen\",\n    belowSymbol: \".\",\n    value: 75\n  }\n});"
+  },
+  "heatmapThresholdLabels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [20, 49, 50, 80]\n  ],\n  legend: true,\n  threshold: {\n    aboveColor: \"ansiYellow\",\n    aboveLabel: \"Warm\",\n    belowColor: \"ansiBlue\",\n    belowLabel: \"Cool\",\n    value: 50\n  }\n});"
+  },
+  "heatmapThresholdNulls": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [10, null, 90],\n    [null, 70, 30]\n  ],\n  symbols: { empty: \"?\" },\n  threshold: {\n    aboveColor: \"ansiMagenta\",\n    belowColor: \"ansiCyan\",\n    value: 60\n  }\n});"
+  },
+  "heatmapThresholdGridLabels": {
+    "method": "heatmap",
+    "source": "heatmap({\n  columns: [\"CPU\", \"RAM\", \"Disk\"],\n  data: [\n    [42, 81, 65],\n    [75, 52, 93]\n  ],\n  rows: [\"web\", \"worker\"],\n  threshold: {\n    aboveColor: \"ansiRed\",\n    belowColor: \"ansiGreen\",\n    value: 80\n  },\n  title: \"Capacity\"\n});"
+  },
+  "heatmapThresholdBoundary": {
+    "method": "heatmap",
+    "source": "heatmap({\n  data: [\n    [49.9, 50, 50.1]\n  ],\n  legend: true,\n  threshold: {\n    aboveColor: \"ansiBrightRed\",\n    aboveLabel: \"At or above\",\n    belowColor: \"ansiBrightGreen\",\n    belowLabel: \"Below\",\n    value: 50\n  }\n});"
+  },
+  "sparklineBasic": {
+    "method": "sparkline",
+    "source": "sparkline([1, 3, 2, 5, 4, 8]);"
+  },
+  "sparklineNegative": {
+    "method": "sparkline",
+    "source": "sparkline([-8, -3, -6, 0, 4, 2]);"
+  },
+  "sparklineConstant": {
+    "method": "sparkline",
+    "source": "sparkline([7, 7, 7, 7, 7]);"
+  },
+  "sparklineGaps": {
+    "method": "sparkline",
+    "source": "sparkline([1, null, 3, 5, null, 2], {\n  symbols: { empty: \"·\" }\n});"
+  },
+  "sparklineColor": {
+    "method": "sparkline",
+    "source": "sparkline([2, 4, 6, 8, 5], { color: \"ansiCyan\" });"
+  },
+  "sparklinePalette": {
+    "method": "sparkline",
+    "source": "sparkline([1, 2, 3, 4, 5], {\n  color: [\"ansiBlue\", \"ansiCyan\", \"ansiGreen\", \"ansiYellow\", \"ansiRed\"]\n});"
+  },
+  "sparklineThreshold": {
+    "method": "sparkline",
+    "source": "sparkline([42, 61, 79, 83, 55], {\n  threshold: {\n    aboveColor: \"ansiRed\",\n    belowColor: \"ansiGreen\",\n    value: 80\n  }\n});"
+  },
+  "sparklineSymbols": {
+    "method": "sparkline",
+    "source": "sparkline([0, 2, 4, 6, 8, null], {\n  symbols: {\n    empty: \"?\",\n    levels: [\".\", \":\", \"-\", \"=\", \"+\", \"*\", \"#\", \"@\"]\n  }\n});"
+  },
+  "sparklineAscending": {
+    "method": "sparkline",
+    "source": "sparkline([1, 2, 3, 4, 5, 6, 7, 8]);"
+  },
+  "sparklineDescending": {
+    "method": "sparkline",
+    "source": "sparkline([8, 7, 6, 5, 4, 3, 2, 1]);"
+  },
+  "sparklineWave": {
+    "method": "sparkline",
+    "source": "sparkline([0, 4, 8, 4, 0, -4, -8, -4, 0]);"
+  },
+  "sparklineSpikes": {
+    "method": "sparkline",
+    "source": "sparkline([1, 1, 9, 1, 1, 7, 1, 1, 10]);"
+  },
+  "sparklineFractions": {
+    "method": "sparkline",
+    "source": "sparkline([0.1, 0.25, 0.2, 0.75, 0.5, 1]);"
+  },
+  "sparklineLargeValues": {
+    "method": "sparkline",
+    "source": "sparkline([1000, 25000, 8000, 90000, 50000]);"
+  },
+  "sparklineTinyValues": {
+    "method": "sparkline",
+    "source": "sparkline([0.0001, 0.0003, 0.0002, 0.0008, 0.0005]);"
+  },
+  "sparklineSingleValue": {
+    "method": "sparkline",
+    "source": "sparkline([5]);"
+  },
+  "sparklineTwoValues": {
+    "method": "sparkline",
+    "source": "sparkline([10, 20]);"
+  },
+  "sparklineAlternatingGaps": {
+    "method": "sparkline",
+    "source": "sparkline([1, null, 2, null, 3, null, 4]);"
+  },
+  "sparklineDashGaps": {
+    "method": "sparkline",
+    "source": "sparkline([3, null, 6, null, 9], {\n  symbols: { empty: \"-\" }\n});"
+  },
+  "sparklineAsciiLevels": {
+    "method": "sparkline",
+    "source": "sparkline([0, 1, 2, 3, 4, 5, 6, 7], {\n  symbols: {\n    levels: [\".\", \":\", \"-\", \"=\", \"+\", \"*\", \"#\", \"@\"]\n  }\n});"
+  },
+  "sparklineRed": {
+    "method": "sparkline",
+    "source": "sparkline([2, 5, 3, 8, 6], { color: \"ansiRed\" });"
+  },
+  "sparklineAlternatingPalette": {
+    "method": "sparkline",
+    "source": "sparkline([1, 3, 2, 5, 4, 7], {\n  color: [\n    \"ansiBlue\", \"ansiYellow\", \"ansiBlue\", \"ansiYellow\", \"ansiBlue\",\n    \"ansiYellow\"\n  ]\n});"
+  },
+  "sparklinePartialPalette": {
+    "method": "sparkline",
+    "source": "sparkline([1, 2, 3, 4, 5], {\n  color: [\"ansiGreen\", undefined, \"ansiYellow\", undefined, \"ansiRed\"]\n});"
+  },
+  "sparklineZeroThreshold": {
+    "method": "sparkline",
+    "source": "sparkline([-5, -1, 0, 1, 5], {\n  threshold: {\n    aboveColor: \"ansiGreen\",\n    belowColor: \"ansiRed\",\n    value: 0\n  }\n});"
+  },
+  "sparklineNegativeThreshold": {
+    "method": "sparkline",
+    "source": "sparkline([-10, -7, -5, -3, 0], {\n  threshold: {\n    aboveColor: \"ansiCyan\",\n    belowColor: \"ansiMagenta\",\n    value: -5\n  }\n});"
+  },
+  "sparklineExactThreshold": {
+    "method": "sparkline",
+    "source": "sparkline([49, 50, 51, 50, 49], {\n  threshold: {\n    aboveColor: \"ansiBrightRed\",\n    belowColor: \"ansiBrightGreen\",\n    value: 50\n  }\n});"
+  },
+  "histogramAutomaticBins": {
+    "method": "histogram",
+    "source": "histogram([1, 1, 2, 2, 2, 4, 5, 8, 8, 9]);"
+  },
+  "histogramThreeBins": {
+    "method": "histogram",
+    "source": "histogram([1, 1, 2, 2, 2, 4, 5, 8, 8, 9], { binCount: 3 });"
+  },
+  "histogramManyBins": {
+    "method": "histogram",
+    "source": "histogram([3, 4, 4, 5, 7, 8, 9, 9, 10, 12, 13, 15], { binCount: 6 });"
+  },
+  "histogramNegativeValues": {
+    "method": "histogram",
+    "source": "histogram([-9, -7, -4, -4, -1, 0, 2, 5], { binCount: 4 });"
+  },
+  "histogramConstantValues": {
+    "method": "histogram",
+    "source": "histogram([5, 5, 5, 5, 5], { binCount: 5 });"
+  },
+  "histogramPrecounted": {
+    "method": "histogram",
+    "source": "histogram([\n  [1, 3],\n  [2, 5],\n  [1, 2],\n  [4, 1]\n]);"
+  }
+}

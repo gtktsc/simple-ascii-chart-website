@@ -43,7 +43,7 @@ export type GeneratedApiSurface = {
 };
 
 export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
-  "6.0.0": [
+  "6.1.0": [
     {
       "id": "plot",
       "signature": "plot(data: PlotCoordinates, settings?: Settings): string",
@@ -724,7 +724,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
             "YAxis.domain",
             "YAxis.label"
           ],
-          "output": "\nRequests                         \n  ▲                               \n  │                               \n  │                               \nr8┤                           ┏━━ \ne │                         ┏━┛   \nq5┤         ┏┓            ┏━┛     \nu │      ┏━━┛┗━━━━┓     ┏━┛       \ne3┤  ┏━━━┛        ┗━━━━━┛         \ns2┤━━┛                            \nt │                               \ns │                               \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n"
+          "output": "\nRequests                         \n  ▲                               \n  │                               \n  │                               \nr8┤                            ┏━ \ne │                          ┏━┛  \nq5┤          ┏┓            ┏━┛    \nu │       ┏━━┛┗━━━━┓     ┏━┛      \ne3┤   ┏━━━┛        ┗━━━━━┛        \ns2┤━━━┛                           \nt │                               \ns │                               \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n"
         }
       ],
       "exports": []
@@ -1681,7 +1681,7 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
             "ChartSpanAnnotation.from",
             "ChartSpanAnnotation.to"
           ],
-          "output": "\n  ▲                                          ▲ \n68┤░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░├7\n  │                    ┃            ┃        │ \n  │                    ┃            ┃        │ \n51┤                    ┃            ┗━       ├3\n  │       ━━━━━━━━━━━━━┛                     ├2\n  │                    ┃                     │ \n42┤       ━━━━━━━━━━━━━┛                     │ \n  └───────┬─────────────┬────────────┬───────┘ \n        Mon           Tue          Wed         \n█ latency                                      \n█ errors                                       \n"
+          "output": "\n  ▲                                          ▲ \n68┤░░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░├7\n  │                     ┃            ┃       │ \n  │                     ┃            ┃       │ \n51┤                     ┃            ┗       ├3\n  │       ━━━━━━━━━━━━━━┛                    ├2\n  │                     ┃                    │ \n42┤       ━━━━━━━━━━━━━━┛                    │ \n  └───────┬─────────────┬────────────┬───────┘ \n        Mon           Tue          Wed         \n█ latency                                      \n█ errors                                       \n"
         }
       ],
       "exports": []
@@ -2553,14 +2553,14 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
           "surface": "renderers",
           "code": "plot(data, { renderer: 'ascii', width: 30, height: 8 });",
           "covers": [],
-          "output": "\n ▲                               \n8┤                            ┏━ \n │                            ┃  \n │                            ┃  \n5┤         ┏━━━━━━━━┓         ┃  \n │         ┃        ┃         ┃  \n │         ┃        ┃         ┃  \n3┤         ┃        ┗━━━━━━━━━┛  \n2┤━━━━━━━━━┛                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
+          "output": "\n ▲                               \n8┤                             ┏ \n │                             ┃ \n │                             ┃ \n5┤          ┏━━━━━━━━┓         ┃ \n │          ┃        ┃         ┃ \n │          ┃        ┃         ┃ \n3┤          ┃        ┗━━━━━━━━━┛ \n2┤━━━━━━━━━━┛                    \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
         },
         {
           "id": "renderer-braille",
           "surface": "renderers",
           "code": "plot(data, { renderer: 'braille', width: 30, height: 8 });",
           "covers": [],
-          "output": "\n ▲                               \n8┤                             ⡏ \n │                             ⡇ \n │                             ⡇ \n5┤         ⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀         ⡇ \n │         ⢸         ⡇         ⡇ \n │         ⢸         ⡇         ⡇ \n3┤         ⢸         ⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠇ \n2┤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣸                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
+          "output": "\n ▲                               \n8┤                             ⢸ \n │                             ⢸ \n │                             ⢸ \n5┤          ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀         ⢸ \n │          ⡇        ⢸         ⢸ \n │          ⡇        ⢸         ⢸ \n3┤          ⡇        ⠸⠤⠤⠤⠤⠤⠤⠤⠤⠤⠼ \n2┤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡇                    \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
         }
       ],
       "exports": []
@@ -3319,6 +3319,3348 @@ export const API_DOCS_BY_VERSION: Record<string, GeneratedApiSurface[]> = {
             "SparklineSymbols.levels"
           ],
           "output": "▁ ▂ ▃ ▄ ▅ ▆ ▇ █\n\nansiBlack, ansiRed, ansiGreen, ansiYellow, ansiBlue, ansiMagenta, ansiCyan, ansiWhite, ansiBrightBlack, ansiBrightRed, ansiBrightGreen, ansiBrightYellow, ansiBrightBlue, ansiBrightMagenta, ansiBrightCyan, ansiBrightWhite\n\nERR_CHART_INVALID_TYPE\nERR_CHART_INVALID_VALUE\nERR_CHART_DUPLICATE_ID\nERR_CHART_OUT_OF_DOMAIN\nERR_CHART_LAYOUT"
+        }
+      ],
+      "exports": [
+        {
+          "name": "ANSI_COLORS",
+          "description": "Maps supported color names to ANSI SGR sequences.",
+          "signature": "ANSI_COLORS: {\n  readonly ansiBlack: \"\u001b[30m\";\n  readonly ansiRed: \"\u001b[31m\";\n  readonly ansiGreen: \"\u001b[32m\";\n  readonly ansiYellow: \"\u001b[33m\";\n  readonly ansiBlue: \"\u001b[34m\";\n  readonly ansiMagenta: \"\u001b[35m\";\n  readonly ansiCyan: \"\u001b[36m\";\n  readonly ansiWhite: \"\u001b[37m\";\n  readonly ansiBrightBlack: \"\u001b[90m\";\n  readonly ansiBrightRed: \"\u001b[91m\";\n  readonly ansiBrightGreen: \"\u001b[92m\";\n  readonly ansiBrightYellow: \"\u001b[93m\";\n  readonly ansiBrightBlue: \"\u001b[94m\";\n  readonly ansiBrightMagenta: \"\u001b[95m\";\n  readonly ansiBrightCyan: \"\u001b[96m\";\n  readonly ansiBrightWhite: \"\u001b[97m\";\n}"
+        },
+        {
+          "name": "ANSI_RESET",
+          "description": "ANSI sequence that clears active terminal styling.",
+          "signature": "ANSI_RESET = \"\u001b[0m\""
+        },
+        {
+          "name": "AXIS",
+          "description": "Symbols used by plot and structured-chart rendering.",
+          "signature": "AXIS: {\n  n: string;\n  ns: string;\n  y: string;\n  nse: string;\n  nsw: string;\n  x: string;\n  we: string;\n  e: string;\n  intersectionXY: string;\n  intersectionX: string;\n  intersectionY: string;\n  y2: string;\n}"
+        },
+        {
+          "name": "CHART",
+          "description": "Default line and area glyphs used by plot series.",
+          "signature": "CHART: {\n  we: string;\n  wns: string;\n  ns: string;\n  nse: string;\n  wsn: string;\n  sne: string;\n  area: string;\n}"
+        },
+        {
+          "name": "EMPTY",
+          "description": "Default glyph used for an unoccupied terminal cell.",
+          "signature": "EMPTY = \" \""
+        },
+        {
+          "name": "THRESHOLDS",
+          "description": "Default glyphs used for vertical and horizontal thresholds.",
+          "signature": "THRESHOLDS: {\n  x: string;\n  y: string;\n}"
+        },
+        {
+          "name": "POINT",
+          "description": "Default glyph used for point overlays.",
+          "signature": "POINT = \"●\""
+        },
+        {
+          "name": "LAYOUT",
+          "description": "Minimum dimensions and padding constraints shared by plot layout.",
+          "signature": "LAYOUT: {\n  readonly MIN_PLOT_HEIGHT: 3;\n  readonly DEFAULT_DECIMAL_PLACES: 3;\n  readonly K_FORMAT_THRESHOLD: 1000;\n  readonly DEFAULT_PADDING: 2;\n  readonly DEFAULT_Y_SHIFT_OFFSET: 1;\n}"
+        },
+        {
+          "name": "DEFAULT_SYMBOLS",
+          "description": "Public read-only catalog of renderer defaults. Per-call overrides are merged from these values.",
+          "signature": "DEFAULT_SYMBOLS: DeepReadonly<typeof defaultSymbols>"
+        },
+        {
+          "name": "ChartErrorCode",
+          "description": "Stable machine-readable error-code catalog used by public chart errors.",
+          "signature": "ChartErrorCode: {\n  readonly ERR_CHART_INVALID_TYPE: \"ERR_CHART_INVALID_TYPE\";\n  readonly ERR_CHART_INVALID_VALUE: \"ERR_CHART_INVALID_VALUE\";\n  readonly ERR_CHART_DUPLICATE_ID: \"ERR_CHART_DUPLICATE_ID\";\n  readonly ERR_CHART_OUT_OF_DOMAIN: \"ERR_CHART_OUT_OF_DOMAIN\";\n  readonly ERR_CHART_LAYOUT: \"ERR_CHART_LAYOUT\";\n}"
+        },
+        {
+          "name": "ChartTypeError",
+          "description": "Type/shape error with stable chart metadata.",
+          "signature": "export declare class ChartTypeError extends TypeError {\n  /** Stable machine-readable category for the validation failure. */\n  readonly code: ChartErrorCode;\n  /** Public input path that failed validation. */\n  readonly path: string;\n  /**\n   * Creates a type or shape error with stable chart metadata.\n   * @param {ChartErrorCode} code - Machine-readable chart error code.\n   * @param {string} path - Public input path that failed validation.\n   * @param {string} message - Human-readable validation failure.\n   */\n  constructor(code: ChartErrorCode, path: string, message: string);\n}"
+        },
+        {
+          "name": "ChartRangeError",
+          "description": "Range/value error with stable chart metadata.",
+          "signature": "export declare class ChartRangeError extends RangeError {\n  /** Stable machine-readable category for the validation failure. */\n  readonly code: ChartErrorCode;\n  /** Public input path that failed validation. */\n  readonly path: string;\n  /**\n   * Creates a range or value error with stable chart metadata.\n   * @param {ChartErrorCode} code - Machine-readable chart error code.\n   * @param {string} path - Public input path that failed validation.\n   * @param {string} message - Human-readable validation failure.\n   */\n  constructor(code: ChartErrorCode, path: string, message: string);\n}"
+        }
+      ]
+    }
+  ],
+  "6.0.0": [
+    {
+      "id": "plot",
+      "signature": "plot(data: PlotCoordinates, settings?: Settings): string",
+      "groups": [
+        "Settings",
+        "Legend",
+        "Threshold",
+        "GraphPoint",
+        "XAxis",
+        "YAxis",
+        "Coloring",
+        "ChartValueLabels"
+      ],
+      "optionGroups": [
+        {
+          "name": "Settings",
+          "description": "Complete configuration for numeric `plot` rendering.",
+          "signature": "{\n  /** Static series color configuration. */\n  color?: Colors;\n  /** Fixed plot width or `auto` for active terminal columns. Defaults to an input-derived width. */\n  width?: ChartWidth;\n  /** Plot height in terminal rows. Defaults to an input-derived height unless `aspectRatio` applies. */\n  height?: number;\n  /** Desired physical width-to-height ratio used when height is derived. */\n  aspectRatio?: number;\n  /** Explicit numeric Y extent as `[minimum, maximum]`. */\n  yRange?: [number, number];\n  /** Line behavior outside explicit domains. Defaults to `discard`. */\n  overflow?: Overflow;\n  /** Plot-cell backend. Defaults to `ascii`. */\n  renderer?: Renderer;\n  /** Reserves enough width for complete Y-axis tick labels. */\n  showTickLabel?: boolean;\n  /** Hides the X-axis line, ticks, labels, and axis label. */\n  hideXAxis?: boolean;\n  /** Hides X-axis tick markers and labels while retaining the axis line. */\n  hideXAxisTicks?: boolean;\n  /** Hides the Y-axis line, ticks, labels, and axis label. */\n  hideYAxis?: boolean;\n  /** Hides Y-axis tick markers and labels while retaining the axis line. */\n  hideYAxisTicks?: boolean;\n  /** Explicit finite X-axis tick values. */\n  customXAxisTicks?: number[];\n  /** Explicit finite Y-axis tick values. */\n  customYAxisTicks?: number[];\n  /** Title rendered above the chart. */\n  title?: string;\n  /** ANSI color applied to the title. */\n  titleColor?: Color;\n  /** X-axis label. */\n  xLabel?: string;\n  /** Y-axis label. */\n  yLabel?: string;\n  /** Numeric horizontal and/or vertical reference lines. */\n  thresholds?: Threshold[];\n  /** Point overlays rendered in data coordinates. */\n  points?: GraphPoint[];\n  /** Fills the region between line series and the X-axis baseline. */\n  fillArea?: boolean;\n  /** Legend placement, labels, and ANSI color. */\n  legend?: Legend;\n  /** Explicit X/Y axis intersection; `undefined` preserves an inferred coordinate. */\n  axisCenter?: MaybePoint;\n  /** Shared numeric axis-label formatter. Structured axis formatters take precedence. */\n  formatter?: Formatter;\n  /** Custom glyph callback for occupied series cells. */\n  lineFormatter?: (args: LineFormatterArgs) => CustomSymbol | CustomSymbol[];\n  /** Per-call glyph overrides. */\n  symbols?: Symbols;\n  /** ANSI color applied to the configured border glyph. */\n  borderColor?: Color;\n  /** ANSI color applied to background glyphs. */\n  backgroundColor?: Color;\n  /** Graph primitive. Defaults to `line`. */\n  mode?: GraphMode;\n  /** Line-segment interpolation. Defaults to `step`. */\n  interpolation?: Interpolation;\n  /** Shared or per-series dynamic color strategy. */\n  coloring?: Coloring | readonly (Coloring | undefined)[];\n  /** Multi-series bar arrangement. Defaults to `overlap`. */\n  barLayout?: BarLayout;\n  /** Enables bar endpoint labels or configures their text and color. */\n  valueLabels?: ChartValueLabels;\n  /** Logs out-of-bounds drawing attempts for diagnostics. */\n  debugMode?: boolean;\n  /** Structured X-axis fields; each supplied field overrides its flat alias. */\n  xAxis?: XAxis;\n  /** Structured Y-axis fields; each supplied field overrides its flat alias. */\n  yAxis?: YAxis;\n}",
+          "options": [
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Colors",
+              "description": "Static series color configuration.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "width",
+              "anchor": "width",
+              "typeSignature": "ChartWidth",
+              "description": "Fixed plot width or `auto` for active terminal columns. Defaults to an input-derived width.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "height",
+              "anchor": "height",
+              "typeSignature": "number",
+              "description": "Plot height in terminal rows. Defaults to an input-derived height unless `aspectRatio` applies.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "aspectRatio",
+              "anchor": "aspect-ratio",
+              "typeSignature": "number",
+              "description": "Desired physical width-to-height ratio used when height is derived.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "yRange",
+              "anchor": "y-range",
+              "typeSignature": "[number, number]",
+              "description": "Explicit numeric Y extent as `[minimum, maximum]`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "overflow",
+              "anchor": "overflow",
+              "typeSignature": "Overflow",
+              "description": "Line behavior outside explicit domains. Defaults to `discard`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "renderer",
+              "anchor": "renderer",
+              "typeSignature": "Renderer",
+              "description": "Plot-cell backend. Defaults to `ascii`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "showTickLabel",
+              "anchor": "show-tick-label",
+              "typeSignature": "boolean",
+              "description": "Reserves enough width for complete Y-axis tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideXAxis",
+              "anchor": "hide-x-axis",
+              "typeSignature": "boolean",
+              "description": "Hides the X-axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideXAxisTicks",
+              "anchor": "hide-x-axis-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides X-axis tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideYAxis",
+              "anchor": "hide-y-axis",
+              "typeSignature": "boolean",
+              "description": "Hides the Y-axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideYAxisTicks",
+              "anchor": "hide-y-axis-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides Y-axis tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "customXAxisTicks",
+              "anchor": "custom-x-axis-ticks",
+              "typeSignature": "number[]",
+              "description": "Explicit finite X-axis tick values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "customYAxisTicks",
+              "anchor": "custom-y-axis-ticks",
+              "typeSignature": "number[]",
+              "description": "Explicit finite Y-axis tick values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "title",
+              "anchor": "title",
+              "typeSignature": "string",
+              "description": "Title rendered above the chart.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "titleColor",
+              "anchor": "title-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the title.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "xLabel",
+              "anchor": "x-label",
+              "typeSignature": "string",
+              "description": "X-axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "yLabel",
+              "anchor": "y-label",
+              "typeSignature": "string",
+              "description": "Y-axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "Threshold[]",
+              "description": "Numeric horizontal and/or vertical reference lines.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "points",
+              "anchor": "points",
+              "typeSignature": "GraphPoint[]",
+              "description": "Point overlays rendered in data coordinates.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "fillArea",
+              "anchor": "fill-area",
+              "typeSignature": "boolean",
+              "description": "Fills the region between line series and the X-axis baseline.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "legend",
+              "anchor": "legend",
+              "typeSignature": "Legend",
+              "description": "Legend placement, labels, and ANSI color.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "axisCenter",
+              "anchor": "axis-center",
+              "typeSignature": "MaybePoint",
+              "description": "Explicit X/Y axis intersection; `undefined` preserves an inferred coordinate.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "Formatter",
+              "description": "Shared numeric axis-label formatter. Structured axis formatters take precedence.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "lineFormatter",
+              "anchor": "line-formatter",
+              "typeSignature": "(args: LineFormatterArgs) => CustomSymbol | CustomSymbol[]",
+              "description": "Custom glyph callback for occupied series cells.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "symbols",
+              "anchor": "symbols",
+              "typeSignature": "Symbols",
+              "description": "Per-call glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "borderColor",
+              "anchor": "border-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the configured border glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "backgroundColor",
+              "anchor": "background-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to background glyphs.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "mode",
+              "anchor": "mode",
+              "typeSignature": "GraphMode",
+              "description": "Graph primitive. Defaults to `line`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "interpolation",
+              "anchor": "interpolation",
+              "typeSignature": "Interpolation",
+              "description": "Line-segment interpolation. Defaults to `step`.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "coloring",
+              "anchor": "coloring",
+              "typeSignature": "Coloring | readonly (Coloring | undefined)[]",
+              "description": "Shared or per-series dynamic color strategy.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "barLayout",
+              "anchor": "bar-layout",
+              "typeSignature": "BarLayout",
+              "description": "Multi-series bar arrangement. Defaults to `overlap`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "valueLabels",
+              "anchor": "value-labels",
+              "typeSignature": "ChartValueLabels",
+              "description": "Enables bar endpoint labels or configures their text and color.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "debugMode",
+              "anchor": "debug-mode",
+              "typeSignature": "boolean",
+              "description": "Logs out-of-bounds drawing attempts for diagnostics.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "xAxis",
+              "anchor": "x-axis",
+              "typeSignature": "XAxis",
+              "description": "Structured X-axis fields; each supplied field overrides its flat alias.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "yAxis",
+              "anchor": "y-axis",
+              "typeSignature": "YAxis",
+              "description": "Structured Y-axis fields; each supplied field overrides its flat alias.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Legend",
+          "description": "Legend placement, labels, and color for `plot`.",
+          "signature": "{\n  /** Placement relative to the plot. Defaults to `bottom`. */\n  position?: LegendPosition;\n  /** One series label or labels indexed by source series. */\n  series?: string | string[];\n  /** One point label or labels indexed by overlay point. */\n  points?: string | string[];\n  /** One threshold label or labels indexed by threshold. */\n  thresholds?: string | string[];\n  /** ANSI color applied to legend labels. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "position",
+              "anchor": "position",
+              "typeSignature": "LegendPosition",
+              "description": "Placement relative to the plot. Defaults to `bottom`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "series",
+              "anchor": "series",
+              "typeSignature": "string | string[]",
+              "description": "One series label or labels indexed by source series.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "points",
+              "anchor": "points",
+              "typeSignature": "string | string[]",
+              "description": "One point label or labels indexed by overlay point.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "string | string[]",
+              "description": "One threshold label or labels indexed by threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to legend labels.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "Threshold",
+          "description": "Numeric vertical and/or horizontal reference line.",
+          "signature": "{\n  /** X coordinate for a vertical reference line. */\n  x?: number;\n  /** Y coordinate for a horizontal reference line. */\n  y?: number;\n  /** ANSI color applied to the reference line. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "number",
+              "description": "X coordinate for a vertical reference line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Y coordinate for a horizontal reference line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the reference line.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "GraphPoint",
+          "description": "Point overlay positioned in numeric data coordinates.",
+          "signature": "{\n  /** Numeric X coordinate. */\n  x: number;\n  /** Numeric Y coordinate. */\n  y: number;\n  /** ANSI color applied to the point glyph. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "number",
+              "description": "Numeric X coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric Y coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the point glyph.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "XAxis",
+          "description": "Structured X-axis configuration.",
+          "signature": "{\n  /** Scale kind. Defaults to the kind inferred from X values. */\n  scale?: XScale;\n  /** Explicit category order or continuous scale extent. */\n  domain?: XAxisDomain<X>;\n  /** Exact native tick values or an exact tick count of at least two. */\n  ticks?: number | readonly X[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called with native X values. */\n  formatter?: AxisFormatter<X>;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Handling for labels that do not fit the available width. */\n  labelCollision?: LabelCollisionPolicy;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "scale",
+              "anchor": "scale",
+              "typeSignature": "XScale",
+              "description": "Scale kind. Defaults to the kind inferred from X values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "XAxisDomain<X>",
+              "description": "Explicit category order or continuous scale extent.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly X[]",
+              "description": "Exact native tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "AxisFormatter<X>",
+              "description": "Formatter called with native X values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "labelCollision",
+              "anchor": "label-collision",
+              "typeSignature": "LabelCollisionPolicy",
+              "description": "Handling for labels that do not fit the available width.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "YAxis",
+          "description": "Numeric Y-axis configuration.",
+          "signature": "{\n  /** Explicit numeric extent as `[minimum, maximum]`. */\n  domain?: readonly [number, number];\n  /** Exact numeric tick values or an exact tick count of at least two. */\n  ticks?: number | readonly number[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called for each numeric Y-axis tick. */\n  formatter?: Formatter;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Reserves enough width for complete Y-axis tick labels. */\n  showTickLabel?: boolean;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "readonly [number, number]",
+              "description": "Explicit numeric extent as `[minimum, maximum]`.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly number[]",
+              "description": "Exact numeric tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": [
+                "plot-complete"
+              ]
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "Formatter",
+              "description": "Formatter called for each numeric Y-axis tick.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "showTickLabel",
+              "anchor": "show-tick-label",
+              "typeSignature": "boolean",
+              "description": "Reserves enough width for complete Y-axis tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "Coloring",
+          "description": "Dynamic per-cell series-color strategy.",
+          "signature": "{\n  /** Selects callback-based colors. */\n  type: 'conditional';\n  /** Returns a color or `undefined` to use the static series fallback. */\n  getColor: (context: ColorContext) => Color | undefined;\n} | {\n  /** Selects equal-band palette coloring. */\n  type: 'gradient';\n  /** Data-space axis used to select a palette band. */\n  by: 'x' | 'y';\n  /** Nonempty ordered ANSI color palette. */\n  colors: readonly Color[];\n  /** Optional finite palette extent. Defaults to the resolved chart domain. */\n  domain?: readonly [number, number];\n}",
+          "options": [
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'conditional' | 'gradient'",
+              "description": "Selects callback-based colors.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "getColor",
+              "anchor": "get-color",
+              "typeSignature": "(context: ColorContext) => Color | undefined",
+              "description": "Returns a color or `undefined` to use the static series fallback.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "by",
+              "anchor": "by",
+              "typeSignature": "'x' | 'y'",
+              "description": "Data-space axis used to select a palette band.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "colors",
+              "anchor": "colors",
+              "typeSignature": "readonly Color[]",
+              "description": "Nonempty ordered ANSI color palette.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "readonly [number, number]",
+              "description": "Optional finite palette extent. Defaults to the resolved chart domain.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartValueLabels",
+          "description": "Enables bar endpoint labels or configures their text and ANSI color.",
+          "signature": "boolean | {\n  /** Formats the rendered value; normalized layouts receive a percentage. */\n  formatter?: ValueLabelFormatter<X>;\n  /** ANSI color applied to every value label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "ValueLabelFormatter<X>",
+              "description": "Formats the rendered value; normalized layouts receive a percentage.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to every value label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "plot-complete",
+          "surface": "plot",
+          "code": "plot([[0, 2], [1, 5], [2, 3], [3, 8]], {\n  width: 30,\n  height: 10,\n  title: 'Requests',\n  color: 'ansiCyan',\n  interpolation: 'linear',\n  xAxis: { ticks: 4, label: 'minute' },\n  yAxis: { domain: [0, 10], label: 'requests' },\n});",
+          "output": "\nRequests                         \n  ▲                               \n  │                               \n  │                               \nr8┤                           ┏━━ \ne │                         ┏━┛   \nq5┤         ┏┓            ┏━┛     \nu │      ┏━━┛┗━━━━┓     ┏━┛       \ne3┤  ┏━━━┛        ┗━━━━━┛         \ns2┤━━┛                            \nt │                               \ns │                               \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n",
+          "covers": [
+            "Settings.width",
+            "Settings.height",
+            "Settings.title",
+            "Settings.color",
+            "Settings.interpolation",
+            "Settings.xAxis",
+            "Settings.yAxis",
+            "XAxis.ticks",
+            "XAxis.label",
+            "YAxis.domain",
+            "YAxis.label"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "render-chart",
+      "signature": "renderChart<X extends ChartX>(spec: ChartSpec<X>): string",
+      "groups": [
+        "ChartSpec",
+        "ChartSeries",
+        "ChartLegend",
+        "ChartOverlayPoint",
+        "ChartThreshold",
+        "XAxis",
+        "YAxis",
+        "Coloring",
+        "ChartValueLabels",
+        "ChartSpanAnnotation",
+        "ChartTextAnnotation",
+        "ChartArrowAnnotation",
+        "ChartErrorBarAnnotation"
+      ],
+      "optionGroups": [
+        {
+          "name": "ChartSpec",
+          "description": "Complete structured chart specification.",
+          "signature": "{\n  /** Structured series collection. May be empty; explicit axis domains can define an empty frame. */\n  series: readonly ChartSeries<X>[];\n  /** Fixed plot width or `auto` for active terminal columns. Defaults to 60. */\n  width?: ChartWidth;\n  /** Plot height in terminal rows. Defaults to 15 unless derived. */\n  height?: number;\n  /** Desired physical width-to-height ratio used when height is derived. */\n  aspectRatio?: number;\n  /** Title rendered above the chart. */\n  title?: string;\n  /** ANSI color applied to the title. */\n  titleColor?: Color;\n  /** Line behavior outside explicit domains. Defaults to `discard`. */\n  overflow?: Overflow;\n  /** Plot-cell backend. Defaults to `ascii`. */\n  renderer?: Renderer;\n  /** Native X-axis configuration. */\n  xAxis?: XAxis<X>;\n  /** Primary numeric Y-axis configuration. */\n  yAxis?: YAxis;\n  /** Independently scaled right-side Y-axis configuration. */\n  secondaryYAxis?: YAxis;\n  /** Legend placement, entity selection, and ANSI color. */\n  legend?: ChartLegend;\n  /** Explicit numeric X/Y axis intersection. */\n  axisCenter?: MaybePoint;\n  /** Named point overlays rendered on the primary Y-axis. */\n  points?: readonly ChartOverlayPoint<X>[];\n  /** Named reference lines rendered on the primary Y-axis. */\n  thresholds?: readonly ChartThreshold<X>[];\n  /** Data-coordinate spans, text, arrows, and error bars. */\n  annotations?: readonly ChartAnnotation<X>[];\n  /** Per-call glyph overrides. */\n  symbols?: Symbols;\n  /** ANSI color applied to the configured border glyph. */\n  borderColor?: Color;\n  /** ANSI color applied to background glyphs. */\n  backgroundColor?: Color;\n  /** Logs out-of-bounds drawing attempts for diagnostics. */\n  debugMode?: boolean;\n  /** Shared arrangement for multi-series bars. Defaults to `overlap`. */\n  barLayout?: BarLayout;\n  /** Enables bar endpoint labels or configures their text and color. */\n  valueLabels?: ChartValueLabels<X>;\n}",
+          "options": [
+            {
+              "key": "series",
+              "anchor": "series",
+              "typeSignature": "readonly ChartSeries<X>[]",
+              "description": "Structured series collection. May be empty; explicit axis domains can define an empty frame.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "width",
+              "anchor": "width",
+              "typeSignature": "ChartWidth",
+              "description": "Fixed plot width or `auto` for active terminal columns. Defaults to 60.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "height",
+              "anchor": "height",
+              "typeSignature": "number",
+              "description": "Plot height in terminal rows. Defaults to 15 unless derived.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "aspectRatio",
+              "anchor": "aspect-ratio",
+              "typeSignature": "number",
+              "description": "Desired physical width-to-height ratio used when height is derived.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "title",
+              "anchor": "title",
+              "typeSignature": "string",
+              "description": "Title rendered above the chart.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "titleColor",
+              "anchor": "title-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the title.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "overflow",
+              "anchor": "overflow",
+              "typeSignature": "Overflow",
+              "description": "Line behavior outside explicit domains. Defaults to `discard`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "renderer",
+              "anchor": "renderer",
+              "typeSignature": "Renderer",
+              "description": "Plot-cell backend. Defaults to `ascii`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "xAxis",
+              "anchor": "x-axis",
+              "typeSignature": "XAxis<X>",
+              "description": "Native X-axis configuration.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "yAxis",
+              "anchor": "y-axis",
+              "typeSignature": "YAxis",
+              "description": "Primary numeric Y-axis configuration.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "secondaryYAxis",
+              "anchor": "secondary-y-axis",
+              "typeSignature": "YAxis",
+              "description": "Independently scaled right-side Y-axis configuration.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "legend",
+              "anchor": "legend",
+              "typeSignature": "ChartLegend",
+              "description": "Legend placement, entity selection, and ANSI color.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "axisCenter",
+              "anchor": "axis-center",
+              "typeSignature": "MaybePoint",
+              "description": "Explicit numeric X/Y axis intersection.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "points",
+              "anchor": "points",
+              "typeSignature": "readonly ChartOverlayPoint<X>[]",
+              "description": "Named point overlays rendered on the primary Y-axis.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "readonly ChartThreshold<X>[]",
+              "description": "Named reference lines rendered on the primary Y-axis.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "annotations",
+              "anchor": "annotations",
+              "typeSignature": "readonly ChartAnnotation<X>[]",
+              "description": "Data-coordinate spans, text, arrows, and error bars.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "symbols",
+              "anchor": "symbols",
+              "typeSignature": "Symbols",
+              "description": "Per-call glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "borderColor",
+              "anchor": "border-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the configured border glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "backgroundColor",
+              "anchor": "background-color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to background glyphs.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "debugMode",
+              "anchor": "debug-mode",
+              "typeSignature": "boolean",
+              "description": "Logs out-of-bounds drawing attempts for diagnostics.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "barLayout",
+              "anchor": "bar-layout",
+              "typeSignature": "BarLayout",
+              "description": "Shared arrangement for multi-series bars. Defaults to `overlap`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "valueLabels",
+              "anchor": "value-labels",
+              "typeSignature": "ChartValueLabels<X>",
+              "description": "Enables bar endpoint labels or configures their text and color.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartSeries",
+          "description": "One independently styled series in a structured chart.",
+          "signature": "{\n  /** Unique series identifier used by legends and callback context. */\n  id: string;\n  /** Human-readable series label. Defaults to `id`. */\n  name?: string;\n  /** Native-X/numeric-Y values; `null` creates a continuity gap. */\n  data: readonly ChartDatum<X>[];\n  /** Series rendering primitive. Defaults to `line`. */\n  mode?: GraphMode;\n  /** Line-segment interpolation. Defaults to `step`. */\n  interpolation?: Interpolation;\n  /** Static ANSI series color. */\n  color?: Color;\n  /** Dynamic per-cell series-color strategy. */\n  coloring?: Coloring;\n  /** Fills the region between a line and the X-axis baseline. */\n  fillArea?: boolean;\n  /** Custom glyph callback for occupied series cells. */\n  lineFormatter?: (args: LineFormatterArgs) => CustomSymbol | CustomSymbol[];\n  /** Y-axis assignment. Defaults to `primary`. */\n  yAxis?: 'primary' | 'secondary';\n}",
+          "options": [
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique series identifier used by legends and callback context.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "name",
+              "anchor": "name",
+              "typeSignature": "string",
+              "description": "Human-readable series label. Defaults to `id`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "data",
+              "anchor": "data",
+              "typeSignature": "readonly ChartDatum<X>[]",
+              "description": "Native-X/numeric-Y values; `null` creates a continuity gap.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "mode",
+              "anchor": "mode",
+              "typeSignature": "GraphMode",
+              "description": "Series rendering primitive. Defaults to `line`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "interpolation",
+              "anchor": "interpolation",
+              "typeSignature": "Interpolation",
+              "description": "Line-segment interpolation. Defaults to `step`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "Static ANSI series color.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "coloring",
+              "anchor": "coloring",
+              "typeSignature": "Coloring",
+              "description": "Dynamic per-cell series-color strategy.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "fillArea",
+              "anchor": "fill-area",
+              "typeSignature": "boolean",
+              "description": "Fills the region between a line and the X-axis baseline.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "lineFormatter",
+              "anchor": "line-formatter",
+              "typeSignature": "(args: LineFormatterArgs) => CustomSymbol | CustomSymbol[]",
+              "description": "Custom glyph callback for occupied series cells.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "yAxis",
+              "anchor": "y-axis",
+              "typeSignature": "'primary' | 'secondary'",
+              "description": "Y-axis assignment. Defaults to `primary`.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ChartLegend",
+          "description": "Legend configuration and optional entity selection by id.",
+          "signature": "{\n  /** Placement relative to the plot. */\n  position: LegendPosition;\n  /** `true` shows all series; an ID array selects and orders entries. */\n  series?: boolean | readonly string[];\n  /** `true` shows all points; an ID array selects and orders entries. */\n  points?: boolean | readonly string[];\n  /** `true` shows all thresholds; an ID array selects and orders entries. */\n  thresholds?: boolean | readonly string[];\n  /** ANSI color applied to legend labels. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "position",
+              "anchor": "position",
+              "typeSignature": "LegendPosition",
+              "description": "Placement relative to the plot.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "series",
+              "anchor": "series",
+              "typeSignature": "boolean | readonly string[]",
+              "description": "`true` shows all series; an ID array selects and orders entries.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "points",
+              "anchor": "points",
+              "typeSignature": "boolean | readonly string[]",
+              "description": "`true` shows all points; an ID array selects and orders entries.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "boolean | readonly string[]",
+              "description": "`true` shows all thresholds; an ID array selects and orders entries.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to legend labels.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartOverlayPoint",
+          "description": "Named overlay point for a structured chart.",
+          "signature": "Omit<GraphPoint, 'x'> & {\n  /** Unique point identifier used by legends. */\n  id: string;\n  /** Human-readable point label. Defaults to `id`. */\n  name?: string;\n  /** Native X coordinate. */\n  x: X;\n}",
+          "options": [
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric Y coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the point glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique point identifier used by legends.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "name",
+              "anchor": "name",
+              "typeSignature": "string",
+              "description": "Human-readable point label. Defaults to `id`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "X",
+              "description": "Native X coordinate.",
+              "required": true,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartThreshold",
+          "description": "Named threshold for a structured chart.",
+          "signature": "Omit<Threshold, 'x'> & {\n  /** Unique threshold identifier used by legends. */\n  id: string;\n  /** Human-readable threshold label. Defaults to `id`. */\n  name?: string;\n  /** Optional native X coordinate for a vertical reference line. */\n  x?: X;\n}",
+          "options": [
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Y coordinate for a horizontal reference line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the reference line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique threshold identifier used by legends.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "name",
+              "anchor": "name",
+              "typeSignature": "string",
+              "description": "Human-readable threshold label. Defaults to `id`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "X",
+              "description": "Optional native X coordinate for a vertical reference line.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "XAxis",
+          "description": "Structured X-axis configuration.",
+          "signature": "{\n  /** Scale kind. Defaults to the kind inferred from X values. */\n  scale?: XScale;\n  /** Explicit category order or continuous scale extent. */\n  domain?: XAxisDomain<X>;\n  /** Exact native tick values or an exact tick count of at least two. */\n  ticks?: number | readonly X[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called with native X values. */\n  formatter?: AxisFormatter<X>;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Handling for labels that do not fit the available width. */\n  labelCollision?: LabelCollisionPolicy;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "scale",
+              "anchor": "scale",
+              "typeSignature": "XScale",
+              "description": "Scale kind. Defaults to the kind inferred from X values.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "XAxisDomain<X>",
+              "description": "Explicit category order or continuous scale extent.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly X[]",
+              "description": "Exact native tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "AxisFormatter<X>",
+              "description": "Formatter called with native X values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "labelCollision",
+              "anchor": "label-collision",
+              "typeSignature": "LabelCollisionPolicy",
+              "description": "Handling for labels that do not fit the available width.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "YAxis",
+          "description": "Numeric Y-axis configuration.",
+          "signature": "{\n  /** Explicit numeric extent as `[minimum, maximum]`. */\n  domain?: readonly [number, number];\n  /** Exact numeric tick values or an exact tick count of at least two. */\n  ticks?: number | readonly number[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called for each numeric Y-axis tick. */\n  formatter?: Formatter;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Reserves enough width for complete Y-axis tick labels. */\n  showTickLabel?: boolean;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "readonly [number, number]",
+              "description": "Explicit numeric extent as `[minimum, maximum]`.",
+              "required": false,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly number[]",
+              "description": "Exact numeric tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "Formatter",
+              "description": "Formatter called for each numeric Y-axis tick.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "showTickLabel",
+              "anchor": "show-tick-label",
+              "typeSignature": "boolean",
+              "description": "Reserves enough width for complete Y-axis tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "Coloring",
+          "description": "Dynamic per-cell series-color strategy.",
+          "signature": "{\n  /** Selects callback-based colors. */\n  type: 'conditional';\n  /** Returns a color or `undefined` to use the static series fallback. */\n  getColor: (context: ColorContext) => Color | undefined;\n} | {\n  /** Selects equal-band palette coloring. */\n  type: 'gradient';\n  /** Data-space axis used to select a palette band. */\n  by: 'x' | 'y';\n  /** Nonempty ordered ANSI color palette. */\n  colors: readonly Color[];\n  /** Optional finite palette extent. Defaults to the resolved chart domain. */\n  domain?: readonly [number, number];\n}",
+          "options": [
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'conditional' | 'gradient'",
+              "description": "Selects callback-based colors.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "getColor",
+              "anchor": "get-color",
+              "typeSignature": "(context: ColorContext) => Color | undefined",
+              "description": "Returns a color or `undefined` to use the static series fallback.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "by",
+              "anchor": "by",
+              "typeSignature": "'x' | 'y'",
+              "description": "Data-space axis used to select a palette band.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "colors",
+              "anchor": "colors",
+              "typeSignature": "readonly Color[]",
+              "description": "Nonempty ordered ANSI color palette.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "readonly [number, number]",
+              "description": "Optional finite palette extent. Defaults to the resolved chart domain.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartValueLabels",
+          "description": "Enables bar endpoint labels or configures their text and ANSI color.",
+          "signature": "boolean | {\n  /** Formats the rendered value; normalized layouts receive a percentage. */\n  formatter?: ValueLabelFormatter<X>;\n  /** ANSI color applied to every value label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "ValueLabelFormatter<X>",
+              "description": "Formats the rendered value; normalized layouts receive a percentage.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to every value label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartSpanAnnotation",
+          "description": "Reference region spanning an inclusive X or Y interval.",
+          "signature": "ChartAnnotationBase & (Readonly<{\n  /** Span annotation discriminator. */\n  type: 'span';\n  /** Fills an X-axis interval across the complete plot height. */\n  axis: 'x';\n  /** Inclusive native interval start. */\n  from: X;\n  /** Inclusive native interval end. */\n  to: X;\n  /** One-column fill glyph. */\n  symbol?: string;\n}> | Readonly<{\n  /** Span annotation discriminator. */\n  type: 'span';\n  /** Fills a Y-axis interval across the complete plot width. */\n  axis: 'y';\n  /** Inclusive numeric interval start. */\n  from: number;\n  /** Inclusive numeric interval end. */\n  to: number;\n  /** One-column fill glyph. */\n  symbol?: string;\n}>)",
+          "options": [
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique annotation identifier.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the complete annotation.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'span'",
+              "description": "Span annotation discriminator.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "axis",
+              "anchor": "axis",
+              "typeSignature": "'x' | 'y'",
+              "description": "Fills an X-axis interval across the complete plot height.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "from",
+              "anchor": "from",
+              "typeSignature": "X | number",
+              "description": "Inclusive native interval start.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "to",
+              "anchor": "to",
+              "typeSignature": "X | number",
+              "description": "Inclusive native interval end.",
+              "required": true,
+              "exampleIds": [
+                "structured-complete"
+              ]
+            },
+            {
+              "key": "symbol",
+              "anchor": "symbol",
+              "typeSignature": "string",
+              "description": "One-column fill glyph.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartTextAnnotation",
+          "description": "Text anchored at one data coordinate.",
+          "signature": "ChartAnnotationBase & Readonly<{\n  /** Text annotation discriminator. */\n  type: 'text';\n  /** Native X anchor. */\n  x: X;\n  /** Numeric Y anchor. */\n  y: number;\n  /** Display-safe terminal text. */\n  text: string;\n  /** Horizontal placement relative to the anchor. Defaults to `right`. */\n  align?: 'left' | 'center' | 'right';\n}>",
+          "options": [
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique annotation identifier.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the complete annotation.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'text'",
+              "description": "Text annotation discriminator.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "X",
+              "description": "Native X anchor.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric Y anchor.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "text",
+              "anchor": "text",
+              "typeSignature": "string",
+              "description": "Display-safe terminal text.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "align",
+              "anchor": "align",
+              "typeSignature": "'left' | 'center' | 'right'",
+              "description": "Horizontal placement relative to the anchor. Defaults to `right`.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartArrowAnnotation",
+          "description": "Arrow connecting two data coordinates.",
+          "signature": "ChartAnnotationBase & Readonly<{\n  /** Arrow annotation discriminator. */\n  type: 'arrow';\n  /** Native-X/numeric-Y path start. */\n  from: readonly [x: X, y: number];\n  /** Native-X/numeric-Y path end and arrowhead position. */\n  to: readonly [x: X, y: number];\n  /** One-column path glyph. */\n  lineSymbol?: string;\n}>",
+          "options": [
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique annotation identifier.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the complete annotation.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'arrow'",
+              "description": "Arrow annotation discriminator.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "from",
+              "anchor": "from",
+              "typeSignature": "readonly [x: X, y: number]",
+              "description": "Native-X/numeric-Y path start.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "to",
+              "anchor": "to",
+              "typeSignature": "readonly [x: X, y: number]",
+              "description": "Native-X/numeric-Y path end and arrowhead position.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "lineSymbol",
+              "anchor": "line-symbol",
+              "typeSignature": "string",
+              "description": "One-column path glyph.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ChartErrorBarAnnotation",
+          "description": "Error whiskers centered on one data coordinate.",
+          "signature": "ChartAnnotationBase & Readonly<{\n  /** Error-bar annotation discriminator. */\n  type: 'errorBar';\n  /** Native X center. */\n  x: X;\n  /** Numeric Y center. */\n  y: number;\n  /** Symmetric or asymmetric Y-axis error magnitude. */\n  yError?: ChartErrorMagnitude;\n}> & ([X] extends [string] ? Readonly<{\n  xError?: never;\n}> : Readonly<{\n  /** Symmetric or asymmetric X-axis error magnitude. */\n  xError?: ChartErrorMagnitude;\n}>)",
+          "options": [
+            {
+              "key": "id",
+              "anchor": "id",
+              "typeSignature": "string",
+              "description": "Unique annotation identifier.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the complete annotation.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "type",
+              "anchor": "type",
+              "typeSignature": "'errorBar'",
+              "description": "Error-bar annotation discriminator.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "X",
+              "description": "Native X center.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric Y center.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "yError",
+              "anchor": "y-error",
+              "typeSignature": "ChartErrorMagnitude",
+              "description": "Symmetric or asymmetric Y-axis error magnitude.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "structured-complete",
+          "surface": "render-chart",
+          "code": "renderChart({\n  width: 42,\n  height: 10,\n  series: [\n    { id: 'latency', data: [['Mon', 42], ['Tue', 68], ['Wed', 51]] },\n    { id: 'errors', data: [['Mon', 2], ['Tue', 7], ['Wed', 3]], yAxis: 'secondary' },\n  ],\n  xAxis: { scale: 'band' },\n  secondaryYAxis: { domain: [0, 10] },\n  annotations: [{ id: 'warning', type: 'span', axis: 'y', from: 60, to: 80 }],\n  legend: { position: 'bottom', series: true },\n});",
+          "output": "\n  ▲                                          ▲ \n68┤░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░├7\n  │                    ┃            ┃        │ \n  │                    ┃            ┃        │ \n51┤                    ┃            ┗━       ├3\n  │       ━━━━━━━━━━━━━┛                     ├2\n  │                    ┃                     │ \n42┤       ━━━━━━━━━━━━━┛                     │ \n  └───────┬─────────────┬────────────┬───────┘ \n        Mon           Tue          Wed         \n█ latency                                      \n█ errors                                       \n",
+          "covers": [
+            "ChartSpec.width",
+            "ChartSpec.height",
+            "ChartSpec.series",
+            "ChartSpec.xAxis",
+            "ChartSpec.secondaryYAxis",
+            "ChartSpec.annotations",
+            "ChartSpec.legend",
+            "ChartSeries.id",
+            "ChartSeries.data",
+            "ChartSeries.yAxis",
+            "XAxis.scale",
+            "YAxis.domain",
+            "ChartLegend.position",
+            "ChartLegend.series",
+            "ChartSpanAnnotation.id",
+            "ChartSpanAnnotation.type",
+            "ChartSpanAnnotation.axis",
+            "ChartSpanAnnotation.from",
+            "ChartSpanAnnotation.to"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "candlestick",
+      "signature": "candlestick(spec: CandlestickSpec): string",
+      "groups": [
+        "CandlestickSpec",
+        "CandlestickStyle",
+        "CandlestickMarkStyle",
+        "CandlestickSymbols",
+        "XAxis",
+        "YAxis"
+      ],
+      "optionGroups": [
+        {
+          "name": "CandlestickSpec",
+          "description": "Complete candlestick chart specification.",
+          "signature": "Readonly<{\n  /** Unique-X OHLC tuples satisfying `low <= open/close <= high`. */\n  data: readonly CandlestickDatum[];\n  /** Plot width in terminal columns. */\n  width?: number;\n  /** Plot height in terminal rows. */\n  height?: number;\n  /** Title rendered above the chart. */\n  title?: string;\n  /** Numeric X-axis configuration. */\n  xAxis?: XAxis<number>;\n  /** Numeric Y-axis configuration. */\n  yAxis?: YAxis;\n  /** Per-direction body colors and glyphs plus a wick glyph. */\n  style?: CandlestickStyle;\n  /** Named horizontal or vertical reference lines. */\n  thresholds?: readonly ChartThreshold<number>[];\n  /** Shared symbol overrides. `style` glyphs take precedence. */\n  symbols?: Symbols;\n  /** Logs out-of-bounds drawing attempts for diagnostics. */\n  debugMode?: boolean;\n}>",
+          "options": [
+            {
+              "key": "data",
+              "anchor": "data",
+              "typeSignature": "readonly CandlestickDatum[]",
+              "description": "Unique-X OHLC tuples satisfying `low <= open/close <= high`.",
+              "required": true,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "width",
+              "anchor": "width",
+              "typeSignature": "number",
+              "description": "Plot width in terminal columns.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "height",
+              "anchor": "height",
+              "typeSignature": "number",
+              "description": "Plot height in terminal rows.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "title",
+              "anchor": "title",
+              "typeSignature": "string",
+              "description": "Title rendered above the chart.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "xAxis",
+              "anchor": "x-axis",
+              "typeSignature": "XAxis<number>",
+              "description": "Numeric X-axis configuration.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "yAxis",
+              "anchor": "y-axis",
+              "typeSignature": "YAxis",
+              "description": "Numeric Y-axis configuration.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "style",
+              "anchor": "style",
+              "typeSignature": "CandlestickStyle",
+              "description": "Per-direction body colors and glyphs plus a wick glyph.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "readonly ChartThreshold<number>[]",
+              "description": "Named horizontal or vertical reference lines.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "symbols",
+              "anchor": "symbols",
+              "typeSignature": "Symbols",
+              "description": "Shared symbol overrides. `style` glyphs take precedence.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "debugMode",
+              "anchor": "debug-mode",
+              "typeSignature": "boolean",
+              "description": "Logs out-of-bounds drawing attempts for diagnostics.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "CandlestickStyle",
+          "description": "Symbols and colors used to distinguish candle directions.",
+          "signature": "Readonly<{\n  /** One-column wick glyph. */\n  wick?: string;\n  /** Style used when close is greater than open. */\n  rising?: CandlestickMarkStyle;\n  /** Style used when close is less than open. */\n  falling?: CandlestickMarkStyle;\n  /** Style used when close equals open. */\n  unchanged?: CandlestickMarkStyle;\n}>",
+          "options": [
+            {
+              "key": "wick",
+              "anchor": "wick",
+              "typeSignature": "string",
+              "description": "One-column wick glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "rising",
+              "anchor": "rising",
+              "typeSignature": "CandlestickMarkStyle",
+              "description": "Style used when close is greater than open.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "falling",
+              "anchor": "falling",
+              "typeSignature": "CandlestickMarkStyle",
+              "description": "Style used when close is less than open.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "unchanged",
+              "anchor": "unchanged",
+              "typeSignature": "CandlestickMarkStyle",
+              "description": "Style used when close equals open.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "CandlestickMarkStyle",
+          "description": "Body style for one candlestick price direction.",
+          "signature": "Readonly<{\n  /** One-column body glyph. */\n  symbol?: string;\n  /** ANSI color applied to the body and wick. */\n  color?: Color;\n}>",
+          "options": [
+            {
+              "key": "symbol",
+              "anchor": "symbol",
+              "typeSignature": "string",
+              "description": "One-column body glyph.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the body and wick.",
+              "required": false,
+              "exampleIds": [
+                "candlestick-complete"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CandlestickSymbols",
+          "description": "Shared candlestick glyph overrides.",
+          "signature": "Readonly<{\n  /** One-column wick glyph. */\n  wick?: string;\n  /** One-column glyph used when close is greater than open. */\n  rising?: string;\n  /** One-column glyph used when close is less than open. */\n  falling?: string;\n  /** One-column glyph used when close equals open. */\n  unchanged?: string;\n}>",
+          "options": [
+            {
+              "key": "wick",
+              "anchor": "wick",
+              "typeSignature": "string",
+              "description": "One-column wick glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "rising",
+              "anchor": "rising",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close is greater than open.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "falling",
+              "anchor": "falling",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close is less than open.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "unchanged",
+              "anchor": "unchanged",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close equals open.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "XAxis",
+          "description": "Structured X-axis configuration.",
+          "signature": "{\n  /** Scale kind. Defaults to the kind inferred from X values. */\n  scale?: XScale;\n  /** Explicit category order or continuous scale extent. */\n  domain?: XAxisDomain<X>;\n  /** Exact native tick values or an exact tick count of at least two. */\n  ticks?: number | readonly X[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called with native X values. */\n  formatter?: AxisFormatter<X>;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Handling for labels that do not fit the available width. */\n  labelCollision?: LabelCollisionPolicy;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "scale",
+              "anchor": "scale",
+              "typeSignature": "XScale",
+              "description": "Scale kind. Defaults to the kind inferred from X values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "XAxisDomain<X>",
+              "description": "Explicit category order or continuous scale extent.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly X[]",
+              "description": "Exact native tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "AxisFormatter<X>",
+              "description": "Formatter called with native X values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "labelCollision",
+              "anchor": "label-collision",
+              "typeSignature": "LabelCollisionPolicy",
+              "description": "Handling for labels that do not fit the available width.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "YAxis",
+          "description": "Numeric Y-axis configuration.",
+          "signature": "{\n  /** Explicit numeric extent as `[minimum, maximum]`. */\n  domain?: readonly [number, number];\n  /** Exact numeric tick values or an exact tick count of at least two. */\n  ticks?: number | readonly number[];\n  /** Axis label rendered outside tick labels. */\n  label?: string;\n  /** Formatter called for each numeric Y-axis tick. */\n  formatter?: Formatter;\n  /** Hides the axis line, ticks, labels, and axis label. */\n  hidden?: boolean;\n  /** Hides tick markers and labels while retaining the axis line. */\n  hideTicks?: boolean;\n  /** Reserves enough width for complete Y-axis tick labels. */\n  showTickLabel?: boolean;\n  /** ANSI color applied to the axis line, ticks, tick labels, and label. */\n  color?: Color;\n}",
+          "options": [
+            {
+              "key": "domain",
+              "anchor": "domain",
+              "typeSignature": "readonly [number, number]",
+              "description": "Explicit numeric extent as `[minimum, maximum]`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "ticks",
+              "anchor": "ticks",
+              "typeSignature": "number | readonly number[]",
+              "description": "Exact numeric tick values or an exact tick count of at least two.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Axis label rendered outside tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "formatter",
+              "anchor": "formatter",
+              "typeSignature": "Formatter",
+              "description": "Formatter called for each numeric Y-axis tick.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hidden",
+              "anchor": "hidden",
+              "typeSignature": "boolean",
+              "description": "Hides the axis line, ticks, labels, and axis label.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "hideTicks",
+              "anchor": "hide-ticks",
+              "typeSignature": "boolean",
+              "description": "Hides tick markers and labels while retaining the axis line.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "showTickLabel",
+              "anchor": "show-tick-label",
+              "typeSignature": "boolean",
+              "description": "Reserves enough width for complete Y-axis tick labels.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to the axis line, ticks, tick labels, and label.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "candlestick-complete",
+          "surface": "candlestick",
+          "code": "candlestick({\n  width: 30,\n  height: 10,\n  data: [[0, 100, 112, 96, 108], [1, 108, 114, 102, 105]],\n  style: {\n    rising: { symbol: '+', color: 'ansiGreen' },\n    falling: { symbol: 'x', color: 'ansiRed' },\n  },\n  thresholds: [{ id: 'target', y: 110, color: 'ansiCyan' }],\n});",
+          "output": "\n   ▲                               \n   │                             │ \n   ││                            │ \n   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n108┤+                            x \n105┤+                            x \n   │+                            │ \n   │+                            │ \n   │+                              \n   ││                              \n   ││                              \n   └┬────────────────────────────┬▶\n    0                            1 \n",
+          "covers": [
+            "CandlestickSpec.width",
+            "CandlestickSpec.height",
+            "CandlestickSpec.data",
+            "CandlestickSpec.style",
+            "CandlestickSpec.thresholds",
+            "CandlestickStyle.rising",
+            "CandlestickStyle.falling",
+            "CandlestickMarkStyle.symbol",
+            "CandlestickMarkStyle.color"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "heatmap",
+      "signature": "heatmap(spec: HeatmapSpec): string",
+      "groups": [
+        "HeatmapSpec",
+        "HeatmapLevel",
+        "HeatmapThreshold",
+        "HeatmapSymbols"
+      ],
+      "optionGroups": [
+        {
+          "name": "HeatmapSpec",
+          "description": "Complete discrete heatmap or status-matrix specification.",
+          "signature": "HeatmapBaseSpec & (Readonly<{\n  /** Matrix of categorical values; `null` reserves an empty cell. */\n  data: readonly (readonly HeatmapValue[])[];\n  /** Exact visual mapping for categorical or already-binned values. */\n  levels: readonly HeatmapLevel[];\n  threshold?: never;\n}> | Readonly<{\n  /** Matrix of finite numeric values; `null` reserves an empty cell. */\n  data: readonly (readonly (number | null)[])[];\n  levels?: never;\n  /** Binary visual mapping for raw numeric values. */\n  threshold: HeatmapThreshold;\n}>)",
+          "options": [
+            {
+              "key": "rows",
+              "anchor": "rows",
+              "typeSignature": "readonly string[]",
+              "description": "Optional row labels; length must match the data row count.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "columns",
+              "anchor": "columns",
+              "typeSignature": "readonly string[]",
+              "description": "Optional column labels; length must match the widest data row.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "title",
+              "anchor": "title",
+              "typeSignature": "string",
+              "description": "Title rendered above the matrix.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "legend",
+              "anchor": "legend",
+              "typeSignature": "boolean",
+              "description": "Renders a level or threshold legend below the matrix.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "symbols",
+              "anchor": "symbols",
+              "typeSignature": "HeatmapSymbols",
+              "description": "Per-call glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "data",
+              "anchor": "data",
+              "typeSignature": "readonly (readonly HeatmapValue[])[] | readonly (readonly (number | null)[])[]",
+              "description": "Matrix of categorical values; `null` reserves an empty cell.",
+              "required": true,
+              "exampleIds": [
+                "heatmap-levels",
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "levels",
+              "anchor": "levels",
+              "typeSignature": "readonly HeatmapLevel[] | never",
+              "description": "Exact visual mapping for categorical or already-binned values.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "threshold",
+              "anchor": "threshold",
+              "typeSignature": "never | HeatmapThreshold",
+              "description": "Binary visual mapping for raw numeric values.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HeatmapLevel",
+          "description": "Visual mapping for one non-null heatmap value.",
+          "signature": "Readonly<{\n  /** Exact non-null cell value matched by this level. */\n  value: Exclude<HeatmapValue, null>;\n  /** One-column glyph. Defaults to the heatmap cell symbol. */\n  symbol?: string;\n  /** ANSI color applied to matching cells and their legend marker. */\n  color?: Color;\n  /** Legend text. Defaults to the string form of `value`. */\n  label?: string;\n}>",
+          "options": [
+            {
+              "key": "value",
+              "anchor": "value",
+              "typeSignature": "Exclude<HeatmapValue, null>",
+              "description": "Exact non-null cell value matched by this level.",
+              "required": true,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "symbol",
+              "anchor": "symbol",
+              "typeSignature": "string",
+              "description": "One-column glyph. Defaults to the heatmap cell symbol.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "Color",
+              "description": "ANSI color applied to matching cells and their legend marker.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            },
+            {
+              "key": "label",
+              "anchor": "label",
+              "typeSignature": "string",
+              "description": "Legend text. Defaults to the string form of `value`.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-levels"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HeatmapThreshold",
+          "description": "Binary visual mapping selected by comparing numeric cells with one threshold.",
+          "signature": "Readonly<{\n  /** Finite comparison value. */\n  value: number;\n  /** ANSI color used for cells below the threshold. */\n  belowColor: Color;\n  /** Color used when a cell value equals or exceeds the threshold. */\n  aboveColor: Color;\n  /** One-column glyph used below the threshold. */\n  belowSymbol?: string;\n  /** One-column glyph used at or above the threshold. */\n  aboveSymbol?: string;\n  /** Legend text for values below the threshold. */\n  belowLabel?: string;\n  /** Legend text for values at or above the threshold. */\n  aboveLabel?: string;\n}>",
+          "options": [
+            {
+              "key": "value",
+              "anchor": "value",
+              "typeSignature": "number",
+              "description": "Finite comparison value.",
+              "required": true,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "belowColor",
+              "anchor": "below-color",
+              "typeSignature": "Color",
+              "description": "ANSI color used for cells below the threshold.",
+              "required": true,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "aboveColor",
+              "anchor": "above-color",
+              "typeSignature": "Color",
+              "description": "Color used when a cell value equals or exceeds the threshold.",
+              "required": true,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "belowSymbol",
+              "anchor": "below-symbol",
+              "typeSignature": "string",
+              "description": "One-column glyph used below the threshold.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "aboveSymbol",
+              "anchor": "above-symbol",
+              "typeSignature": "string",
+              "description": "One-column glyph used at or above the threshold.",
+              "required": false,
+              "exampleIds": [
+                "heatmap-threshold"
+              ]
+            },
+            {
+              "key": "belowLabel",
+              "anchor": "below-label",
+              "typeSignature": "string",
+              "description": "Legend text for values below the threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "aboveLabel",
+              "anchor": "above-label",
+              "typeSignature": "string",
+              "description": "Legend text for values at or above the threshold.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "HeatmapSymbols",
+          "description": "Per-call heatmap glyph overrides.",
+          "signature": "Readonly<{\n  /** Default one-column categorical cell glyph. */\n  cell?: string;\n  /** Default one-column glyph for values below a threshold. */\n  belowThreshold?: string;\n  /** Default one-column glyph for values at or above a threshold. */\n  aboveThreshold?: string;\n  /** One-column glyph used for `null`. */\n  empty?: string;\n  /** Display-safe text inserted between cells. */\n  gap?: string;\n}>",
+          "options": [
+            {
+              "key": "cell",
+              "anchor": "cell",
+              "typeSignature": "string",
+              "description": "Default one-column categorical cell glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "belowThreshold",
+              "anchor": "below-threshold",
+              "typeSignature": "string",
+              "description": "Default one-column glyph for values below a threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "aboveThreshold",
+              "anchor": "above-threshold",
+              "typeSignature": "string",
+              "description": "Default one-column glyph for values at or above a threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "empty",
+              "anchor": "empty",
+              "typeSignature": "string",
+              "description": "One-column glyph used for `null`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "gap",
+              "anchor": "gap",
+              "typeSignature": "string",
+              "description": "Display-safe text inserted between cells.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "heatmap-levels",
+          "surface": "heatmap",
+          "code": "heatmap({\n  columns: ['Linux', 'macOS', 'Windows'],\n  rows: [\"Node 22\",\"Node 24\"],\n  data: [['pass', 'pass', 'fail'], ['pass', 'pending', 'pass']],\n  levels: [\n    { value: 'pass', symbol: '●', color: 'ansiGreen', label: 'Passed' },\n    { value: 'pending', symbol: '○', color: 'ansiYellow', label: 'Pending' },\n    { value: 'fail', symbol: '×', color: 'ansiRed', label: 'Failed' },\n  ],\n  legend: true,\n});",
+          "output": "         Linux  macOS  Windows\nNode 22    ●      ●       ×\nNode 24    ●      ○       ●\n\n● Passed  ○ Pending  × Failed",
+          "covers": [
+            "HeatmapSpec.columns",
+            "HeatmapSpec.rows",
+            "HeatmapSpec.data",
+            "HeatmapSpec.levels",
+            "HeatmapSpec.legend",
+            "HeatmapLevel.value",
+            "HeatmapLevel.symbol",
+            "HeatmapLevel.color",
+            "HeatmapLevel.label"
+          ]
+        },
+        {
+          "id": "heatmap-threshold",
+          "surface": "heatmap",
+          "code": "heatmap({\n  data: [[42, 68, 83], [35, 79, null]],\n  threshold: {\n    value: 80,\n    belowColor: 'ansiCyan',\n    aboveColor: 'ansiBrightRed',\n    belowSymbol: '·',\n    aboveSymbol: '!',\n  },\n});",
+          "output": "·  ·  !\n·  ·",
+          "covers": [
+            "HeatmapSpec.data",
+            "HeatmapSpec.threshold",
+            "HeatmapThreshold.value",
+            "HeatmapThreshold.belowColor",
+            "HeatmapThreshold.aboveColor",
+            "HeatmapThreshold.belowSymbol",
+            "HeatmapThreshold.aboveSymbol"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "sparkline",
+      "signature": "sparkline(values, options?: SparklineOptions): string",
+      "groups": [
+        "SparklineOptions",
+        "SparklineThreshold",
+        "SparklineSymbols"
+      ],
+      "optionGroups": [
+        {
+          "name": "SparklineOptions",
+          "description": "Visual options for compact sparkline output.",
+          "signature": "Readonly<{\n  /** Per-call level and empty-cell glyph overrides. */\n  symbols?: SparklineSymbols;\n}> & ({\n  /** ANSI color applied globally or mapped one-to-one with input values. */\n  color?: SparklineColor;\n  threshold?: never;\n} | {\n  color?: never;\n  /** ANSI colors selected from each finite value's threshold relation. */\n  threshold: SparklineThreshold;\n})",
+          "options": [
+            {
+              "key": "symbols",
+              "anchor": "symbols",
+              "typeSignature": "SparklineSymbols",
+              "description": "Per-call level and empty-cell glyph overrides.",
+              "required": false,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            },
+            {
+              "key": "color",
+              "anchor": "color",
+              "typeSignature": "SparklineColor | never",
+              "description": "ANSI color applied globally or mapped one-to-one with input values.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "threshold",
+              "anchor": "threshold",
+              "typeSignature": "never | SparklineThreshold",
+              "description": "ANSI colors selected from each finite value's threshold relation.",
+              "required": false,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SparklineThreshold",
+          "description": "Colors selected by comparing each finite value with one numeric threshold.",
+          "signature": "Readonly<{\n  /** Finite comparison value. */\n  value: number;\n  /** ANSI color used for values below the threshold. */\n  belowColor: Color;\n  /** Color used when a value equals or exceeds the threshold. */\n  aboveColor: Color;\n}>",
+          "options": [
+            {
+              "key": "value",
+              "anchor": "value",
+              "typeSignature": "number",
+              "description": "Finite comparison value.",
+              "required": true,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            },
+            {
+              "key": "belowColor",
+              "anchor": "below-color",
+              "typeSignature": "Color",
+              "description": "ANSI color used for values below the threshold.",
+              "required": true,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            },
+            {
+              "key": "aboveColor",
+              "anchor": "above-color",
+              "typeSignature": "Color",
+              "description": "Color used when a value equals or exceeds the threshold.",
+              "required": true,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SparklineSymbols",
+          "description": "Per-call sparkline glyph overrides.",
+          "signature": "Readonly<{\n  /** Exactly eight one-column glyphs ordered from lowest to highest. */\n  levels?: readonly [string, string, string, string, string, string, string, string];\n  /** One-column glyph used for `null`. */\n  empty?: string;\n}>",
+          "options": [
+            {
+              "key": "levels",
+              "anchor": "levels",
+              "typeSignature": "readonly [string, string, string, string, string, string, string, string]",
+              "description": "Exactly eight one-column glyphs ordered from lowest to highest.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "empty",
+              "anchor": "empty",
+              "typeSignature": "string",
+              "description": "One-column glyph used for `null`.",
+              "required": false,
+              "exampleIds": [
+                "sparkline-options"
+              ]
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "sparkline-options",
+          "surface": "sparkline",
+          "code": "sparkline([1, 3, null, 2], {\n  threshold: { value: 3, belowColor: 'ansiBlue', aboveColor: 'ansiRed' },\n  symbols: { empty: '_' },\n});",
+          "output": "▁█_▅",
+          "covers": [
+            "SparklineOptions.threshold",
+            "SparklineOptions.symbols",
+            "SparklineThreshold.value",
+            "SparklineThreshold.belowColor",
+            "SparklineThreshold.aboveColor",
+            "SparklineSymbols.empty"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "histogram",
+      "signature": "histogram(values, options?: HistogramOptions): HistogramData",
+      "groups": [
+        "HistogramOptions"
+      ],
+      "optionGroups": [
+        {
+          "name": "HistogramOptions",
+          "description": "Options for deriving histogram bins from raw samples.",
+          "signature": "{\n  /** Positive integer bin count. Defaults to Sturges' formula. */\n  binCount?: number;\n}",
+          "options": [
+            {
+              "key": "binCount",
+              "anchor": "bin-count",
+              "typeSignature": "number",
+              "description": "Positive integer bin count. Defaults to Sturges' formula.",
+              "required": false,
+              "exampleIds": [
+                "histogram-options"
+              ]
+            }
+          ]
+        }
+      ],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "histogram-options",
+          "surface": "histogram",
+          "code": "histogram([1, 1, 2, 2, 2, 4], { binCount: 3 });",
+          "output": "[\n  [\n    1.5,\n    2\n  ],\n  [\n    2.5,\n    3\n  ],\n  [\n    3.5,\n    1\n  ]\n]",
+          "covers": [
+            "HistogramOptions.binCount"
+          ]
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "renderers",
+      "signature": "type Renderer = 'ascii' | 'braille'",
+      "groups": [],
+      "optionGroups": [],
+      "typeReferences": [],
+      "examples": [
+        {
+          "id": "renderer-ascii",
+          "surface": "renderers",
+          "code": "plot(data, { renderer: 'ascii', width: 30, height: 8 });",
+          "output": "\n ▲                               \n8┤                            ┏━ \n │                            ┃  \n │                            ┃  \n5┤         ┏━━━━━━━━┓         ┃  \n │         ┃        ┃         ┃  \n │         ┃        ┃         ┃  \n3┤         ┃        ┗━━━━━━━━━┛  \n2┤━━━━━━━━━┛                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n",
+          "covers": []
+        },
+        {
+          "id": "renderer-braille",
+          "surface": "renderers",
+          "code": "plot(data, { renderer: 'braille', width: 30, height: 8 });",
+          "output": "\n ▲                               \n8┤                             ⡏ \n │                             ⡇ \n │                             ⡇ \n5┤         ⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀         ⡇ \n │         ⢸         ⡇         ⡇ \n │         ⢸         ⡇         ⡇ \n3┤         ⢸         ⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠇ \n2┤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣸                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n",
+          "covers": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "reference",
+      "signature": "import * as asciiChart from 'simple-ascii-chart'",
+      "groups": [
+        "Symbols",
+        "SparklineSymbols",
+        "HeatmapSymbols",
+        "CandlestickSymbols",
+        "AnnotationSymbols",
+        "ArrowHeadSymbols",
+        "ErrorBarSymbols",
+        "ColorContext",
+        "FormatterHelpers",
+        "LineFormatterArgs",
+        "ValueLabelContext"
+      ],
+      "optionGroups": [
+        {
+          "name": "Symbols",
+          "description": "Symbols shared by plot, renderChart, and candlestick.",
+          "signature": "{\n  /** Axis line, tick, boundary, and intersection glyph overrides. */\n  axis?: Partial<typeof AXIS>;\n  /** Line and filled-area glyph overrides. */\n  chart?: Partial<typeof CHART>;\n  /** One-column glyph for unoccupied plot cells. */\n  empty?: string;\n  /** One-column glyph painted behind plot data. */\n  background?: string;\n  /** One-column glyph used for the plot border. */\n  border?: string;\n  /** Horizontal and vertical threshold glyph overrides. */\n  thresholds?: Partial<typeof THRESHOLDS>;\n  /** One-column point glyph. */\n  point?: string;\n  /** Shared candlestick glyph overrides. */\n  candlestick?: CandlestickSymbols;\n  /** Shared annotation glyph overrides. */\n  annotations?: AnnotationSymbols;\n  /** One-column glyph used when labels are truncated. */\n  ellipsis?: string;\n}",
+          "options": [
+            {
+              "key": "axis",
+              "anchor": "axis",
+              "typeSignature": "Partial<typeof AXIS>",
+              "description": "Axis line, tick, boundary, and intersection glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "chart",
+              "anchor": "chart",
+              "typeSignature": "Partial<typeof CHART>",
+              "description": "Line and filled-area glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "empty",
+              "anchor": "empty",
+              "typeSignature": "string",
+              "description": "One-column glyph for unoccupied plot cells.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "background",
+              "anchor": "background",
+              "typeSignature": "string",
+              "description": "One-column glyph painted behind plot data.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "border",
+              "anchor": "border",
+              "typeSignature": "string",
+              "description": "One-column glyph used for the plot border.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "thresholds",
+              "anchor": "thresholds",
+              "typeSignature": "Partial<typeof THRESHOLDS>",
+              "description": "Horizontal and vertical threshold glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "point",
+              "anchor": "point",
+              "typeSignature": "string",
+              "description": "One-column point glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "candlestick",
+              "anchor": "candlestick",
+              "typeSignature": "CandlestickSymbols",
+              "description": "Shared candlestick glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "annotations",
+              "anchor": "annotations",
+              "typeSignature": "AnnotationSymbols",
+              "description": "Shared annotation glyph overrides.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "ellipsis",
+              "anchor": "ellipsis",
+              "typeSignature": "string",
+              "description": "One-column glyph used when labels are truncated.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "SparklineSymbols",
+          "description": "Per-call sparkline glyph overrides.",
+          "signature": "Readonly<{\n  /** Exactly eight one-column glyphs ordered from lowest to highest. */\n  levels?: readonly [string, string, string, string, string, string, string, string];\n  /** One-column glyph used for `null`. */\n  empty?: string;\n}>",
+          "options": [
+            {
+              "key": "levels",
+              "anchor": "levels",
+              "typeSignature": "readonly [string, string, string, string, string, string, string, string]",
+              "description": "Exactly eight one-column glyphs ordered from lowest to highest.",
+              "required": false,
+              "exampleIds": [
+                "public-reference"
+              ]
+            },
+            {
+              "key": "empty",
+              "anchor": "empty",
+              "typeSignature": "string",
+              "description": "One-column glyph used for `null`.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "HeatmapSymbols",
+          "description": "Per-call heatmap glyph overrides.",
+          "signature": "Readonly<{\n  /** Default one-column categorical cell glyph. */\n  cell?: string;\n  /** Default one-column glyph for values below a threshold. */\n  belowThreshold?: string;\n  /** Default one-column glyph for values at or above a threshold. */\n  aboveThreshold?: string;\n  /** One-column glyph used for `null`. */\n  empty?: string;\n  /** Display-safe text inserted between cells. */\n  gap?: string;\n}>",
+          "options": [
+            {
+              "key": "cell",
+              "anchor": "cell",
+              "typeSignature": "string",
+              "description": "Default one-column categorical cell glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "belowThreshold",
+              "anchor": "below-threshold",
+              "typeSignature": "string",
+              "description": "Default one-column glyph for values below a threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "aboveThreshold",
+              "anchor": "above-threshold",
+              "typeSignature": "string",
+              "description": "Default one-column glyph for values at or above a threshold.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "empty",
+              "anchor": "empty",
+              "typeSignature": "string",
+              "description": "One-column glyph used for `null`.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "gap",
+              "anchor": "gap",
+              "typeSignature": "string",
+              "description": "Display-safe text inserted between cells.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "CandlestickSymbols",
+          "description": "Shared candlestick glyph overrides.",
+          "signature": "Readonly<{\n  /** One-column wick glyph. */\n  wick?: string;\n  /** One-column glyph used when close is greater than open. */\n  rising?: string;\n  /** One-column glyph used when close is less than open. */\n  falling?: string;\n  /** One-column glyph used when close equals open. */\n  unchanged?: string;\n}>",
+          "options": [
+            {
+              "key": "wick",
+              "anchor": "wick",
+              "typeSignature": "string",
+              "description": "One-column wick glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "rising",
+              "anchor": "rising",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close is greater than open.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "falling",
+              "anchor": "falling",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close is less than open.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "unchanged",
+              "anchor": "unchanged",
+              "typeSignature": "string",
+              "description": "One-column glyph used when close equals open.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "AnnotationSymbols",
+          "description": "Shared annotation glyph overrides.",
+          "signature": "Readonly<{\n  /** One-column reference-span fill glyph. */\n  span?: string;\n  /** One-column arrow-line glyph. */\n  arrowLine?: string;\n  /** Direction-specific arrowhead glyphs. */\n  arrowHeads?: ArrowHeadSymbols;\n  /** Error-bar glyphs. */\n  errorBar?: ErrorBarSymbols;\n}>",
+          "options": [
+            {
+              "key": "span",
+              "anchor": "span",
+              "typeSignature": "string",
+              "description": "One-column reference-span fill glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "arrowLine",
+              "anchor": "arrow-line",
+              "typeSignature": "string",
+              "description": "One-column arrow-line glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "arrowHeads",
+              "anchor": "arrow-heads",
+              "typeSignature": "ArrowHeadSymbols",
+              "description": "Direction-specific arrowhead glyphs.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "errorBar",
+              "anchor": "error-bar",
+              "typeSignature": "ErrorBarSymbols",
+              "description": "Error-bar glyphs.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ArrowHeadSymbols",
+          "description": "Direction-specific one-column annotation arrowheads.",
+          "signature": "Readonly<{\n  /** Left-facing arrowhead. */\n  left?: string;\n  /** Right-facing arrowhead. */\n  right?: string;\n  /** Up-facing arrowhead. */\n  up?: string;\n  /** Down-facing arrowhead. */\n  down?: string;\n  /** Up-left arrowhead. */\n  upLeft?: string;\n  /** Up-right arrowhead. */\n  upRight?: string;\n  /** Down-left arrowhead. */\n  downLeft?: string;\n  /** Down-right arrowhead. */\n  downRight?: string;\n}>",
+          "options": [
+            {
+              "key": "left",
+              "anchor": "left",
+              "typeSignature": "string",
+              "description": "Left-facing arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "right",
+              "anchor": "right",
+              "typeSignature": "string",
+              "description": "Right-facing arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "up",
+              "anchor": "up",
+              "typeSignature": "string",
+              "description": "Up-facing arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "down",
+              "anchor": "down",
+              "typeSignature": "string",
+              "description": "Down-facing arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "upLeft",
+              "anchor": "up-left",
+              "typeSignature": "string",
+              "description": "Up-left arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "upRight",
+              "anchor": "up-right",
+              "typeSignature": "string",
+              "description": "Up-right arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "downLeft",
+              "anchor": "down-left",
+              "typeSignature": "string",
+              "description": "Down-left arrowhead.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "downRight",
+              "anchor": "down-right",
+              "typeSignature": "string",
+              "description": "Down-right arrowhead.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ErrorBarSymbols",
+          "description": "One-column glyphs used by annotation error bars.",
+          "signature": "Readonly<{\n  /** Horizontal whisker glyph. */\n  horizontal?: string;\n  /** Vertical whisker glyph. */\n  vertical?: string;\n  /** Left cap glyph. */\n  leftCap?: string;\n  /** Right cap glyph. */\n  rightCap?: string;\n  /** Top cap glyph. */\n  topCap?: string;\n  /** Bottom cap glyph. */\n  bottomCap?: string;\n  /** Error-bar center glyph. */\n  center?: string;\n}>",
+          "options": [
+            {
+              "key": "horizontal",
+              "anchor": "horizontal",
+              "typeSignature": "string",
+              "description": "Horizontal whisker glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "vertical",
+              "anchor": "vertical",
+              "typeSignature": "string",
+              "description": "Vertical whisker glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "leftCap",
+              "anchor": "left-cap",
+              "typeSignature": "string",
+              "description": "Left cap glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "rightCap",
+              "anchor": "right-cap",
+              "typeSignature": "string",
+              "description": "Right cap glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "topCap",
+              "anchor": "top-cap",
+              "typeSignature": "string",
+              "description": "Top cap glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "bottomCap",
+              "anchor": "bottom-cap",
+              "typeSignature": "string",
+              "description": "Bottom cap glyph.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "center",
+              "anchor": "center",
+              "typeSignature": "string",
+              "description": "Error-bar center glyph.",
+              "required": false,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ColorContext",
+          "description": "Data and plot coordinates supplied to conditional color callbacks.",
+          "signature": "{\n  /** Zero-based source-series index. */\n  series: number;\n  /** Rendering mode used by the occupied cell. */\n  mode: GraphMode;\n  /** Numeric data-space X coordinate. */\n  x: number;\n  /** Numeric data-space Y coordinate. */\n  y: number;\n  /** Zero-based plot-column coordinate. */\n  plotX: number;\n  /** Zero-based plot-row coordinate. */\n  plotY: number;\n}",
+          "options": [
+            {
+              "key": "series",
+              "anchor": "series",
+              "typeSignature": "number",
+              "description": "Zero-based source-series index.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "mode",
+              "anchor": "mode",
+              "typeSignature": "GraphMode",
+              "description": "Rendering mode used by the occupied cell.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "number",
+              "description": "Numeric data-space X coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric data-space Y coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "plotX",
+              "anchor": "plot-x",
+              "typeSignature": "number",
+              "description": "Zero-based plot-column coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "plotY",
+              "anchor": "plot-y",
+              "typeSignature": "number",
+              "description": "Zero-based plot-row coordinate.",
+              "required": true,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "FormatterHelpers",
+          "description": "Resolved axis context supplied to numeric formatters.",
+          "signature": "{\n  /** Axis currently being formatted. */\n  axis: 'x' | 'y';\n  /** Resolved numeric X extent. */\n  xRange: number[];\n  /** Resolved numeric Y extent. */\n  yRange: number[];\n}",
+          "options": [
+            {
+              "key": "axis",
+              "anchor": "axis",
+              "typeSignature": "'x' | 'y'",
+              "description": "Axis currently being formatted.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "xRange",
+              "anchor": "x-range",
+              "typeSignature": "number[]",
+              "description": "Resolved numeric X extent.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "yRange",
+              "anchor": "y-range",
+              "typeSignature": "number[]",
+              "description": "Resolved numeric Y extent.",
+              "required": true,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "LineFormatterArgs",
+          "description": "Source and plot coordinates supplied to custom line formatters.",
+          "signature": "{\n  /** Numeric data-space X coordinate. */\n  x: number;\n  /** Numeric data-space Y coordinate. */\n  y: number;\n  /** Zero-based plot-column coordinate. */\n  plotX: number;\n  /** Zero-based plot-row coordinate. */\n  plotY: number;\n  /** Complete source series. */\n  input: SingleLine;\n  /** Zero-based datum index in the source series. */\n  index: number;\n  /** Resolved minimum Y value. */\n  minY: number;\n  /** Resolved minimum X value. */\n  minX: number;\n  /** Expanded numeric X coordinates used by the renderer. */\n  expansionX: number[];\n  /** Expanded numeric Y coordinates used by the renderer. */\n  expansionY: number[];\n  /** Converts data coordinates into plot coordinates. */\n  toPlotCoordinates: (x: number, y: number) => Point;\n}",
+          "options": [
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "number",
+              "description": "Numeric data-space X coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Numeric data-space Y coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "plotX",
+              "anchor": "plot-x",
+              "typeSignature": "number",
+              "description": "Zero-based plot-column coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "plotY",
+              "anchor": "plot-y",
+              "typeSignature": "number",
+              "description": "Zero-based plot-row coordinate.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "input",
+              "anchor": "input",
+              "typeSignature": "SingleLine",
+              "description": "Complete source series.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "index",
+              "anchor": "index",
+              "typeSignature": "number",
+              "description": "Zero-based datum index in the source series.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "minY",
+              "anchor": "min-y",
+              "typeSignature": "number",
+              "description": "Resolved minimum Y value.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "minX",
+              "anchor": "min-x",
+              "typeSignature": "number",
+              "description": "Resolved minimum X value.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "expansionX",
+              "anchor": "expansion-x",
+              "typeSignature": "number[]",
+              "description": "Expanded numeric X coordinates used by the renderer.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "expansionY",
+              "anchor": "expansion-y",
+              "typeSignature": "number[]",
+              "description": "Expanded numeric Y coordinates used by the renderer.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "toPlotCoordinates",
+              "anchor": "to-plot-coordinates",
+              "typeSignature": "(x: number, y: number) => Point",
+              "description": "Converts data coordinates into plot coordinates.",
+              "required": true,
+              "exampleIds": []
+            }
+          ]
+        },
+        {
+          "name": "ValueLabelContext",
+          "description": "Source metadata supplied to bar value-label formatters.",
+          "signature": "Readonly<{\n  /** Zero-based source-series index. */\n  seriesIndex: number;\n  /** Structured-series identifier when available. */\n  seriesId?: string;\n  /** Structured-series or legend name when available. */\n  seriesName?: string;\n  /** Zero-based index in the source series. */\n  datumIndex: number;\n  /** Native source X value. */\n  x: X;\n  /** Raw source Y value. */\n  y: number;\n  /** Bar orientation. */\n  mode: 'bar' | 'horizontalBar';\n  /** Resolved multi-series bar layout. */\n  layout: BarLayout;\n}>",
+          "options": [
+            {
+              "key": "seriesIndex",
+              "anchor": "series-index",
+              "typeSignature": "number",
+              "description": "Zero-based source-series index.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "seriesId",
+              "anchor": "series-id",
+              "typeSignature": "string",
+              "description": "Structured-series identifier when available.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "seriesName",
+              "anchor": "series-name",
+              "typeSignature": "string",
+              "description": "Structured-series or legend name when available.",
+              "required": false,
+              "exampleIds": []
+            },
+            {
+              "key": "datumIndex",
+              "anchor": "datum-index",
+              "typeSignature": "number",
+              "description": "Zero-based index in the source series.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "x",
+              "anchor": "x",
+              "typeSignature": "X",
+              "description": "Native source X value.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "y",
+              "anchor": "y",
+              "typeSignature": "number",
+              "description": "Raw source Y value.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "mode",
+              "anchor": "mode",
+              "typeSignature": "'bar' | 'horizontalBar'",
+              "description": "Bar orientation.",
+              "required": true,
+              "exampleIds": []
+            },
+            {
+              "key": "layout",
+              "anchor": "layout",
+              "typeSignature": "BarLayout",
+              "description": "Resolved multi-series bar layout.",
+              "required": true,
+              "exampleIds": []
+            }
+          ]
+        }
+      ],
+      "typeReferences": [
+        {
+          "name": "GraphMode",
+          "description": "Rendering primitive used for a series.",
+          "signature": "'line' | 'point' | 'bar' | 'horizontalBar'",
+          "options": []
+        },
+        {
+          "name": "Interpolation",
+          "description": "Line-segment interpolation policy.",
+          "signature": "'step' | 'linear'",
+          "options": []
+        },
+        {
+          "name": "Overflow",
+          "description": "Behavior for line geometry outside an explicit domain.",
+          "signature": "'clip' | 'discard'",
+          "options": []
+        },
+        {
+          "name": "Renderer",
+          "description": "Plot-cell renderer backend.",
+          "signature": "'ascii' | 'braille'",
+          "options": []
+        },
+        {
+          "name": "ChartWidth",
+          "description": "Fixed plot width or the active terminal width.",
+          "signature": "number | 'auto'",
+          "options": []
+        },
+        {
+          "name": "LabelCollisionPolicy",
+          "description": "Resolution policy for X-axis labels that do not fit.",
+          "signature": "'hide' | 'truncate' | 'wrap' | 'error'",
+          "options": []
+        },
+        {
+          "name": "LegendPosition",
+          "description": "Legend placement. `auto` chooses right or bottom from available width.",
+          "signature": "'left' | 'right' | 'top' | 'bottom' | 'auto'",
+          "options": []
+        },
+        {
+          "name": "BarLayout",
+          "description": "Multi-series bar arrangement.",
+          "signature": "'overlap' | 'grouped' | 'stacked' | 'normalized'",
+          "options": []
+        },
+        {
+          "name": "XScale",
+          "description": "X-axis scale selected explicitly or inferred from data.",
+          "signature": "'linear' | 'band' | 'time'",
+          "options": []
+        },
+        {
+          "name": "Color",
+          "description": "One of the 16 supported ANSI foreground colors.",
+          "signature": "`ansi${'Red' | 'Green' | 'Black' | 'Yellow' | 'Blue' | 'Magenta' | 'Cyan' | 'White' | 'BrightBlack' | 'BrightRed' | 'BrightGreen' | 'BrightYellow' | 'BrightBlue' | 'BrightMagenta' | 'BrightCyan' | 'BrightWhite'}`",
+          "options": []
+        },
+        {
+          "name": "ChartX",
+          "description": "Native X-axis value accepted by structured charts.",
+          "signature": "string | number | Date",
+          "options": []
+        },
+        {
+          "name": "PlotCoordinates",
+          "description": "Coordinates accepted by plot.",
+          "signature": "PlotLine | readonly PlotLine[]",
+          "options": []
+        },
+        {
+          "name": "ChartDatum",
+          "description": "A structured chart datum. A null y-value creates a gap.",
+          "signature": "readonly [x: X, y: number | null]",
+          "options": []
+        },
+        {
+          "name": "CandlestickDatum",
+          "description": "One financial OHLC sample positioned on a numeric X axis.",
+          "signature": "readonly [x: number, open: number, high: number, low: number, close: number]",
+          "options": []
+        },
+        {
+          "name": "HeatmapValue",
+          "description": "One discrete value rendered in a heatmap cell. Null reserves an empty cell.",
+          "signature": "string | number | null",
+          "options": []
+        },
+        {
+          "name": "HistogramData",
+          "description": "Numeric histogram data accepted by `plot`.",
+          "signature": "readonly HistogramDatum[]",
+          "options": []
+        },
+        {
+          "name": "SparklineColor",
+          "description": "One color for all glyphs or colors mapped by input position.",
+          "signature": "Color | readonly (Color | undefined)[]",
+          "options": []
+        }
+      ],
+      "examples": [
+        {
+          "id": "public-reference",
+          "surface": "reference",
+          "code": "console.log(DEFAULT_SYMBOLS.sparkline.levels);\nconsole.log(Object.keys(ANSI_COLORS));\nconsole.log(ChartErrorCode);",
+          "output": "▁ ▂ ▃ ▄ ▅ ▆ ▇ █\n\nansiBlack, ansiRed, ansiGreen, ansiYellow, ansiBlue, ansiMagenta, ansiCyan, ansiWhite, ansiBrightBlack, ansiBrightRed, ansiBrightGreen, ansiBrightYellow, ansiBrightBlue, ansiBrightMagenta, ansiBrightCyan, ansiBrightWhite\n\nERR_CHART_INVALID_TYPE\nERR_CHART_INVALID_VALUE\nERR_CHART_DUPLICATE_ID\nERR_CHART_OUT_OF_DOMAIN\nERR_CHART_LAYOUT",
+          "covers": [
+            "SparklineSymbols.levels"
+          ]
         }
       ],
       "exports": [

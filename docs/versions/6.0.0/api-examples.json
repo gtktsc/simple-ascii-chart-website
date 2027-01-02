@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plot-complete",
+    "surface": "plot",
+    "code": "plot([[0, 2], [1, 5], [2, 3], [3, 8]], {\n  width: 30,\n  height: 10,\n  title: 'Requests',\n  color: 'ansiCyan',\n  interpolation: 'linear',\n  xAxis: { ticks: 4, label: 'minute' },\n  yAxis: { domain: [0, 10], label: 'requests' },\n});",
+    "output": "\nRequests                         \n  ▲                               \n  │                               \n  │                               \nr8┤                           ┏━━ \ne │                         ┏━┛   \nq5┤         ┏┓            ┏━┛     \nu │      ┏━━┛┗━━━━┓     ┏━┛       \ne3┤  ┏━━━┛        ┗━━━━━┛         \ns2┤━━┛                            \nt │                               \ns │                               \n  └┬─────────┬────────┬─────────┬▶\n   0         1        2         3 \n               minute             \n"
+  },
+  {
+    "id": "structured-complete",
+    "surface": "render-chart",
+    "code": "renderChart({\n  width: 42,\n  height: 10,\n  series: [\n    { id: 'latency', data: [['Mon', 42], ['Tue', 68], ['Wed', 51]] },\n    { id: 'errors', data: [['Mon', 2], ['Tue', 7], ['Wed', 3]], yAxis: 'secondary' },\n  ],\n  xAxis: { scale: 'band' },\n  secondaryYAxis: { domain: [0, 10] },\n  annotations: [{ id: 'warning', type: 'span', axis: 'y', from: 60, to: 80 }],\n  legend: { position: 'bottom', series: true },\n});",
+    "output": "\n  ▲                                          ▲ \n68┤░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┃░░░░░░░░░░░░┃░░░░░░░░│ \n  │░░░░░░░░░░░░░░░░░░░░┏━━━━━━━━━━━━┓░░░░░░░░├7\n  │                    ┃            ┃        │ \n  │                    ┃            ┃        │ \n51┤                    ┃            ┗━       ├3\n  │       ━━━━━━━━━━━━━┛                     ├2\n  │                    ┃                     │ \n42┤       ━━━━━━━━━━━━━┛                     │ \n  └───────┬─────────────┬────────────┬───────┘ \n        Mon           Tue          Wed         \n█ latency                                      \n█ errors                                       \n"
+  },
+  {
+    "id": "candlestick-complete",
+    "surface": "candlestick",
+    "code": "candlestick({\n  width: 30,\n  height: 10,\n  data: [[0, 100, 112, 96, 108], [1, 108, 114, 102, 105]],\n  style: {\n    rising: { symbol: '+', color: 'ansiGreen' },\n    falling: { symbol: 'x', color: 'ansiRed' },\n  },\n  thresholds: [{ id: 'target', y: 110, color: 'ansiCyan' }],\n});",
+    "output": "\n   ▲                               \n   │                             │ \n   ││                            │ \n   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n108┤+                            x \n105┤+                            x \n   │+                            │ \n   │+                            │ \n   │+                              \n   ││                              \n   ││                              \n   └┬────────────────────────────┬▶\n    0                            1 \n"
+  },
+  {
+    "id": "heatmap-levels",
+    "surface": "heatmap",
+    "code": "heatmap({\n  columns: ['Linux', 'macOS', 'Windows'],\n  rows: [\"Node 22\",\"Node 24\"],\n  data: [['pass', 'pass', 'fail'], ['pass', 'pending', 'pass']],\n  levels: [\n    { value: 'pass', symbol: '●', color: 'ansiGreen', label: 'Passed' },\n    { value: 'pending', symbol: '○', color: 'ansiYellow', label: 'Pending' },\n    { value: 'fail', symbol: '×', color: 'ansiRed', label: 'Failed' },\n  ],\n  legend: true,\n});",
+    "output": "         Linux  macOS  Windows\nNode 22    ●      ●       ×\nNode 24    ●      ○       ●\n\n● Passed  ○ Pending  × Failed"
+  },
+  {
+    "id": "heatmap-threshold",
+    "surface": "heatmap",
+    "code": "heatmap({\n  data: [[42, 68, 83], [35, 79, null]],\n  threshold: {\n    value: 80,\n    belowColor: 'ansiCyan',\n    aboveColor: 'ansiBrightRed',\n    belowSymbol: '·',\n    aboveSymbol: '!',\n  },\n});",
+    "output": "·  ·  !\n·  ·"
+  },
+  {
+    "id": "sparkline-options",
+    "surface": "sparkline",
+    "code": "sparkline([1, 3, null, 2], {\n  threshold: { value: 3, belowColor: 'ansiBlue', aboveColor: 'ansiRed' },\n  symbols: { empty: '_' },\n});",
+    "output": "▁█_▅"
+  },
+  {
+    "id": "histogram-options",
+    "surface": "histogram",
+    "code": "histogram([1, 1, 2, 2, 2, 4], { binCount: 3 });",
+    "output": "[\n  [\n    1.5,\n    2\n  ],\n  [\n    2.5,\n    3\n  ],\n  [\n    3.5,\n    1\n  ]\n]"
+  },
+  {
+    "id": "renderer-ascii",
+    "surface": "renderers",
+    "code": "plot(data, { renderer: 'ascii', width: 30, height: 8 });",
+    "output": "\n ▲                               \n8┤                            ┏━ \n │                            ┃  \n │                            ┃  \n5┤         ┏━━━━━━━━┓         ┃  \n │         ┃        ┃         ┃  \n │         ┃        ┃         ┃  \n3┤         ┃        ┗━━━━━━━━━┛  \n2┤━━━━━━━━━┛                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
+  },
+  {
+    "id": "renderer-braille",
+    "surface": "renderers",
+    "code": "plot(data, { renderer: 'braille', width: 30, height: 8 });",
+    "output": "\n ▲                               \n8┤                             ⡏ \n │                             ⡇ \n │                             ⡇ \n5┤         ⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀         ⡇ \n │         ⢸         ⡇         ⡇ \n │         ⢸         ⡇         ⡇ \n3┤         ⢸         ⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠇ \n2┤⣀⣀⣀⣀⣀⣀⣀⣀⣀⣸                     \n └┬─────────┬────────┬─────────┬▶\n  0         1        2         3 \n"
+  },
+  {
+    "id": "public-reference",
+    "surface": "reference",
+    "code": "console.log(DEFAULT_SYMBOLS.sparkline.levels);\nconsole.log(Object.keys(ANSI_COLORS));\nconsole.log(ChartErrorCode);",
+    "output": "▁ ▂ ▃ ▄ ▅ ▆ ▇ █\n\nansiBlack, ansiRed, ansiGreen, ansiYellow, ansiBlue, ansiMagenta, ansiCyan, ansiWhite, ansiBrightBlack, ansiBrightRed, ansiBrightGreen, ansiBrightYellow, ansiBrightBlue, ansiBrightMagenta, ansiBrightCyan, ansiBrightWhite\n\nERR_CHART_INVALID_TYPE\nERR_CHART_INVALID_VALUE\nERR_CHART_DUPLICATE_ID\nERR_CHART_OUT_OF_DOMAIN\nERR_CHART_LAYOUT"
+  }
+]

@@ -21,13 +21,12 @@ import {
 } from "../../../lib/siteConstants";
 import { formatMessage } from "../../../lib/messages.mjs";
 import { NOT_FOUND_METADATA, siteMetadata } from "../../../lib/seoMetadata";
+import { surfaceCopy } from "../../../lib/surfaceCopy";
 import messages from "../../../messages/en.json";
 import UnavailableSurfaceNotice from "../../../components/UnavailableSurfaceNotice";
 import VersionBreadcrumbs from "../../../components/VersionBreadcrumbs";
 
 type PageProps = { params: Promise<{ version: string }> };
-
-const surfaceMessages = messages.documentation.surfaces;
 
 export function generateStaticParams() {
   return DOCUMENTATION_VERSIONS.map(({ id }) => ({ version: id }));
@@ -74,7 +73,9 @@ export default async function DocumentationVersion({ params }: PageProps) {
           <p>{messages.documentation.intro}</p>
           <p>
             {isHistorical
-              ? messages.documentation.historicalGeneratedNotice
+              ? formatMessage(messages.documentation.historicalGeneratedNotice, {
+                  version,
+                })
               : messages.documentation.generatedNotice}
           </p>
         </Prose>
@@ -87,10 +88,7 @@ export default async function DocumentationVersion({ params }: PageProps) {
         >
           <SimpleGrid minItemWidth="16rem">
             {surfaces.map((surface) => {
-              const copy =
-                isHistorical && surface.id === "reference"
-                  ? messages.documentation.historicalSurfaces.reference
-                  : surfaceMessages[surface.id as keyof typeof surfaceMessages];
+              const copy = surfaceCopy(version, surface.id);
 
               return (
                 <ProjectCard

@@ -7,8 +7,6 @@ import {
   PublicPage,
   Stack,
 } from "@pixxl-tools/components";
-import historicalOutputs from "../../../docs/versions/5.4.0/example-outputs.json";
-import historicalSources from "../../../docs/versions/5.4.0/example-sources.json";
 import {
   DOCUMENTATION_VERSIONS,
   findDocumentationVersion,
@@ -27,6 +25,7 @@ import {
   type ExampleId,
   type ExampleMethod,
 } from "../exampleData";
+import { getHistoricalExamples } from "../historicalExampleData";
 import VersionBreadcrumbs from "../../../components/VersionBreadcrumbs";
 
 type PageProps = { params: Promise<{ version: string }> };
@@ -99,23 +98,17 @@ function latestExamples(version: string): ExampleView[] {
 }
 
 function historicalExamples(version: string): ExampleView[] {
-  return (
-    Object.keys(historicalSources) as (keyof typeof historicalSources)[]
-  ).map((id) => {
-    const definition = EXAMPLE_DEFINITIONS.find((example) => example.id === id);
+  return getHistoricalExamples(version).map((example) => {
+    const definition = EXAMPLE_DEFINITIONS.find(({ id }) => id === example.id);
     const playgroundHref =
       definition?.method === "plot"
         ? buildPlaygroundHref(definition.input, definition.options, version)
         : null;
 
     return {
-      id,
-      inputSource: historicalSources[id].input,
-      method: "plot",
-      optionsSource: historicalSources[id].options,
-      output: historicalOutputs[id],
+      ...example,
       playgroundHref,
-      showNotShareable: !playgroundHref,
+      showNotShareable: example.method === "plot" && !playgroundHref,
     };
   });
 }

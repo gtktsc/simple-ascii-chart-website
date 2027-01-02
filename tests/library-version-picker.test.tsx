@@ -4,8 +4,8 @@ import LibraryVersionPicker from "../components/LibraryVersionPicker";
 import messages from "../messages/en.json";
 
 const state = vi.hoisted(() => ({
-  libraryVersion: "6.0.0",
-  pathname: "/documentation/6.0.0/plot",
+  libraryVersion: "6.1.0",
+  pathname: "/documentation/6.1.0/plot",
   push: vi.fn(),
   setLibraryVersion: vi.fn(),
 }));
@@ -23,7 +23,7 @@ vi.mock("../components/usePersistentLibraryVersion", () => ({
 }));
 
 beforeEach(() => {
-  state.pathname = "/documentation/6.0.0/plot";
+  state.pathname = "/documentation/6.1.0/plot";
   window.history.pushState({}, "", "/");
   state.push.mockClear();
   state.setLibraryVersion.mockClear();
@@ -33,7 +33,7 @@ test("version picker marks the latest release", () => {
   render(<LibraryVersionPicker />);
 
   expect(
-    screen.getByRole("option", { name: "6.0.0 (latest)" }),
+    screen.getByRole("option", { name: "6.1.0 (latest)" }),
   ).toBeTruthy();
   expect(screen.getByRole("option", { name: "5.4.0" })).toBeTruthy();
 });
@@ -62,8 +62,8 @@ test("version picker persists globally without leaving unrelated pages", () => {
 });
 
 test("version picker preserves playground query values", () => {
-  state.pathname = "/playground/6.0.0";
-  window.history.pushState({}, "", "/playground/6.0.0?input=%5B%5B1%2C2%5D%5D&options=%7B%7D");
+  state.pathname = "/playground/6.1.0";
+  window.history.pushState({}, "", "/playground/6.1.0?input=%5B%5B1%2C2%5D%5D&options=%7B%7D");
   render(<LibraryVersionPicker />);
 
   fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
@@ -76,7 +76,7 @@ test("version picker preserves playground query values", () => {
 });
 
 test("a guide the version lacks opens its index with a note", () => {
-  state.pathname = "/documentation/6.0.0/heatmap";
+  state.pathname = "/documentation/6.1.0/heatmap";
   render(<LibraryVersionPicker />);
 
   fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
@@ -87,7 +87,7 @@ test("a guide the version lacks opens its index with a note", () => {
 });
 
 test("version picker keeps the reader's place on the same page", () => {
-  window.history.pushState({}, "", "/documentation/6.0.0/plot#settings-width");
+  window.history.pushState({}, "", "/documentation/6.1.0/plot#settings-width");
   render(<LibraryVersionPicker />);
 
   fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {
@@ -98,8 +98,8 @@ test("version picker keeps the reader's place on the same page", () => {
 });
 
 test("a guide the version lacks drops the fragment with the page", () => {
-  state.pathname = "/documentation/6.0.0/heatmap";
-  window.history.pushState({}, "", "/documentation/6.0.0/heatmap#heatmap-spec-rows");
+  state.pathname = "/documentation/6.1.0/heatmap";
+  window.history.pushState({}, "", "/documentation/6.1.0/heatmap#heatmap-spec-rows");
   render(<LibraryVersionPicker />);
 
   fireEvent.change(screen.getByLabelText(messages.documentation.versionLabel), {

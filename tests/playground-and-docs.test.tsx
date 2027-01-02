@@ -41,16 +41,16 @@ function optionsEditor() {
 describe("Open in playground loads the example", () => {
   const areaFill = EXAMPLE_DEFINITIONS.find((example) => example.id === "areaFill");
   if (!areaFill || areaFill.method !== "plot") throw new Error("areaFill example missing");
-  const href = buildPlaygroundHref(areaFill.input, areaFill.options, "6.0.0");
+  const href = buildPlaygroundHref(areaFill.input, areaFill.options, "6.1.0");
   if (!href) throw new Error("areaFill must be shareable");
 
   test("reads the destination query, not window.location, while navigating", async () => {
     // The click happened on /examples: the browser URL has not changed yet.
-    window.history.pushState({}, "", "/examples/6.0.0");
+    window.history.pushState({}, "", "/examples/6.1.0");
     navigatingTo(href);
 
     try {
-      render(withProviders(<PlaygroundClient version="6.0.0" />));
+      render(withProviders(<PlaygroundClient version="6.1.0" />));
 
       await waitFor(() => {
         expect(inputEditor().value).toBe(
@@ -69,16 +69,16 @@ describe("Open in playground loads the example", () => {
   });
 
   test("a new query on the same page starts the editors afresh", async () => {
-    navigatingTo("/playground/6.0.0");
+    navigatingTo("/playground/6.1.0");
 
     try {
-      const view = render(withProviders(<PlaygroundClient version="6.0.0" />));
+      const view = render(withProviders(<PlaygroundClient version="6.1.0" />));
       await waitFor(() => {
         expect(inputEditor().value).toBe("const input = [[1,2],[2,4],[3,6],[4,8]];");
       });
 
       navigatingTo(href);
-      view.rerender(withProviders(<PlaygroundClient version="6.0.0" />));
+      view.rerender(withProviders(<PlaygroundClient version="6.1.0" />));
 
       await waitFor(() => {
         expect(inputEditor().value).toBe(
@@ -105,7 +105,7 @@ describe("the editors do not trap Tab", () => {
     mountedEditors.length = 0;
 
     render(withProviders(
-      <DynamicEditablePlot input={[[1, 1]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
+      <DynamicEditablePlot input={[[1, 1]]} options={{ height: 4, width: 12 }} version="6.1.0" />,
     ));
 
     expect(inputEditor()).toBeTruthy();
@@ -136,7 +136,7 @@ describe("the editors do not trap Tab", () => {
 describe("playground output and layout", () => {
   test("an error shows a danger alert and dims the last chart", async () => {
     render(withProviders(
-      <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
+      <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.1.0" />,
     ));
 
     const chartBefore = screen.getByText(/[┤▲▶]/, { selector: "code, pre, *" });
@@ -156,7 +156,7 @@ describe("playground output and layout", () => {
 
   test("after each run a polite status next to Run says where the result is", async () => {
     render(withProviders(
-      <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
+      <DynamicEditablePlot input={[[1, 1], [2, 3]]} options={{ height: 4, width: 12 }} version="6.1.0" />,
     ));
 
     const status = document.querySelector(".playground-run-status");
@@ -180,7 +180,7 @@ describe("playground output and layout", () => {
 
   test("Run comes before the editors and the keyboard hints hide on touch", () => {
     render(withProviders(
-      <DynamicEditablePlot input={[[1, 1]]} options={{ height: 4, width: 12 }} version="6.0.0" />,
+      <DynamicEditablePlot input={[[1, 1]]} options={{ height: 4, width: 12 }} version="6.1.0" />,
     ));
 
     const run = screen.getByRole("button", { name: copy.runAction });

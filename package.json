@@ -25,8 +25,9 @@
     "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "simple-ascii-chart": "6.0.0",
-    "simple-ascii-chart-5-4-0": "npm:simple-ascii-chart@5.4.0"
+    "simple-ascii-chart": "6.1.0",
+    "simple-ascii-chart-5-4-0": "npm:simple-ascii-chart@5.4.0",
+    "simple-ascii-chart-6-0-0": "npm:simple-ascii-chart@6.0.0"
   },
   "devDependencies": {
     "@pixxl-tools/docs-engine": "^0.4.0",

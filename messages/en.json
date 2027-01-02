@@ -270,14 +270,17 @@
     "intro": "Each guide covers one part of the public API with examples, terminal output, and an option reference generated from the type declarations.",
     "browseTitle": "Guides",
     "generatedNotice": "Signatures and option descriptions are generated from the type declarations of the installed simple-ascii-chart package. Examples run against the same package when the documentation is generated.",
-    "historicalGeneratedNotice": "Signatures and option descriptions are generated from the saved 5.4.0 type declarations. Examples and terminal output were captured from the published 5.4.0 package.",
+    "historicalGeneratedNotice": "Signatures and option descriptions are generated from the saved {version} type declarations. Examples and terminal output were captured from the published {version} package.",
     "versionLabel": "Library version",
     "versionTitle": "Documentation for {version}",
     "surfaceVersionTitle": "{surface} ({version})",
     "unavailableSurface": "There is no {surface} page in the {version} documentation: it was added in {since}.",
     "versions": {
+      "6.1.0": {
+        "description": "Documentation for simple-ascii-chart 6.1.0, the current release."
+      },
       "6.0.0": {
-        "description": "Documentation for simple-ascii-chart 6.0.0, the current release."
+        "description": "Archived documentation for simple-ascii-chart 6.0.0."
       },
       "5.4.0": {
         "description": "Archived documentation for the plot API in simple-ascii-chart 5.4.0."
@@ -341,9 +344,11 @@
       }
     },
     "historicalSurfaces": {
-      "reference": {
-        "title": "Shared reference",
-        "description": "Constants, symbols, formatter contexts, and public types exported by version 5.4.0."
+      "5.4.0": {
+        "reference": {
+          "title": "Shared reference",
+          "description": "Constants, symbols, formatter contexts, and public types exported by version 5.4.0."
+        }
       }
     }
   },
