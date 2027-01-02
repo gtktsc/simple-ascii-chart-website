@@ -1,5 +1,5 @@
-import { FooterBar, type FooterBarSource } from "@pixxl-tools/components/server";
-import { EXTERNAL_LINKS } from "../lib/siteConstants";
+import { FooterBar, Link, type FooterBarSource } from "@pixxl-tools/components/server";
+import { EXTERNAL_LINKS, GTK_TSC_SITE_HOST } from "../lib/siteConstants";
 import messages from "../messages/en.json";
 
 /** The library and this website live in separate repositories. */
@@ -17,14 +17,16 @@ const FOOTER_SOURCES: FooterBarSource[] = [
 ];
 
 /**
- * The site footer (author, copyright, licence, source and support links),
+ * The site footer (copyright linked to gtktsc.com, licence, source and support links),
  * rendered on the server. `year`: the copyright year, read by the root layout.
  */
 export default function SiteFooter({ year }: { year: number }) {
   return (
     <FooterBar
-      author={{ href: EXTERNAL_LINKS.author, name: messages.footer.author }}
-      copyright={{ owner: messages.footer.author, year }}
+      copyright={{
+        owner: <Link href={EXTERNAL_LINKS.author}>{GTK_TSC_SITE_HOST}</Link>,
+        year,
+      }}
       license={{
         href: EXTERNAL_LINKS.mitLicense,
         name: messages.footer.license,

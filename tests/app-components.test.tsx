@@ -609,9 +609,9 @@ describe("site shell and components", () => {
     ).toBe("5.4.0");
 
     const footer = screen.getByRole("contentinfo");
-    // The family footer: the author linked to gtktsc.com, the MIT licence, public sources.
+    // The family footer: the copyright linked to gtktsc.com, the MIT licence, public sources.
     expect(
-      within(footer).getByRole("link", { name: messages.footer.author }).getAttribute("href"),
+      within(footer).getByRole("link", { name: "gtktsc.com" }).getAttribute("href"),
     ).toBe("https://gtktsc.com");
     expect(
       within(footer)
@@ -624,13 +624,13 @@ describe("site shell and components", () => {
         .getAttribute("href"),
     ).toBe(EXTERNAL_LINKS.support);
     // The year comes from the server (RootLayout), not the client clock.
-    expect(within(footer).getByText(/© 2026 Bartosz Gryta\./)).toBeTruthy();
+    expect(footer.textContent).toContain("© 2026 gtktsc.com.");
     // FooterBar `source`: both public repositories, then support; no extra link row.
     expect(
       within(footer)
         .getAllByRole("link")
         .map((link) => link.textContent?.replace(/\(opens in a new tab\)/, "").trim())
-        .filter((label) => label !== messages.footer.author && label !== messages.footer.license),
+        .filter((label) => label !== "gtktsc.com" && label !== messages.footer.license),
     ).toEqual([
       messages.footer.librarySource,
       messages.footer.websiteSource,

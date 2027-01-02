@@ -5,7 +5,7 @@
     "applicationName": "simple-ascii-chart",
     "manifestShortName": "ASCII Chart",
     "description": "simple-ascii-chart is a TypeScript library that renders text charts for terminals, logs, API responses, and documentation. A separate package provides a CLI.",
-    "authorName": "Bartosz Gryta",
+    "authorName": "gtktsc",
     "authorUrl": "https://gtktsc.com",
     "socialImageAlt": "simple-ascii-chart: ASCII charts for terminals, logs, and docs"
   },
@@ -27,7 +27,6 @@
     "home": "Home"
   },
   "footer": {
-    "author": "Bartosz Gryta",
     "license": "MIT",
     "librarySource": "Library source",
     "websiteSource": "Website source"
