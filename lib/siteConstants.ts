@@ -1,6 +1,8 @@
 import type { Coordinates, Settings } from "simple-ascii-chart";
 
 const GTK_TSC_SITE_URL = "https://gtktsc" + ".com";
+/** The footer label of the link to the hub. */
+export const GTK_TSC_SITE_HOST = new URL(GTK_TSC_SITE_URL).host;
 
 export const SITE_ROUTES = {
   home: "/",
